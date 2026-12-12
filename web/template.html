@@ -169,10 +169,12 @@ td.num,th.num{text-align:right}td.num{white-space:nowrap}
 .tlk{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink2)}
 .tlk span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--c)}
 .st{font-weight:700}.st.bad{color:var(--amber)}.st.ok{color:var(--em)}
+.kgrid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}@media(max-width:860px){.kgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.step{grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--line)}.step>button{grid-column:1/-1;justify-self:end;width:auto;padding:6px 14px}.step>button::after{content:" Remove";font-size:13px}}
 .tgrid{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}@media(max-width:860px){.tgrid{grid-template-columns:minmax(0,1fr)}}
 .tctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;align-items:end}
 .tctl label{margin:0 0 6px}
-#t-map{display:block;width:100%;height:auto;background:light-dark(#eaf3ef,#0c1714)}
+#t-map{display:block;width:100%;flex:1;min-height:240px;background:light-dark(#eaf3ef,#0c1714)}
 #t-map .land{fill:light-dark(#cfe0d8,#1d2f29);stroke:light-dark(#b7cdc3,#2a4038);stroke-width:.4}
 #t-map text{font:600 11px Manrope,sans-serif;fill:var(--ink);paint-order:stroke;stroke:light-dark(#eaf3ef,#0c1714);stroke-width:3px}
 .calc{list-style:none;padding:0;margin:16px 0 0;counter-reset:c;display:grid;gap:12px}
@@ -181,7 +183,9 @@ td.num,th.num{text-align:right}td.num{white-space:nowrap}
 .calc h3{margin:0 0 4px}.calc p{margin:4px 0;color:var(--ink2);font-size:15px}
 .calc code{display:block;font:500 13.5px "IBM Plex Mono",monospace;background:var(--card2);border-radius:10px;padding:8px 10px;margin:8px 0;white-space:pre-wrap;color:var(--ink)}
 .calc .res{font-weight:700;color:var(--ink)}
-#t-tab tr{cursor:pointer}#t-tab td.num .note{white-space:normal;font-family:Manrope,sans-serif;max-width:14em;margin-left:auto}#t-tab td:nth-child(2){min-width:16em}#t-tab tr.sel td{background:var(--emsoft)}
+#t-tab tr{cursor:pointer}#t-tab td.num{font-family:Manrope,sans-serif;font-weight:600;white-space:nowrap}#t-tab td.num .note{white-space:normal;font-weight:400;font-size:12px;line-height:1.35;max-width:11em;margin:2px 0 0 auto}#t-tab td:nth-child(2){min-width:15em}.mapnote{display:inline-block;margin-top:8px;font-size:13px;color:var(--ink2);background:var(--card2);border-radius:999px;padding:3px 10px}
+@media(max-width:600px){#t-tab td.num .note{margin:2px 0 0;max-width:none}#t-tab td.num{white-space:normal}}
+@media(max-width:860px){nav{-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent);padding-right:24px}}#t-tab tr.sel td{background:var(--emsoft)}
 .center{text-align:center}.center p{margin-inline:auto}
 footer{background:#06100d;color:#b9cec5}
 footer a{color:#6ee7b7}
@@ -289,7 +293,7 @@ footer a{color:#6ee7b7}
 <div id="t-regwrap"><label for="t-reg">Region</label><select id="t-reg"></select></div>
 </div>
 <div class="grid tgrid" style="margin-top:20px">
-<div class="panel" style="padding:0;overflow:hidden"><svg id="t-map" role="img" aria-label="Map of likely data center locations"></svg>
+<div class="panel" style="padding:0;overflow:hidden;display:flex;flex-direction:column"><svg id="t-map" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map of likely data center locations"></svg>
 <div style="padding:16px 20px" id="t-disc"></div></div>
 <div class="panel" id="t-sum"></div>
 </div>
@@ -332,7 +336,7 @@ footer a{color:#6ee7b7}
 <span class="eyebrow"><i></i>Credits &amp; meters</span>
 <h1>Know when your AI credits run out, and what each team really spends</h1>
 <p class="lede">Most companies prepay AI providers or commit to a yearly spend. Meter each team's usage against those credits, see the run-out date, set a carbon budget, and charge teams an internal carbon price.</p>
-<div class="panel" style="margin-bottom:20px"><div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))">
+<div class="panel" style="margin-bottom:20px"><div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,720px),1fr))">
 <div class="plain"><h3>Credit pools</h3><div id="k-pools"></div><button class="ghost" type="button" id="k-addp">Add a credit pool</button></div>
 <div class="plain"><h3>Team usage</h3><div id="k-use"></div><button class="ghost" type="button" id="k-addu">Add a team</button></div></div>
 <div class="cols" style="margin-top:8px">
@@ -340,7 +344,7 @@ footer a{color:#6ee7b7}
 <div class="plain"><label for="k-price">Internal carbon price ($ per tonne CO2e)</label><input id="k-price" type="number" min="0" step="5"></div></div>
 <p class="note">Example pools and teams, not real company data. The carbon price is your own policy choice.</p>
 </div>
-<div class="grid" style="grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)"><div id="k-meters" class="rows" style="gap:16px"></div>
+<div class="grid kgrid"><div id="k-meters" class="rows" style="gap:16px"></div>
 <div><div class="panel" id="k-carbon"></div>
 <h3 style="margin-top:22px">Chargeback by team, whole period</h3>
 <div class="scroll"><table class="stack" id="k-teams"></table></div>
@@ -639,8 +643,8 @@ const PR = provs;
 const perTask = (k, mid) => { const t = T.find(x => x.id === k), m = M.find(x => x.id === mid), e = est(m, t.in_tokens, t.out_tokens); return {c:e.cost, k:e.mid, g:e.kg, prov:m.provider}; };
 const routedTask = (k, prov) => { const t = T.find(x => x.id === k), r = route(t, {q:'standard', p:'cost', prov:[prov]}).best; return r ? r.ec : null; };
 function rows(){
-  $('#k-pools').innerHTML = K.pools.map((p,i) => `<div class="step" style="grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.2fr) 44px"><div><label for="kp${i}">Provider</label><select id="kp${i}" data-g="pools" data-i="${i}" data-k="p">${PR.map(x => `<option${x===p.p?' selected':''}>${esc(x)}</option>`).join('')}</select></div><div><label for="ka${i}">Credits ($)</label><input id="ka${i}" type="number" min="0" data-g="pools" data-i="${i}" data-k="a" value="${+p.a}"></div><div><label for="ks${i}">Starts</label><input id="ks${i}" type="date" data-g="pools" data-i="${i}" data-k="s" value="${esc(p.s)}"></div><div><label for="ke${i}">Ends</label><input id="ke${i}" type="date" data-g="pools" data-i="${i}" data-k="e" value="${esc(p.e)}"></div><button class="ghost" type="button" data-g="pools" data-del="${i}" aria-label="Remove pool">×</button></div>`).join('');
-  $('#k-use').innerHTML = K.use.map((u,i) => `<div class="step" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1.3fr) minmax(6em,.9fr) minmax(0,1.4fr) 44px"><div><label for="kt${i}">Team</label><input id="kt${i}" data-g="use" data-i="${i}" data-k="t" value="${esc(u.t)}"></div><div><label for="kk${i}">Main task</label><select id="kk${i}" data-g="use" data-i="${i}" data-k="k">${opt(T, u.k)}</select></div><div><label for="kn${i}">Tasks/day</label><input id="kn${i}" type="number" min="0" data-g="use" data-i="${i}" data-k="n" value="${+u.n}"></div><div><label for="km${i}">Model</label><select id="km${i}" data-g="use" data-i="${i}" data-k="m">${opt(M, u.m)}</select></div><button class="ghost" type="button" data-g="use" data-del="${i}" aria-label="Remove team">×</button></div>`).join('');
+  $('#k-pools').innerHTML = K.pools.map((p,i) => `<div class="step kstep" style="grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.2fr) 44px"><div><label for="kp${i}">Provider</label><select id="kp${i}" data-g="pools" data-i="${i}" data-k="p">${PR.map(x => `<option${x===p.p?' selected':''}>${esc(x)}</option>`).join('')}</select></div><div><label for="ka${i}">Credits ($)</label><input id="ka${i}" type="number" min="0" data-g="pools" data-i="${i}" data-k="a" value="${+p.a}"></div><div><label for="ks${i}">Starts</label><input id="ks${i}" type="date" data-g="pools" data-i="${i}" data-k="s" value="${esc(p.s)}"></div><div><label for="ke${i}">Ends</label><input id="ke${i}" type="date" data-g="pools" data-i="${i}" data-k="e" value="${esc(p.e)}"></div><button class="ghost" type="button" data-g="pools" data-del="${i}" aria-label="Remove pool">×</button></div>`).join('');
+  $('#k-use').innerHTML = K.use.map((u,i) => `<div class="step kstep" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1.3fr) minmax(6em,.9fr) minmax(0,1.4fr) 44px"><div><label for="kt${i}">Team</label><input id="kt${i}" data-g="use" data-i="${i}" data-k="t" value="${esc(u.t)}"></div><div><label for="kk${i}">Main task</label><select id="kk${i}" data-g="use" data-i="${i}" data-k="k">${opt(T, u.k)}</select></div><div><label for="kn${i}">Tasks/day</label><input id="kn${i}" type="number" min="0" data-g="use" data-i="${i}" data-k="n" value="${+u.n}"></div><div><label for="km${i}">Model</label><select id="km${i}" data-g="use" data-i="${i}" data-k="m">${opt(M, u.m)}</select></div><button class="ghost" type="button" data-g="use" data-del="${i}" aria-label="Remove team">×</button></div>`).join('');
   $('#k-budget').value = K.budget; $('#k-price').value = K.price;
 }
 const host = $('#v-credits');
@@ -668,7 +672,7 @@ function draw(){
     return `<div class="panel meter">${ring(frac)}<div><h3 style="margin:0">${esc(p.p)} credits · ${fmt$(p.a)}</h3><div class="note">${fmt$(used)} used so far · ${fmt$(burn)} per day · ${fd(s)} to ${fd(e)}</div>
     <div class="tl"><div class="used" style="width:${pos(now)}%"></div><i class="today" style="left:${pos(now)}%"></i>${out && out < e ? `<i class="out" style="left:${pos(out)}%"></i>` : ''}${rout && rout < e && early && rout > out ? `<i class="rt" style="left:${pos(rout)}%"></i>` : ''}</div>
     <div class="tlk"><span style="--c:var(--ink)">Today</span>${early ? `<span style="--c:#d97706">Run-out at current pace</span>` : ''}${early && rout && rout < e && rout > out ? `<span style="--c:#10b981">Run-out with routing</span>` : ''}</div>
-    <p style="margin:10px 0 0">${st}${gain ? ` Routing to cheaper ${esc(p.p)} models that meet the same quality would add about <b>${gain} days</b> of runway${early && rout >= e ? ', enough to last the full period' : ''}.` : ''}</p>
+    <p style="margin:10px 0 0">${st}${gain ? `<br>Routing to cheaper ${esc(p.p)} models that meet the same quality would add about <b>${gain} days</b> of runway${early && rout >= e ? ', enough to last the full period' : ''}.` : ''}</p>
     ${frac >= .8 ? `<p class="st bad" style="margin:6px 0 0">■ Alert: ${pct(frac)} of these credits are used.</p>` : ''}</div></div>`;
   }).join('') || '<div class="panel">Add a credit pool to start metering.</div>';
   const span = Math.max(1, ...K.pools.map(p => (pd(p.e)-pd(p.s))/day));
@@ -719,7 +723,7 @@ $('#t-reg').addEventListener('change', e => { TS.reg = e.target.value; drawT(); 
 $('#t-tab').addEventListener('click', e => { const tr = e.target.closest('tr[data-i]'); if (tr){ TS.sel = +tr.dataset.i; drawT(); document.getElementById('t-steps-h').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); } });
 const ml = l => l*1000 < 1 ? (l*1000).toFixed(3) + ' mL' : l*1000 < 1000 ? (l*1000).toPrecision(3) + ' mL' : l.toPrecision(3) + ' L';
 const sci = v => v === 0 ? '0' : Math.abs(v) >= 0.01 && Math.abs(v) < 1e5 ? (+v.toPrecision(4)).toLocaleString() : v.toExponential(3);
-const rg = (lo, hi, f) => Math.abs(hi-lo) <= Math.abs(lo)*1e-9 ? f(lo) : `${f(lo)} to ${f(hi)}`;
+const rg = (lo, hi, f) => { if (Math.abs(hi-lo) <= Math.abs(lo)*1e-9) return f(lo); const a = f(lo), b = f(hi), ua = a.split(' ').slice(1).join(' '), ub = b.split(' ').slice(1).join(' '); return ua && ua === ub ? `${a.split(' ')[0]}–${b}` : `${a} – ${b}`; };
 const heat = k => k > .45 ? '#d97706' : k > .3 ? '#f59e0b' : k > .15 ? '#84cc16' : '#10b981';
 function trace(){
   const r = LOC.routes.find(x => x.id === TS.route), a = A[TS.model];
@@ -736,13 +740,13 @@ function drawMap(sc){
   const svg = $('#t-map'), land = D.land, P = s => [(s.loc.lon + 180)/360*land.w, (90 - s.loc.lat)/180*land.h];
   const pts = sc.filter(s => s.loc.id !== 'WOR').map(P);
   let x0 = 0, y0 = 40, w = land.w, h = land.h - 110;
-  if (pts.length){ const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]); const cx = (Math.min(...xs)+Math.max(...xs))/2, cy = (Math.min(...ys)+Math.max(...ys))/2; w = Math.max(160, (Math.max(...xs)-Math.min(...xs))*1.8); h = w/2; x0 = cx - w/2; y0 = cy - h/2; }
+  if (pts.length){ const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]); const cx = (Math.min(...xs)+Math.max(...xs))/2, cy = (Math.min(...ys)+Math.max(...ys))/2; w = Math.max(240, (Math.max(...xs)-Math.min(...xs))*2); h = w/2; x0 = cx - w/2; y0 = cy - h/2; }
   svg.setAttribute('viewBox', `${x0} ${y0} ${w} ${h}`);
-  const k = w/1000*2.4, mid = pts.length > 1 ? (Math.min(...pts.map(p => p[0])) + Math.max(...pts.map(p => p[0])))/2 - 1e-6 : -1e9;
+  const bb = svg.getBoundingClientRect(), sc2 = bb.width ? Math.max(bb.width/w, (bb.height||bb.width/2)/h) : 600/w, k = 1/sc2, mid = pts.length > 1 ? (Math.min(...pts.map(p => p[0])) + Math.max(...pts.map(p => p[0])))/2 - 1e-6 : -1e9;
   const wor = sc.find(s => s.loc.id === 'WOR');
-  svg.innerHTML = `<path class="land" d="${land.d}"/>` + sc.filter(s => s.loc.id !== 'WOR').map((s,i) => { const [x,y] = P(s); const r = (6 + 10*s.w)*k; const c = heat(s.loc.kg_per_kwh);
-    return `<circle cx="${x}" cy="${y}" r="${r*1.9}" fill="${c}" opacity=".18"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="#fff" stroke-width="${1.2*k}"/><text x="${x < mid ? x - r*1.4 : x + r*1.4}" y="${i % 2 ? y + r*2.2 : y - r*0.8}" text-anchor="${x < mid ? 'end' : 'start'}" style="font-size:${11*k}px;stroke-width:${3*k}px">${esc(s.loc.label.split(',')[0])}</text>`; }).join('') +
-    (wor ? `<text x="${x0 + 10*k}" y="${y0 + h - 10*k}" style="font-size:${11*k}px;stroke-width:${3*k}px">+ ${pct(wor.w)} chance outside the US (world-average grid)</text>` : '');
+  svg.innerHTML = `<path class="land" d="${land.d}"/>` + sc.filter(s => s.loc.id !== 'WOR').map((s,i) => { const [x,y] = P(s); const r = (5 + 5*s.w)*k; const c = heat(s.loc.kg_per_kwh);
+    return `<circle cx="${x}" cy="${y}" r="${r*1.9}" fill="${c}" opacity=".18"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="#fff" stroke-width="${1.2*k}"/><text x="${x < mid ? x - r*1.4 : x + r*1.4}" y="${i % 2 ? y + r*2.2 : y - r*0.8}" text-anchor="${x < mid ? 'end' : 'start'}" style="font-size:${13*k}px;stroke-width:${3.5*k}px">${esc(s.loc.label.split(',')[0])}</text>`; }).join('') +
+    '';
 }
 function drawT(){
   LS.set('trace', TS);
@@ -750,11 +754,11 @@ function drawT(){
   if (TS.sel >= sc.length) TS.sel = 0;
   drawMap(sc);
   const badge = tag(r.certainty === 'verified' ? 'measured' : r.certainty).replace('>measured<', '>verified location<');
-  $('#t-disc').innerHTML = `<div>${badge} <b>${esc(r.label)}</b></div><p class="note" style="margin:6px 0 0">${esc(r.disclosed)} ${r.doc ? `<a href="${esc(r.doc)}" target="_blank" rel="noopener">Provider documentation</a>` : ''}</p>`;
+  $('#t-disc').innerHTML = `<div>${badge} <b>${esc(r.label)}</b></div><p class="note" style="margin:6px 0 0">${esc(r.disclosed)} ${r.doc ? `<a href="${esc(r.doc)}" target="_blank" rel="noopener">Provider documentation</a>` : ''}</p>${(w => w ? `<span class="mapnote">Plus a ${pct(w.w)} chance the request is served outside the US (world-average grid)</span>` : '')(sc.find(s => s.loc.id === 'WOR'))}`;
   const ex = k => sc.reduce((t,s) => t + s.w*(s.lo[k]+s.hi[k])/2, 0);
   const kmin = Math.min(...sc.map(s => s.lo.kg)), kmax = Math.max(...sc.map(s => s.hi.kg));
   $('#t-sum').innerHTML = `<div class="note">One “${esc(T.find(t => t.id === TS.task).label)}” request, ${TS.tok.toLocaleString()} output tokens</div><div class="pick" style="font-size:clamp(26px,3vw,34px)">${esc(M.find(m => m.id === TS.model).label)}</div>
-  <div class="big" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><b>${fmtWh(ex('fac'))}</b><span>electricity, expected</span></div><div><b>${fmtG(ex('kg'))}</b><span>CO2e, range ${fmtG(kmin)} to ${fmtG(kmax)}</span></div><div><b>${ml(ex('w'))}</b><span>water consumed</span></div><div><b>${fmtG(ex('emb'))}</b><span>hardware manufacturing share</span></div></div>
+  <div class="big" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><b>${fmtWh(ex('fac'))}</b><span>electricity, expected</span></div><div><b>${fmtG(ex('kg'))}</b><span>CO2e, expected<br>range ${rg(kmin, kmax, fmtG)}</span></div><div><b>${ml(ex('w'))}</b><span>water consumed</span></div><div><b>${fmtG(ex('emb'))}</b><span>hardware manufacturing share</span></div></div>
   <p class="note">${tag('modeled')} energy and water · location ${tag(r.certainty === 'verified' ? 'provider-reported' : r.certainty).replace('provider-reported<', r.certainty === 'verified' ? 'verified<' : 'provider-reported<')}</p>
   ${a.warnings.length ? `<p class="note">EcoLogits notes: ${a.warnings.map(w => esc(w.replace(/-/g,' '))).join('; ')}. Expect lower precision.</p>` : ''}`;
   $('#t-tab').innerHTML = `<thead><tr><th>Location</th><th>Why it's listed</th><th class="num">Likelihood</th><th class="num">Grid kg CO2e/kWh</th><th class="num">CO2e</th><th class="num">Water</th></tr></thead><tbody>` + sc.map((s,i) => `<tr data-i="${i}" class="${i===TS.sel?'sel':''}" tabindex="0"><td><b>${esc(s.loc.label)}</b></td><td>${esc(s.why)}${s.src ? ` <a href="${esc(s.src)}" target="_blank" rel="noopener">source</a>` : ''}</td><td class="num">${pct(s.w)} ${tag(s.label === 'verified' ? 'measured' : s.label).replace('>measured<','>verified<')}</td><td class="num">${s.loc.kg_per_kwh.toFixed(3)}<div class="note">${esc(s.loc.grid_source)}</div></td><td class="num">${rg(s.lo.kg, s.hi.kg, fmtG)}</td><td class="num">${rg(s.lo.w, s.hi.w, ml)}</td></tr>`).join('') + '</tbody>';
@@ -783,7 +787,10 @@ function show(){
   const v = document.getElementById('v-' + id) ? id : 'home';
   document.querySelectorAll('section.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
   document.querySelectorAll('nav a').forEach(a => { if (a.getAttribute('href') === '#' + v) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+  const cur = document.querySelector('nav a[aria-current]'); if (cur) { const n = cur.parentElement; n.scrollLeft = cur.offsetLeft - n.offsetLeft - (n.clientWidth - cur.offsetWidth)/2; }
+  if (v === 'trace') requestAnimationFrame(() => drawMap(trace().sc));
 }
+{ let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (location.hash === '#trace') drawMap(trace().sc); }, 150); }); }
 addEventListener('hashchange', () => { show(); scrollTo(0,0); });
 if ('serviceWorker' in navigator && location.protocol === 'https:') { try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch(e) {} }
 drawRouter(); drawCompare(); drawSavRows(); drawSav(); drawWfRows(); drawWf(); drawReg(); show();
