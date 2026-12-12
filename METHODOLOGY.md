@@ -1,0 +1,38 @@
+# Methodology
+
+## 1. Unit of analysis
+Resources per **successfully completed business task** = all model calls, retries, escalations, tool calls and retrievals that share one task ID (see `tracking.py`), divided by successful completions.
+
+## 2. Energy
+**API (proprietary) models — modeled.** EcoLogits 0.12 (`ecologits.estimations.text_impacts`):
+- GPU energy per output token = α·e^(β·batch)·P_active + γ (fitted on ML.ENERGY data), batch = 64.
+- Server (non-GPU) energy = latency × server power share; latency from observed tokens/s and time-to-first-token where EcoLogits has them.
+- Facility energy = IT energy × PUE (provider defaults: Anthropic 1.09–1.14, OpenAI 1.20, Google 1.09, Mistral 1.16).
+- Closed models have **ranges** of active parameters → min/max energy. We show both.
+- Limitation: input tokens and prompt caching are not yet modeled by EcoLogits, so long-input tasks are under-estimated.
+
+**Local (self-hosted) models — measured when benchmarked.** `benchmarks/run_benchmark.py` wraps each run in a CodeCarbon tracker (time-integrated power, 1 s sampling). Boundary: device-level (CPU+GPU+RAM), **not** facility-level; idle power is included in the window, so we recommend also measuring a no-load baseline and subtracting it. On Mac, `sudo` is needed for powermetrics; otherwise results are labeled *modeled*. Until measured, the website shows the EcoLogits datacenter figure as a labeled proxy.
+
+## 3. Carbon
+- Operational, location-based: kg CO2e = facility kWh × annual-average grid factor (EcoLogits mix table; default USA 0.384 kg/kWh for US providers).
+- PUE applied once (inside energy). No separate cooling term → no double counting.
+- Embodied (GPU + server manufacturing, amortized over 3 years by usage time) reported **separately**.
+- Water: EcoLogits WCF = IT energy × (on-site WUE + PUE × grid water intensity).
+- Marginal/consequential analysis is **not** performed: requires WattTime/Electricity Maps. Region comparisons use annual averages and are labeled "executable only if you control the region".
+
+## 4. Cost
+API: tokens × provider-listed price (standard tier). Local: kWh × $0.15/kWh (assumed; replace with your tariff). Hardware capex is not included.
+
+## 5. Probability of success
+Preferred: measured success rate per (model, task type) from `benchmarks/results.json`, graded objectively (numeric tolerance, regex, required-content, executed unit tests). No model grades its own output.
+Fallback prior (assumed): p = 1 / (1 + e^(−1.6·(tier − difficulty − 0.5·q + 0.5))), where tier = provider positioning 1–5, difficulty = 1–5 per task type, q = 0/1/2 for basic/standard/high quality.
+
+## 6. Routing (multi-objective, quality-constrained)
+For each allowed model m with fallback f (the most capable allowed model):
+- E[cost] = cost_m + (1 − p_m)·cost_f; same for kWh, kg CO2e and seconds.
+- Hard constraints: approved providers, local-only (data security), final success ≥ 0.9, first-try p ≥ 0.5, max cost, max time.
+- Score = w_cost·norm(E[cost]) + w_carbon·norm(E[kg]) + w_time·norm(E[s]); weights from the user's priority. Lowest score wins.
+- Explanation lists the pick, p and its source, expected cost/energy/CO2e with range, savings vs the largest model, runner-ups, and invalidating conditions.
+
+## 7. Evaluation design (to run)
+Compare largest-model, cheapest-model, rule-based, quality-constrained (and later ML) routing on the benchmark suite with ≥3 repeated trials, fixed prompts, temperature 0, and documented hardware. Metrics: energy, CO2e, cost and latency per successful task; accuracy; retry rate; routing regret (vs oracle best model per task). Current strategy figures on the website are **modeled** with assumed priors, not experimental results.

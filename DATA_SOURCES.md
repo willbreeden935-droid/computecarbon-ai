@@ -1,0 +1,28 @@
+# Data source registry
+
+Status key: **integrated** (used in code now) · **planned** (verified to exist, not wired in) · **not used**.
+Access/licence facts were checked on 2026-12-12 where marked ✔; others should be re-verified before use.
+
+| Source | What it provides | Status | Access / licence | Coverage & update | Measurement boundary / limitations |
+|---|---|---|---|---|---|
+| EcoLogits 0.12.0 ✔ | Model parameter estimates (312 models), energy regression (GPU + server), PUE/WUE per provider, country electricity mixes (GWP, water, PE, ADPe) | integrated | pip, MPL-2.0 | Major API providers + HF models; releases several times a year | Energy depends only on **output** tokens in 0.12; closed-model sizes are estimated ranges; facility-level energy (IT × PUE) |
+| CodeCarbon 3.3.3 ✔ | Local CPU/GPU/RAM energy tracking; Google Cloud region carbon table (40 regions); country energy mix | integrated (regions, benchmark harness) | pip, MIT | Region table as packaged; local tracking any time | On Macs, measured only with `powermetrics` (sudo); otherwise TDP-based estimate → labeled *modeled* |
+| Anthropic pricing page ✔ | $/M tokens | integrated | public web | checked 2026-12-12 | Haiku 5.5 has a >100k-token tier (modeled) |
+| OpenAI pricing page ✔ | $/M tokens | integrated | public web | checked 2026-12-12 | Page shows two tables; GPT-6 Luna standard price inferred, marked *assumed* |
+| Google Gemini API pricing ✔ | $/M tokens, scheduled 2027 price change | integrated | public web | checked 2026-12-12 | Gemini 3.6 Flash rises on 2027-01-01 (monitor flags it) |
+| Google Cloud region carbon | g CO2e/kWh by region | integrated via CodeCarbon | public | annual | Location-based annual average; Google's carbon-free-energy % not used |
+| ML.ENERGY Leaderboard | Measured GPU energy per response for open models | planned | public | periodic | GPU-only energy on H100/A100; use to calibrate local estimates |
+| Hugging Face AI Energy Score | Standardized energy ratings for open models by task | planned | public | periodic | Specific hardware and task set |
+| MLPerf Inference | Throughput/power for hardware | planned | public results | ~2×/year | Vendor-submitted; not per-task |
+| NVIDIA NVML / Apple powermetrics / Intel RAPL | Direct power telemetry | integrated via CodeCarbon | local | real time | Device-level; excludes facility overheads |
+| Electricity Maps | Hourly/marginal grid intensity | planned | API key (free tier limited) | hourly | Needed for temporal shifting; paid for commercial use |
+| WattTime | Marginal emissions (MOER) | planned | API key | 5-minute | US-focused free signal; marginal ≠ average accounting |
+| Ember | Annual/monthly generation & intensity by country | planned | CC-BY | monthly/annual | Country averages |
+| EIA (Form 930, electricity prices) | US hourly balancing-authority data, retail prices | planned | public API key | hourly / monthly | US only |
+| Cloud sustainability reports (Google, Microsoft, AWS) | PUE, WUE, renewable %, fleet emissions | partial (EcoLogits PUE defaults) | public PDFs | annual | Fleet averages; not per-request |
+| OpenTelemetry GenAI semantic conventions | Standard attribute names for LLM spans | integrated (`to_otel_attributes`) | Apache-2.0 | evolving spec | Naming only; exporter not configured |
+| Published studies (e.g., Luccioni et al. "Power Hungry Processing"; Google's 2025 Gemini per-prompt disclosure) | Per-query energy evidence | planned for validation | papers | one-off | Different boundaries; use for cross-checks only |
+
+## Rules
+- No provider electricity use, hardware spec or data-center location is invented. Where unknown, EcoLogits' documented assumptions are used and shown as ranges.
+- Every catalog price has a `price_source` URL and `price_status`.

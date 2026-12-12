@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ComputeCarbon AI</title>
+<meta name="claude:search" content="ComputeCarbon AI is an interactive tool that picks the AI model that can do a job well for the least money, electricity and carbon. You choose a task such as writing an email or analyzing a spreadsheet, set how good the result must be, and compare models, grid regions and yearly savings. It has a dark animated energy-network landing page, a live model-picker preview, and clean white tool pages with bars, ranges and plain-language explanations; also known as an AI carbon calculator or model router.">
+<meta name="description" content="Find the AI model that does the job for the least money, electricity and carbon. Compare models, meter AI credits, and estimate savings.">
+<meta name="theme-color" content="#06100d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="ComputeCarbon AI">
+<meta property="og:description" content="Every AI task, done right, for the least energy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a1210);--bg2:light-dark(#f4f7f5,#0f1a17);--card:light-dark(#ffffff,#13201c);--card2:light-dark(#f1f5f3,#182722);
+--ink:light-dark(#0b1411,#ecf3ef);--ink2:light-dark(#4a5852,#a9b8b1);--ink3:light-dark(#7b8a84,#7f918a);--line:light-dark(#e2e8e5,#24342e);
+--em:light-dark(#0b8a5f,#34d399);--em2:light-dark(#0f9d6e,#10b981);--emsoft:light-dark(#e4f5ed,#0f2e24);--emline:light-dark(#bfe6d4,#1d4a3b);
+--amber:light-dark(#b45309,#fbbf24);--ambersoft:light-dark(#fdf1e3,#33240e);
+--shadow:0 1px 2px rgba(10,20,16,.05),0 24px 48px -32px rgba(10,20,16,.35)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg2);color:var(--ink);font:16px/1.55 "Manrope",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.mono,.kpi,.big b,.row .v,td.num{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+h1,h2,h3{font-weight:800;line-height:1.05;margin:0 0 .4em;letter-spacing:-.03em;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,40px)}h3{font-size:18px;line-height:1.25;letter-spacing:-.01em}
+p{max-width:68ch}
+a{color:var(--em)}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+header{position:sticky;top:0;z-index:20;background:light-dark(rgba(255,255,255,.86),rgba(10,18,16,.86));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+header .wrap{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;margin-right:auto;white-space:nowrap;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#34d399,#0b8a5f);display:grid;place-items:center;box-shadow:0 8px 20px -10px rgba(16,185,129,.8);flex:none}
+.mark svg{width:18px;height:18px}
+nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav a{color:var(--ink2);text-decoration:none;padding:8px 11px;border-radius:999px;white-space:nowrap;font-weight:600;font-size:14px;flex:none}
+nav a:hover{color:var(--ink)}
+nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
+section.view{display:none}section.view.on{display:block}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--em);background:var(--emsoft);border:1px solid var(--emline);border-radius:999px;padding:5px 12px;margin-bottom:16px}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--em)}
+.lede{font-size:18px;color:var(--ink2);margin:0 0 28px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(16px,2.6vw,32px);align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,2.4vw,28px);box-shadow:var(--shadow)}
+label{display:block;font-weight:700;font-size:14.5px;margin:16px 0 7px}
+label:first-child{margin-top:0}
+select,input{font:inherit;font-size:16px;width:100%;min-height:46px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink)}
+select:hover,input:hover{border-color:var(--emline)}
+input[type=checkbox]{width:20px;min-height:20px;accent-color:var(--em2)}
+.check{display:flex;gap:10px;align-items:center;font-weight:600}
+:focus-visible{outline:2px solid var(--em2);outline-offset:2px}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:4px;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:4px}
+.seg button{font:inherit;font-weight:600;font-size:14.5px;min-height:42px;border-radius:10px;border:0;background:transparent;color:var(--ink2);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08),0 6px 16px -8px rgba(10,20,16,.35)}
+.btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:700;font-size:15px;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid transparent;cursor:pointer;text-decoration:none}
+.btn-em{background:#10b981;color:#04130d}
+.btn-em:hover{box-shadow:0 14px 30px -12px rgba(16,185,129,.8)}
+.btn-line{background:transparent;color:#e8f3ee;border-color:rgba(232,243,238,.3)}
+button.ghost{font:inherit;font-weight:600;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.pick{font-size:clamp(30px,4.2vw,44px);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin:4px 0 12px}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:18px 0}
+.big div{background:var(--card);padding:14px}
+.big b{display:block;font-size:clamp(20px,2.4vw,26px);font-weight:600;letter-spacing:-.03em}
+.big span{font-size:13px;color:var(--ink3);font-weight:600}
+@media(max-width:480px){.big{grid-template-columns:minmax(0,1fr)}}
+.why{margin:0;padding-left:20px}.why li{margin:7px 0;color:var(--ink2)}.why b{color:var(--ink)}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:99px;margin-right:4px;white-space:nowrap;border:1px solid var(--line);background:var(--card2);color:var(--ink2)}
+.tag::before{font-size:10px}
+.t-measured::before{content:"●"}.t-modeled::before{content:"▲";color:var(--em)}.t-assumed::before{content:"■";color:var(--amber)}.t-provider-reported::before{content:"◆";color:var(--ink)}
+.rows{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:minmax(120px,14em) minmax(0,1fr) 7em;gap:12px;align-items:center;font-size:14.5px}
+.row .n{font-weight:700}.row .v{text-align:right;font-size:14px}
+.row.win .n{color:var(--em)}
+.row.out{opacity:.5}
+.track{position:relative;height:12px;background:var(--card2);border-radius:99px;overflow:hidden}
+.fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#10b981,#0b8a5f);border-radius:99px}
+.row.win .fill{background:linear-gradient(90deg,#6ee7b7,#10b981)}
+.rng{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(90deg,#10b981 0 3px,transparent 3px 6px);opacity:.5}
+.row.out .fill{background:var(--ink3)}
+.fill.hi{background:linear-gradient(90deg,#fbbf24,#d97706)}
+@media(max-width:560px){.row{grid-template-columns:minmax(0,1fr) 6.5em}.row .track{grid-column:1/-1;order:3}}
+.note{font-size:13.5px;color:var(--ink3)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--card);border-radius:16px;overflow:hidden}
+th,td{text-align:left;padding:12px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;color:var(--ink3);font-size:13px;background:var(--card2)}
+td.num,th.num{text-align:right}td.num{white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.cols>div:not(.panel):not(.plain){background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,2.4vw,26px);box-shadow:var(--shadow)}
+.kpi{font-size:clamp(34px,5vw,56px);font-weight:600;line-height:1;letter-spacing:-.04em;margin:6px 0 10px}
+.hl{background:radial-gradient(120% 140% at 100% 0%,#14513c 0%,#0a1210 60%);color:#e8f3ee;border-radius:20px;padding:clamp(20px,2.6vw,32px);box-shadow:var(--shadow)}
+.hl .kpi{color:#6ee7b7}.hl .note{color:#a9c4b8}
+.feed{padding:0;margin:0}
+.feed li{margin:0 0 12px;list-style:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.feed li b{display:block;margin-bottom:4px}
+.step{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) 44px;gap:8px;align-items:end;margin-bottom:10px}
+@media(max-width:640px){.step{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.step label{margin:0 0 5px;font-size:13px;color:var(--ink3)}
+/* landing */
+.hero{position:relative;overflow:hidden;background:#06100d;color:#e8f3ee;padding:clamp(56px,8vw,110px) max(5vw,16px) clamp(40px,6vw,80px)}
+#net{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 30% 40%,rgba(6,16,13,.15),rgba(6,16,13,.85));pointer-events:none}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero .wrap.sw{display:block}
+.hero h1{font-size:clamp(40px,6vw,72px);line-height:1.0;letter-spacing:-.04em;color:#f3faf6}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#6ee7b7,#10b981);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lede{color:#b9cec5;font-size:clamp(17px,1.7vw,20px)}
+.hero .eyebrow{background:rgba(16,185,129,.12);border-color:rgba(110,231,183,.3);color:#6ee7b7}.hero .eyebrow i{background:#6ee7b7}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.demo{background:rgba(15,26,23,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(110,231,183,.18);border-radius:20px;box-shadow:0 40px 90px -40px rgba(0,0,0,.8);overflow:hidden}
+.winbar{display:flex;gap:7px;align-items:center;padding:12px 16px;border-bottom:1px solid rgba(110,231,183,.12)}
+.winbar i{width:10px;height:10px;border-radius:50%;background:#2a3d36}
+.winbar span{margin-left:8px;font:12px "IBM Plex Mono",monospace;color:#7f918a}
+.winbody{padding:20px 22px}
+.typed{font-size:15px;color:#e8f3ee;background:rgba(255,255,255,.04);border:1px solid rgba(110,231,183,.14);border-radius:12px;padding:12px 14px;min-height:50px}
+.caret{display:inline-block;width:2px;height:1.05em;background:#6ee7b7;vertical-align:-2px;margin-left:2px}
+@media(prefers-reduced-motion:no-preference){.caret{animation:blink 1s steps(1) infinite}}
+@keyframes blink{50%{opacity:0}}
+.wpick{font-size:13px;color:#7f918a;margin:16px 0 2px;font-weight:600}
+.wname{font-size:clamp(24px,2.8vw,32px);font-weight:800;letter-spacing:-.03em;color:#f3faf6}
+.wk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:rgba(110,231,183,.14);border-radius:12px;overflow:hidden;margin-top:14px}
+.wk div{background:#0c1714;padding:10px 12px}
+.wk b{display:block;font:600 18px "IBM Plex Mono",monospace;color:#6ee7b7}
+.wk span{font-size:12px;color:#7f918a}
+@media(max-width:480px){.wk b{font-size:14px}}
+.wbars{margin-top:14px;display:grid;gap:7px}
+.wbar{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center;font-size:12.5px;color:#a9b8b1}
+.wbar div{height:6px;border-radius:9px;background:linear-gradient(90deg,#10b981,#6ee7b7)}
+.wbar.hi div{background:linear-gradient(90deg,#b45309,#fbbf24)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(36px,5vw,64px);position:relative;z-index:1}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stats div{border-top:1px solid rgba(110,231,183,.25);padding-top:14px}
+.stats b{display:block;font:600 clamp(26px,3.4vw,40px) "IBM Plex Mono",monospace;letter-spacing:-.04em;color:#f3faf6}
+.stats span{font-size:14px;color:#9fb5ab}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
+@media(max-width:860px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.flow{grid-template-columns:minmax(0,1fr)}}
+.node{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.ic{width:44px;height:44px;border-radius:12px;background:var(--emsoft);display:grid;place-items:center;margin-bottom:14px}
+.ic svg{width:22px;height:22px;stroke:var(--em);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.node p{color:var(--ink2);margin:0;font-size:15px}
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:860px){.feats{grid-template-columns:minmax(0,1fr)}}
+.feat{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
+.feat:hover{border-color:var(--emline)}
+@media(prefers-reduced-motion:no-preference){.feat:hover{transform:translateY(-2px)}}
+.feat p{color:var(--ink2);margin:0 0 10px;font-size:15px}.feat span{font-weight:700;color:var(--em);font-size:14.5px}
+.faq{max-width:780px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;padding:18px 0;font-weight:700;font-size:16.5px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";font-weight:600;color:var(--ink3)}.faq details[open] summary::after{content:"−"}
+.faq details p{color:var(--ink2);margin:0 0 18px}
+.cols>div .panel{box-shadow:none;border:0;padding:0;background:none}
+.meter{display:grid;grid-template-columns:116px minmax(0,1fr);gap:18px;align-items:center}
+@media(max-width:480px){.meter{grid-template-columns:minmax(0,1fr)}}
+.ring{width:116px;height:116px}
+.ring text{font:600 20px "IBM Plex Mono",monospace;fill:var(--ink)}
+.tl{position:relative;height:30px;margin:14px 0 4px;background:var(--card2);border-radius:8px}
+.tl .used{position:absolute;left:0;top:0;bottom:0;border-radius:8px;background:linear-gradient(90deg,#10b981,#0b8a5f)}
+.tl i{position:absolute;top:-4px;bottom:-4px;width:3px;border-radius:2px}
+.tl .today{background:var(--ink)}.tl .out{background:#d97706}.tl .rt{background:#10b981}
+.tlk{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink2)}
+.tlk span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.st{font-weight:700}.st.bad{color:var(--amber)}.st.ok{color:var(--em)}
+.center{text-align:center}.center p{margin-inline:auto}
+footer{background:#06100d;color:#b9cec5}
+footer a{color:#6ee7b7}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:calc(8em + 12px);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--ink3);font-family:"Manrope",sans-serif}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.fill{transition:width .35s ease}}
+</style>
+
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="#home"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#04130d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>ComputeCarbon AI</a>
+<nav aria-label="Sections">
+<a href="#home">Overview</a><a href="#router">Best AI</a><a href="#compare">Compare</a><a href="#savings">Savings</a><a href="#credits">Credits</a><a href="#workflow">Workflows</a><a href="#regions">Regions</a><a href="#feed">Updates</a><a href="#method">Method</a>
+</nav></div></header>
+
+<main>
+<section class="view" id="v-home">
+<div class="hero"><canvas id="net" aria-hidden="true"></canvas>
+<div class="wrap">
+<div><span class="eyebrow"><i></i>AI cost and carbon intelligence</span>
+<h1>Every AI task, done right, for the <em>least energy</em>.</h1>
+<p class="lede">ComputeCarbon AI shows what each AI job really costs in money, electricity and CO2e, then picks the model that does it well for less, and explains why in plain English.</p>
+<div class="ctas"><a class="btn btn-em" href="#router">Find the best AI for a task</a><a class="btn btn-line" href="#savings">Estimate my savings</a></div></div>
+<div class="demo" aria-label="Live example of the model picker">
+<div class="winbar"><i></i><i></i><i></i><span>computecarbon · router</span></div>
+<div class="winbody"><div class="typed"><span id="h-type"></span><span class="caret"></span></div>
+<div class="wpick">Best pick at “Solid” quality</div><div class="wname" id="h-name">…</div>
+<div class="wk"><div><b id="h-c">–</b><span>per task</span></div><div><b id="h-e">–</b><span>electricity</span></div><div><b id="h-g">–</b><span>CO2e</span></div></div>
+<div class="wbars" id="h-bars"></div></div></div>
+</div>
+<div class="wrap sw"><div class="stats" id="h-stats"></div></div>
+</div>
+<div class="band"><div class="wrap">
+<span class="eyebrow"><i></i>How it works</span>
+<h2>From one request to a defensible number</h2>
+<p class="lede">The unit we measure is a finished task, including the retries and hand-offs that per-prompt calculators miss.</p>
+<div class="flow">
+<div class="node"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/></svg></div><h3>Describe the job</h3><p>Pick a task type, the quality you need and what matters most: cost, carbon or speed.</p></div>
+<div class="node"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div><h3>Estimate every model</h3><p>Energy from the open EcoLogits method, prices from official pages, grid carbon by country and region.</p></div>
+<div class="node"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 17l5-5 4 4 7-8"/><path d="M14 8h6v6"/></svg></div><h3>Count the failures</h3><p>A cheap model that fails hands off to a stronger one, so its true cost includes the retry.</p></div>
+<div class="node"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg></div><h3>Explain the pick</h3><p>Savings, uncertainty ranges, alternatives and what would change the answer, every time.</p></div>
+</div></div></div>
+<div class="band" style="background:var(--bg)"><div class="wrap">
+<span class="eyebrow"><i></i>Tools</span>
+<h2>Eight tools, one question: what's the leanest way to get it done?</h2>
+<div class="feats" id="h-feats" style="margin-top:24px"></div>
+</div></div>
+<div class="band"><div class="wrap faq">
+<h2>Questions people ask</h2>
+<details><summary>Do you measure ChatGPT's or Claude's real electricity use?</summary><p>No one outside those companies can. We model it with EcoLogits from the model's estimated size and output length, and always show a range. Numbers are marked ▲ modeled.</p></details>
+<details><summary>Where do prices come from?</summary><p>The official Anthropic, OpenAI and Google pricing pages, checked on the date in the footer. One OpenAI price was ambiguous and is marked ■ assumed.</p></details>
+<details><summary>How do you know which model is good enough?</summary><p>Today, from a stated assumption based on each model's size class. The included benchmark kit replaces this with measured success rates on your own tasks.</p></details>
+<details><summary>Can I use this for official emissions reporting?</summary><p>Treat it as decision support. It follows location-based accounting, applies data-center overhead once and keeps hardware emissions separate, but closed-model figures are estimates.</p></details>
+</div></div>
+</section>
+<section class="view band" id="v-router"><div class="wrap">
+<span class="eyebrow"><i></i>Model picker</span>
+<h1>Pick the AI that gets the job done for the least money and carbon</h1>
+<p class="lede">Tell us the job and how good the answer must be. We compare every model, count the cost of retries when a small model fails, and explain the pick in plain words.</p>
+<div class="grid">
+<form class="panel" id="rf" onsubmit="return false">
+<label for="r-task">What do you need done?</label>
+<select id="r-task"></select>
+<label>How good must the result be?</label>
+<div class="seg" id="r-q" role="group" aria-label="Quality">
+<button type="button" data-v="basic">Good enough</button><button type="button" data-v="standard">Solid</button><button type="button" data-v="high">Top quality</button></div>
+<label>What matters most?</label>
+<div class="seg" id="r-p" role="group" aria-label="Priority">
+<button type="button" data-v="balanced">Balanced</button><button type="button" data-v="carbon">Lowest carbon</button><button type="button" data-v="cost">Lowest cost</button><button type="button" data-v="speed">Fastest</button></div>
+<label for="r-budget">Most I'll pay per task (optional, $)</label>
+<input id="r-budget" type="number" min="0" step="0.001" placeholder="No limit" inputmode="decimal">
+<label for="r-time">Longest I'll wait (optional, seconds)</label>
+<input id="r-time" type="number" min="0" step="1" placeholder="No limit" inputmode="decimal">
+<label>Allowed providers</label>
+<div id="r-prov"></div>
+<label class="check" style="margin-top:12px"><input type="checkbox" id="r-local"> Data must stay on our own computers</label>
+</form>
+<div>
+<div class="panel" id="r-out" aria-live="polite"></div>
+<h3 style="margin-top:24px">Every model, best first for your priority</h3>
+<p class="note">Solid bar: expected cost including likely retries. Faded rows were ruled out, with the reason.</p>
+<div class="rows" id="r-rows"></div>
+</div></div>
+</div></section>
+
+<section class="view band" id="v-compare"><div class="wrap">
+<span class="eyebrow"><i></i>Model comparison</span>
+<h1 id="c-h">The same task can use far more electricity on one model than another</h1>
+<p class="lede">Choose a task to see cost, electricity and emissions for one run on each model. Striped ends show the uncertainty range: providers don't disclose their hardware, so energy is modeled, not measured.</p>
+<div class="panel" style="max-width:520px;margin-bottom:20px"><label for="c-task">Task</label><select id="c-task"></select></div>
+<div class="cols" style="margin-bottom:24px">
+<div><h3>Electricity per task (Wh)</h3><div class="rows" id="c-e"></div></div>
+<div><h3>Price per task (US$)</h3><div class="rows" id="c-c"></div></div>
+</div>
+<div class="scroll"><table class="stack" id="c-t"></table></div>
+<p class="note">Quality level is an assumption based on how each provider positions the model (small, mid, frontier). It is not a test score. Run the benchmark kit to replace it with measured success rates.</p>
+</div></section>
+
+<section class="view band" id="v-savings"><div class="wrap">
+<span class="eyebrow"><i></i>Savings calculator</span>
+<h1>What would smarter routing save your organization in a year?</h1>
+<p class="lede">Enter how many tasks of each kind you run per month and the model you use today. Example numbers are filled in so you can see how it works.</p>
+<div class="grid">
+<div class="panel"><div id="s-rows"></div>
+<button class="ghost" type="button" id="s-add">Add a task type</button>
+<label for="s-q">Required quality</label>
+<select id="s-q"><option value="basic">Good enough</option><option value="standard" selected>Solid</option><option value="high">Top quality</option></select>
+<label for="s-p">Priority</label>
+<select id="s-p"><option value="balanced">Balanced</option><option value="carbon">Lowest carbon</option><option value="cost">Lowest cost</option><option value="speed">Fastest</option></select>
+<p class="note">Example portfolio, not real company data.</p></div>
+<div><div class="hl" id="s-out"></div><div class="scroll" style="margin-top:20px"><table class="stack" id="s-t"></table></div><p class="note">A minus sign means the suggestion costs more than today's model, because your priority also weighs carbon and speed. Choose "Lowest cost" to see pure cost savings.</p></div>
+</div></div></section>
+
+<section class="view band" id="v-credits"><div class="wrap">
+<span class="eyebrow"><i></i>Credits &amp; meters</span>
+<h1>Know when your AI credits run out, and what each team really spends</h1>
+<p class="lede">Most companies prepay AI providers or commit to a yearly spend. Meter each team's usage against those credits, see the run-out date, set a carbon budget, and charge teams an internal carbon price.</p>
+<div class="panel" style="margin-bottom:20px"><div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))">
+<div class="plain"><h3>Credit pools</h3><div id="k-pools"></div><button class="ghost" type="button" id="k-addp">Add a credit pool</button></div>
+<div class="plain"><h3>Team usage</h3><div id="k-use"></div><button class="ghost" type="button" id="k-addu">Add a team</button></div></div>
+<div class="cols" style="margin-top:8px">
+<div class="plain"><label for="k-budget">Carbon budget for the period (kg CO2e)</label><input id="k-budget" type="number" min="0" step="1"></div>
+<div class="plain"><label for="k-price">Internal carbon price ($ per tonne CO2e)</label><input id="k-price" type="number" min="0" step="5"></div></div>
+<p class="note">Example pools and teams, not real company data. The carbon price is your own policy choice.</p>
+</div>
+<div class="grid" style="grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)"><div id="k-meters" class="rows" style="gap:16px"></div>
+<div><div class="panel" id="k-carbon"></div>
+<h3 style="margin-top:22px">Chargeback by team, whole period</h3>
+<div class="scroll"><table class="stack" id="k-teams"></table></div>
+<p class="note">Spend uses official list prices; electricity and CO2e are ▲ modeled. Buying offsets doesn't reduce these emissions and should be reported separately.</p></div>
+</div></div></section>
+<section class="view band" id="v-workflow"><div class="wrap">
+<span class="eyebrow"><i></i>Workflow explorer</span>
+<h1>Find the step that burns the most energy in an AI agent</h1>
+<p class="lede">An AI agent often makes many calls to finish one job. List the steps below to see which ones dominate the footprint, and where a smaller model could do the work.</p>
+<div class="panel"><div id="w-steps"></div>
+<button class="ghost" type="button" id="w-add">Add a step</button>
+<p class="note">Example research-agent workflow, not measured data.</p></div>
+<div class="cols" style="margin-top:20px"><div><h3>Share of electricity by step</h3><div class="rows" id="w-bars"></div></div>
+<div class="panel" id="w-sum"></div></div>
+</div></section>
+
+<section class="view band" id="v-regions"><div class="wrap">
+<span class="eyebrow"><i></i>Global carbon map</span>
+<h1>Where a computer runs can change its emissions more than tenfold</h1>
+<p class="lede">The same electricity is far cleaner in Quebec or France than in Poland or South Africa. This matters when you run models on your own servers or choose a cloud region. Most AI providers don't let you pick where an API request runs, so for them this is a what-if.</p>
+<div class="cols">
+<div><h3>Country grid, kg CO2e per kWh (annual average; amber = above 0.35)</h3><div class="rows" id="g-c"></div></div>
+<div><div class="panel"><label for="g-task">If we ran 1 million of these…</label><select id="g-task"></select>
+<label for="g-m">on this self-hosted or open model</label><select id="g-m"></select></div>
+<h3 style="margin-top:18px">Emissions by Google Cloud region (kg CO2e)</h3><div class="rows" id="g-r"></div></div>
+</div>
+<p class="note">Country factors: EcoLogits electricity-mix table. Cloud regions: Google's published region carbon data as packaged in CodeCarbon. Hourly variation is not shown; non-urgent jobs can often move to cleaner hours with a live grid feed such as Electricity Maps or WattTime.</p>
+</div></section>
+
+<section class="view band" id="v-feed"><div class="wrap">
+<span class="eyebrow"><i></i>Live intelligence</span>
+<h1>What changed, and how it moves the recommendations</h1>
+<p class="lede">The monitor checks model releases daily, prices weekly and grid data yearly. Each finding is logged with its effect.</p>
+<div class="grid"><ul class="feed" id="f-list"></ul>
+<div><h3>Routing strategies compared across a mixed workload</h3><p class="note">100 tasks of each type. Modeled with assumed success rates, not an experiment yet.</p><div id="f-strat"></div></div></div>
+</div></section>
+
+<section class="view band" id="v-method"><div class="wrap">
+<span class="eyebrow"><i></i>Methodology</span>
+<h1>How the numbers are made, and what they can't tell you</h1>
+<div class="cols">
+<div><h3>Every number has a label</h3>
+<p><span class="tag t-measured">measured</span> read from real hardware meters while a model ran.</p>
+<p><span class="tag t-provider-reported">provider-reported</span> published by the AI company, such as prices.</p>
+<p><span class="tag t-modeled">modeled</span> calculated from public research, with a range.</p>
+<p><span class="tag t-assumed">assumed</span> a stated starting guess you should replace with your own data.</p></div>
+<div><h3>Electricity</h3><p>For API models we use EcoLogits, an open-source method that estimates GPU and server energy from a model's size and the number of words it writes, then multiplies by the data center's efficiency (PUE) once. Nobody outside OpenAI, Anthropic or Google can measure their real electricity use, so we show ranges. Input length isn't modeled yet by EcoLogits.</p></div>
+<div><h3>Carbon</h3><p>Emissions = electricity × the average carbon intensity of the local grid (location-based accounting). Hardware manufacturing emissions are reported separately. We don't claim to know which data center served a request.</p></div>
+<div><h3>Choosing a model</h3><p>The router estimates the chance each model succeeds, adds the cost of escalating to a stronger model when it fails, removes models that break your rules, then scores the rest on cost, carbon and speed by your priority.</p></div>
+<div><h3>Known limits</h3><p>No benchmark has been run yet, so success rates are assumptions. Token counts per task are typical values. Local-model energy is a stand-in until measured on your machine. Marginal (hour-by-hour) emissions need a paid grid data feed.</p></div>
+<div><h3>Sources</h3><p id="m-src" class="note"></p></div>
+</div></div></section>
+</main>
+
+<footer class="band"><div class="wrap"><p><b style="color:#f3faf6">ComputeCarbon AI</b> · a Duke Master of Environmental Management project prototype. Prices checked <span id="ft-date"></span>. Energy figures are ▲ modeled estimates for decision support, not audited reporting. Data: EcoLogits, CodeCarbon, Google Cloud, official provider pricing pages.</p><p style="font-size:13px;color:#7f918a">The animated network is a stylized illustration: green dots represent cleaner grids, amber dots higher-carbon grids.</p></div></footer>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const M = D.models, T = D.task_types;
+const QL = {basic:0, standard:1, high:2};
+const W = {balanced:{c:1/3,k:1/3,t:1/3}, carbon:{c:.15,k:.7,t:.15}, cost:{c:.7,k:.15,t:.15}, speed:{c:.15,k:.15,t:.7}};
+const ELEC = 0.15; // assumed $/kWh for self-hosted models
+const LS = {get(k,d){try{return JSON.parse(localStorage.getItem('cc-'+k))??d}catch(e){return d}}, set(k,v){try{localStorage.setItem('cc-'+k,JSON.stringify(v))}catch(e){}}};
+
+function est(m, tin, tout){
+  const e = m.coef.energy_kwh, b = m.coef.embodied_kgco2e;
+  const lo = e.a_low + e.b_low*tout, hi = e.a_high + e.b_high*tout, mid = (lo+hi)/2;
+  const g = m.coef.default_grid_kg_per_kwh;
+  let pin = m.price_in, pout = m.price_out;
+  if (m.id === 'claude-haiku-5-5' && tin > 100000) { pin = .5; pout = 2.5; }
+  const cost = m.hosting === 'local' ? mid*ELEC : (tin*pin + tout*pout)/1e6;
+  return {lo, hi, mid, kg: mid*g, kgLo: lo*g, kgHi: hi*g, emb: ((b.a_low+b.b_low*tout)+(b.a_high+b.b_high*tout))/2, cost, sec: m.lat_a + m.lat_b*tout};
+}
+function psucc(m, t, q){ const gap = m.capability_tier - t.difficulty - QL[q]*.5; return 1/(1+Math.exp(-1.6*(gap+.5))); }
+
+function route(t, o){
+  const opts = M.map(m => ({m, e: est(m, t.in_tokens, t.out_tokens), p: psucc(m, t, o.q), why: null}));
+  for (const x of opts){
+    if (o.local && x.m.hosting !== 'local') x.why = 'Data must stay on your computers';
+    else if (x.m.hosting !== 'local' && !o.prov.includes(x.m.provider)) x.why = 'Provider not allowed';
+  }
+  const allowed = opts.filter(x => !x.why);
+  const fb = allowed.reduce((a,x) => !a || x.p > a.p || (x.p === a.p && x.e.cost < a.e.cost) ? x : a, null);
+  for (const x of allowed){
+    const f = fb && fb !== x ? fb : null, q = 1 - x.p;
+    x.fb = f; x.ec = x.e.cost + (f? q*f.e.cost:0); x.ek = x.e.mid + (f? q*f.e.mid:0);
+    x.eg = x.e.kg + (f? q*f.e.kg:0); x.es = x.e.sec + (f? q*f.e.sec:0);
+    const fin = x.p + (f? q*f.p:0);
+    if (fin < .9) x.why = 'Unlikely to reach this quality';
+    else if (x.p < .5) x.why = 'Fails too often on its own';
+    else if (o.budget && x.ec > o.budget) x.why = 'Over your price limit';
+    else if (o.time && x.es > o.time) x.why = 'Slower than your limit';
+  }
+  const ok = opts.filter(x => !x.why);
+  const nz = k => { const v = ok.map(x => x[k]), lo = Math.min(...v), hi = Math.max(...v); return x => hi === lo ? 0 : (x[k]-lo)/(hi-lo); };
+  if (ok.length){ const a = nz('ec'), b = nz('eg'), c = nz('es'), w = W[o.p]; ok.forEach(x => x.score = w.c*a(x) + w.k*b(x) + w.t*c(x)); ok.sort((x,y) => x.score - y.score); }
+  const big = opts.reduce((a,x) => x.e.cost > a.e.cost ? x : a);
+  return {opts, ok, best: ok[0], big};
+}
+
+const fmt$ = v => v < 0 ? '−' + fmt$(-v) : v === 0 ? '$0' : v < .01 ? '$' + v.toPrecision(2) : '$' + v.toLocaleString(undefined,{maximumFractionDigits:v<1?3:0});
+const fmtWh = kwh => { if (kwh < 0) return '−' + fmtWh(-kwh); const w = kwh*1000; return w < 1 ? w.toFixed(3) + ' Wh' : w < 1000 ? w.toPrecision(3) + ' Wh' : (kwh).toLocaleString(undefined,{maximumFractionDigits:1}) + ' kWh'; };
+const fmtG = kg => kg < 0 ? '−' + fmtG(-kg) : kg < 1 ? (kg*1000).toPrecision(3) + ' g' : kg < 1000 ? kg.toPrecision(3) + ' kg' : (kg/1000).toLocaleString(undefined,{maximumFractionDigits:1}) + ' t';
+const pct = v => Math.round(v*100) + '%';
+const tag = s => `<span class="tag t-${esc(s)}">${esc(s)}</span>`;
+const opt = (arr, sel) => arr.map(x => `<option value="${esc(x.id)}"${x.id===sel?' selected':''}>${esc(x.label)}</option>`).join('');
+
+// ---------- Router
+const provs = [...new Set(M.filter(m => m.hosting === 'api').map(m => m.provider))];
+const R = Object.assign({task:'summarize', q:'standard', p:'balanced', budget:'', time:'', local:false, prov:provs}, LS.get('router', {}));
+$('#r-task').innerHTML = opt(T, R.task);
+$('#r-prov').innerHTML = provs.map(p => `<label class="check" style="margin:4px 0"><input type="checkbox" value="${esc(p)}" ${R.prov.includes(p)?'checked':''}> ${esc(p)}</label>`).join('');
+$('#r-budget').value = R.budget; $('#r-time').value = R.time; $('#r-local').checked = R.local;
+function seg(id, key){ const el = $(id); const set = () => el.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === R[key])); el.addEventListener('click', e => { if (e.target.dataset.v){ R[key] = e.target.dataset.v; set(); drawRouter(); } }); set(); }
+seg('#r-q','q'); seg('#r-p','p');
+$('#rf').addEventListener('input', () => {
+  R.task = $('#r-task').value; R.budget = $('#r-budget').value; R.time = $('#r-time').value; R.local = $('#r-local').checked;
+  R.prov = [...document.querySelectorAll('#r-prov input:checked')].map(i => i.value); drawRouter();
+});
+function drawRouter(){
+  LS.set('router', R);
+  const t = T.find(x => x.id === R.task);
+  const r = route(t, {q:R.q, p:R.p, budget:+R.budget||0, time:+R.time||0, local:R.local, prov:R.prov});
+  const b = r.best;
+  if (!b){ $('#r-out').innerHTML = `<h2>No model fits every rule</h2><p>Try allowing more providers, raising the price or time limit, or lowering the quality level.</p>`; }
+  else {
+    const sc = r.big.e.cost - b.ec, sk = r.big.e.mid - b.ek, sg = r.big.e.kg - b.eg;
+    const alts = r.ok.slice(1,3).map(x => esc(x.m.label)).join(' and ');
+    $('#r-out').innerHTML = `<div class="note">Our pick for “${esc(t.label)}”</div>
+    <div class="pick">${esc(b.m.label)}</div>
+    <div>${tag(b.m.price_status === 'provider-reported' ? 'provider-reported' : 'assumed')} price · ${tag('modeled')} energy · ${tag('assumed')} success rate</div>
+    <div class="big"><div><b>${fmt$(b.ec)}</b><span>per finished task</span></div><div><b>${fmtWh(b.ek)}</b><span>electricity</span></div><div><b>${fmtG(b.eg)}</b><span>CO2e</span></div></div>
+    <ul class="why">
+    <li>Gets it right first time about <b>${pct(b.p)}</b> of the time.${b.fb ? ` If not, it hands off to ${esc(b.fb.m.label)}, and the numbers above already include that.` : ''}</li>
+    ${r.big !== b ? `<li>Compared with always using ${esc(r.big.m.label)}, each task saves <b>${fmt$(sc)}</b>, <b>${fmtWh(sk)}</b> and <b>${fmtG(sg)}</b> CO2e.</li>` : ''}
+    <li>Electricity range for one run: ${fmtWh(b.e.lo)} to ${fmtWh(b.e.hi)}. Typical wait about ${Math.round(b.es)} seconds.</li>
+    ${alts ? `<li>Close alternatives: ${alts}.</li>` : ''}
+    <li class="note">This could change if real test results differ from our quality assumptions, prices change, or the provider's hidden hardware differs from EcoLogits' estimates.</li></ul>`;
+  }
+  const rows = [...r.ok, ...r.opts.filter(x => x.why)];
+  const max = Math.max(...rows.map(x => x.ec ?? x.e.cost));
+  $('#r-rows').innerHTML = rows.map(x => { const v = x.ec ?? x.e.cost; return `<div class="row ${x===b?'win':''} ${x.why?'out':''}"><div class="n">${esc(x.m.label)}${x.why?`<div class="note">${esc(x.why)}</div>`:''}</div><div class="track"><div class="fill" style="width:${Math.max(.5, v/max*100)}%"></div></div><div class="v">${fmt$(v)}</div></div>`; }).join('');
+}
+
+// ---------- Compare
+$('#c-task').innerHTML = opt(T, 'research');
+function drawCompare(){
+  const t = T.find(x => x.id === $('#c-task').value);
+  const rs = M.map(m => ({m, e: est(m, t.in_tokens, t.out_tokens)}));
+  const byE = [...rs].sort((a,b) => a.e.mid - b.e.mid), maxE = Math.max(...rs.map(x => x.e.hi));
+  $('#c-e').innerHTML = byE.map(x => `<div class="row"><div class="n">${esc(x.m.label)}</div><div class="track"><div class="fill" style="width:${Math.max(.5,x.e.lo/maxE*100)}%"></div><div class="rng" style="left:${x.e.lo/maxE*100}%;width:${(x.e.hi-x.e.lo)/maxE*100}%"></div></div><div class="v">${(x.e.mid*1000).toPrecision(2)}</div></div>`).join('');
+  $('#c-h').textContent = `The same task can use ${Math.round(byE[byE.length-1].e.mid/byE[0].e.mid)}× more electricity on one model than another`;
+  const byC = [...rs].sort((a,b) => a.e.cost - b.e.cost), maxC = Math.max(...rs.map(x => x.e.cost));
+  $('#c-c').innerHTML = byC.map(x => `<div class="row"><div class="n">${esc(x.m.label)}</div><div class="track"><div class="fill" style="width:${Math.max(.5,x.e.cost/maxC*100)}%"></div></div><div class="v">${fmt$(x.e.cost)}</div></div>`).join('');
+  $('#c-t').innerHTML = `<thead><tr><th>Model</th><th>Who runs it</th><th class="num">Price in / out per million tokens</th><th class="num">CO2e per task</th><th class="num">Hardware share</th><th class="num">Wait</th><th class="num">Quality level</th></tr></thead><tbody>` +
+    byE.map(x => `<tr><td><b>${esc(x.m.label)}</b>${x.m.price_note?`<div class="note">${esc(x.m.price_note)}</div>`:''}</td><td>${esc(x.m.provider)}</td><td class="num">${x.m.hosting==='local'?'electricity only':`$${x.m.price_in} / $${x.m.price_out}`} ${tag(x.m.price_status)}</td><td class="num">${fmtG(x.e.kgLo)} to ${fmtG(x.e.kgHi)}</td><td class="num">${fmtG(x.e.emb)}</td><td class="num">${Math.round(x.e.sec)} s</td><td class="num">${x.m.capability_tier} of 5 ${tag('assumed')}</td></tr>`).join('') + '</tbody>';
+}
+$('#c-task').addEventListener('change', drawCompare);
+
+// ---------- Savings
+let S = LS.get('savings', [{t:'email', n:20000, m:'claude-opus-5-5'}, {t:'summarize', n:8000, m:'gpt-6-2-astra'}, {t:'spreadsheet', n:3000, m:'gpt-6-2-sol'}, {t:'coding', n:1500, m:'claude-opus-5-5'}]);
+function drawSavRows(){
+  $('#s-rows').innerHTML = S.map((r,i) => `<div class="step" style="grid-template-columns:minmax(0,1.6fr) minmax(5.5em,1fr) minmax(0,1.6fr) 44px"><div><label for="s-t${i}">Task</label><select id="s-t${i}" data-i="${i}" data-k="t">${opt(T, r.t)}</select></div><div><label for="s-n${i}">Per month</label><input id="s-n${i}" data-i="${i}" data-k="n" type="number" min="0" value="${+r.n}"></div><div><label for="s-m${i}">Model used today</label><select id="s-m${i}" data-i="${i}" data-k="m">${opt(M, r.m)}</select></div><button class="ghost" type="button" data-del="${i}" aria-label="Remove row">×</button></div>`).join('');
+}
+$('#s-rows').addEventListener('input', e => { const d = e.target.dataset; if (d.k){ S[d.i][d.k] = d.k === 'n' ? +e.target.value : e.target.value; drawSav(); } });
+$('#s-rows').addEventListener('click', e => { if (e.target.dataset.del){ S.splice(+e.target.dataset.del,1); drawSavRows(); drawSav(); } });
+$('#s-add').addEventListener('click', () => { S.push({t:'research', n:1000, m:'claude-sonnet-5-5'}); drawSavRows(); drawSav(); });
+['#s-q','#s-p'].forEach(id => $(id).addEventListener('change', drawSav));
+function drawSav(){
+  LS.set('savings', S);
+  const all = provs; let tot = {c0:0,c1:0,k0:0,k1:0,g0:0,g1:0};
+  const rows = S.map(r => {
+    const t = T.find(x => x.id === r.t), m = M.find(x => x.id === r.m), n = r.n*12, e = est(m, t.in_tokens, t.out_tokens);
+    const rr = route(t, {q:$('#s-q').value, p:$('#s-p').value, prov:all}).best;
+    const x = rr ? {c:rr.ec, k:rr.ek, g:rr.eg, l:rr.m.label} : {c:e.cost, k:e.mid, g:e.kg, l:m.label};
+    tot.c0 += e.cost*n; tot.c1 += x.c*n; tot.k0 += e.mid*n; tot.k1 += x.k*n; tot.g0 += e.kg*n; tot.g1 += x.g*n;
+    return `<tr><td>${esc(t.label)}</td><td>${esc(m.label)}</td><td>${esc(x.l)}</td><td class="num">${fmt$((e.cost-x.c)*n)}</td><td class="num">${fmtWh((e.mid-x.k)*n)}</td></tr>`;
+  });
+  const sk = tot.k0 - tot.k1, sg = tot.g0 - tot.g1;
+  $('#s-out').innerHTML = `<div>Estimated yearly savings</div><div class="kpi">${fmt$(tot.c0 - tot.c1)}</div><p>${fmtWh(sk)} of electricity and ${fmtG(sg)} CO2e, ${pct((tot.c0-tot.c1)/(tot.c0||1))} less spending than today.</p>
+  <p class="note">That electricity would run a 10-watt LED bulb for about ${Math.round(sk*100).toLocaleString()} hours. The CO2e is about ${Math.round(sg/0.4).toLocaleString()} miles in an average gasoline car (about 400 g per mile, US EPA). Modeled estimate.</p>`;
+  $('#s-t').innerHTML = `<thead><tr><th>Task</th><th>Today</th><th>Suggested</th><th class="num">$ saved / yr (− = costs more)</th><th class="num">Electricity saved</th></tr></thead><tbody>${rows.join('')}</tbody>`;
+}
+
+// ---------- Workflow
+let WF = LS.get('wf', [{n:'Plan the research', m:'claude-opus-5-5', o:800, r:0},{n:'Search and read 6 sources', m:'claude-opus-5-5', o:6*600, r:0},{n:'Extract numbers into a table', m:'claude-opus-5-5', o:1200, r:1},{n:'Draft the report', m:'claude-sonnet-5-5', o:2500, r:0},{n:'Check the draft', m:'claude-haiku-5-5', o:400, r:0}]);
+function drawWfRows(){
+  $('#w-steps').innerHTML = WF.map((s,i) => `<div class="step"><div><label for="w-n${i}">Step</label><input id="w-n${i}" data-i="${i}" data-k="n" value="${esc(s.n)}"></div><div><label for="w-m${i}">Model</label><select id="w-m${i}" data-i="${i}" data-k="m">${opt(M, s.m)}</select></div><div><label for="w-o${i}">Words out (tokens)</label><input id="w-o${i}" type="number" min="0" data-i="${i}" data-k="o" value="${+s.o}"></div><div><label for="w-r${i}">Retries</label><input id="w-r${i}" type="number" min="0" data-i="${i}" data-k="r" value="${+s.r}"></div><button class="ghost" type="button" data-del="${i}" aria-label="Remove step">×</button></div>`).join('');
+}
+$('#w-steps').addEventListener('input', e => { const d = e.target.dataset; if (d.k){ WF[d.i][d.k] = (d.k==='o'||d.k==='r') ? +e.target.value : e.target.value; drawWf(); } });
+$('#w-steps').addEventListener('click', e => { if (e.target.dataset.del){ WF.splice(+e.target.dataset.del,1); drawWfRows(); drawWf(); } });
+$('#w-add').addEventListener('click', () => { WF.push({n:'New step', m:'claude-haiku-5-5', o:500, r:0}); drawWfRows(); drawWf(); });
+function drawWf(){
+  LS.set('wf', WF);
+  const xs = WF.map(s => { const m = M.find(x => x.id === s.m), e = est(m, 0, s.o); return {s, m, k: e.mid*(1+s.r), c: e.cost*(1+s.r), g: e.kg*(1+s.r)}; });
+  const tk = xs.reduce((a,x) => a+x.k, 0) || 1, tc = xs.reduce((a,x) => a+x.c, 0), tg = xs.reduce((a,x) => a+x.g, 0);
+  const top = xs.reduce((a,x) => x.k > a.k ? x : a, xs[0]);
+  $('#w-bars').innerHTML = xs.map(x => `<div class="row ${x===top?'win':''}"><div class="n">${esc(x.s.n)}${x.s.r?`<div class="note">${x.s.r} retr${x.s.r>1?'ies':'y'}</div>`:''}</div><div class="track"><div class="fill" style="width:${x.k/tk*100}%"></div></div><div class="v">${pct(x.k/tk)}</div></div>`).join('');
+  const tips = [];
+  if (top && top.m.capability_tier >= 5) tips.push(`“${esc(top.s.n)}” uses ${esc(top.m.label)} and is ${pct(top.k/tk)} of the energy. Try a mid-size model for this step and keep the frontier model for the hard reasoning.`);
+  const ret = xs.filter(x => x.s.r > 0); if (ret.length) tips.push(`Retries add ${pct(ret.reduce((a,x) => a + x.k*x.s.r/(1+x.s.r), 0)/tk)} of the energy. Clearer instructions or a structured output format usually cut retries.`);
+  $('#w-sum').innerHTML = `<h3>Whole workflow, one run</h3><div class="big" style="grid-template-columns:minmax(0,1fr)"><div><b>${fmt$(tc)}</b><span>cost</span></div><div><b>${fmtWh(tk)}</b><span>electricity ${tag('modeled')}</span></div><div><b>${fmtG(tg)}</b><span>CO2e</span></div></div>${tips.map(t => `<p>${t}</p>`).join('')}`;
+}
+
+// ---------- Regions
+const zmax = Math.max(...D.zones.map(z => z.kg_per_kwh));
+$('#g-c').innerHTML = D.zones.map(z => `<div class="row"><div class="n">${esc(z.name)}</div><div class="track"><div class="fill ${z.kg_per_kwh>0.35?'hi':''}" style="width:${z.kg_per_kwh/zmax*100}%"></div></div><div class="v">${z.kg_per_kwh.toFixed(3)}</div></div>`).join('');
+$('#g-task').innerHTML = opt(T, 'summarize'); $('#g-m').innerHTML = opt(M.filter(m => m.hosting === 'local'), 'gemma-4-26b-a4b');
+function drawReg(){
+  const t = T.find(x => x.id === $('#g-task').value), m = M.find(x => x.id === $('#g-m').value), e = est(m, t.in_tokens, t.out_tokens);
+  const rs = D.cloud_regions.map(r => ({r, t: e.mid*1e6*r.g_per_kwh/1000})).sort((a,b) => a.t - b.t);
+  const mx = rs[rs.length-1].t;
+  $('#g-r').innerHTML = rs.slice(0,8).concat(rs.slice(-4)).map((x,i) => `${i===8?'<div class="note">…most carbon-intensive regions</div>':''}<div class="row ${i===0?'win':''}"><div class="n">${esc(x.r.city)}<div class="note">${esc(x.r.region)}</div></div><div class="track"><div class="fill ${x.r.g_per_kwh>350?'hi':''}" style="width:${Math.max(.5,x.t/mx*100)}%"></div></div><div class="v">${x.t.toLocaleString(undefined,{maximumSignificantDigits:2})} kg</div></div>`).join('');
+}
+['#g-task','#g-m'].forEach(id => $(id).addEventListener('change', drawReg));
+
+// ---------- Feed
+$('#f-list').innerHTML = D.monitor.map(e => `<li><b>${esc(e.finding)}</b><div>${esc(e.impact)}</div>${e.examples?`<div class="note">e.g. ${e.examples.slice(-4).map(esc).join(', ')}</div>`:''}<div class="note">${esc(e.check.replace('_',' '))} · checked ${esc(e.ts.slice(0,10))}</div></li>`).join('') + `<li><b>Prices verified against official pricing pages on ${esc(D.prices_checked)}</b><div>OpenAI's page shows two tables; GPT-6 Luna's standard price is inferred and marked assumed.</div></li>`;
+const SN = {always_largest:'Always the biggest model', always_cheapest:'Always the cheapest model', rule_based:'Simple rule (easy → small, else mid)', quality_constrained:'ComputeCarbon routing'};
+const sm = Math.max(...D.strategies.map(s => s.cost_usd));
+$('#f-strat').innerHTML = `<div class="rows">${D.strategies.map(s => `<div class="row ${s.strategy==='quality_constrained'?'win':''}"><div class="n">${SN[s.strategy]}<div class="note">${pct(s.success_rate)} tasks succeed · ${fmtWh(s.kwh)}</div></div><div class="track"><div class="fill" style="width:${s.cost_usd/sm*100}%"></div></div><div class="v">${fmt$(s.cost_usd)}</div></div>`).join('')}</div><p class="note">The cheapest model is cheapest only because almost half its tasks fail and need human rework, which isn't counted here.</p>`;
+
+$('#m-src').innerHTML = [['EcoLogits '+D.versions.ecologits+' (MPL-2.0)','https://ecologits.ai'],['CodeCarbon '+D.versions.codecarbon,'https://codecarbon.io'],['Anthropic pricing','https://platform.claude.com/docs/about-claude/pricing'],['OpenAI pricing','https://developers.openai.com/api/docs/pricing'],['Google Gemini pricing','https://aistudio.google.com/docs/pricing'],['Google Cloud region carbon','https://cloud.google.com/sustainability/region-carbon']].map(([n,u]) => `<a href="${u}">${esc(n)}</a>`).join(' · ');
+$('#ft-date').textContent = D.prices_checked;
+
+
+// ---------- Landing
+{
+const tr = T.find(x => x.id === 'research'), rs = M.map(m => est(m, tr.in_tokens, tr.out_tokens).mid);
+const spread = Math.round(Math.max(...rs)/Math.min(...rs));
+const zs = D.zones.map(z => z.kg_per_kwh), zspread = Math.round(Math.max(...zs)/Math.min(...zs));
+const st = D.strategies.reduce((o,x) => (o[x.strategy]=x, o), {});
+const cut = Math.round((1 - st.quality_constrained.cost_usd/st.always_largest.cost_usd)*100);
+$('#h-stats').innerHTML = [[spread+'×','spread in electricity for the same research task across models ▲'],[zspread+'×','gap in grid carbon between the cleanest and dirtiest countries listed'],[cut+'%','lower spend than always using the biggest model, mixed workload ▲'],[String(M.length),'AI models priced from official pages, checked '+D.prices_checked]].map(([b,t]) => `<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join('');
+const F = [['router','Find the best AI','Describe a job, set your quality bar and priorities, get a recommendation with reasons.'],['compare','Compare models','Cost, electricity, emissions and speed side by side, with uncertainty ranges.'],['savings','Savings calculator','Enter your monthly workload to see yearly dollars, kWh and CO2e you could save.'],['credits','Credits & meters','Track AI credits per provider, see run-out dates, set carbon budgets and charge teams back.'],['workflow','Agent workflows','Find the step in a multi-step AI agent that burns the most energy.'],['regions','Where it runs','Compare 23 country grids and 40 cloud regions for workloads you control.'],['feed','What changed','Model releases and price changes the monitor found, and what they affect.']];
+$('#h-feats').innerHTML = F.map(([h,t,p]) => `<a class="feat" href="#${h}"><h3>${esc(t)}</h3><p>${esc(p)}</p><span>Open →</span></a>`).join('');
+// typing demo
+const demo = ['email','summarize','coding','spreadsheet','research'].map(id => T.find(t => t.id === id));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let di = 0, timer = null;
+function showDemo(t){
+  const r = route(t, {q:'standard', p:'balanced', prov:provs}), b = r.best;
+  $('#h-name').textContent = b.m.label; $('#h-c').textContent = fmt$(b.ec); $('#h-e').textContent = fmtWh(b.ek); $('#h-g').textContent = fmtG(b.eg);
+  const big = r.big, mx = big.e.mid;
+  $('#h-bars').innerHTML = `<div class="wbar"><span>${esc(b.m.label)}</span><div style="width:${Math.max(2,b.ek/mx*100)}%"></div></div><div class="wbar hi"><span>${esc(big.m.label)}</span><div style="width:100%"></div></div><div class="note" style="color:#7f918a">Electricity per task, pick vs the biggest model ▲ modeled</div>`;
+}
+function typeNext(){
+  const t = demo[di++ % demo.length], txt = t.label + '…';
+  if (reduce){ $('#h-type').textContent = txt; showDemo(t); timer = setTimeout(typeNext, 5000); return; }
+  let i = 0; $('#h-type').textContent = '';
+  const step = () => { if (i <= txt.length){ $('#h-type').textContent = txt.slice(0, i++); timer = setTimeout(step, 45); } else { showDemo(t); timer = setTimeout(typeNext, 3600); } };
+  step();
+}
+typeNext();
+// energy network canvas
+const cv = $('#net'), cx = cv.getContext('2d');
+let N = [], E = [], P = [], W = 0, H = 0, raf = 0;
+function build(){
+  const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+  W = r.width; H = r.height; cv.width = W*dpr; cv.height = H*dpr; cx.setTransform(dpr,0,0,dpr,0,0);
+  const n = Math.round(Math.min(46, Math.max(18, W*H/26000)));
+  let seed = 7; const rnd = () => (seed = (seed*16807) % 2147483647) / 2147483647;
+  N = Array.from({length:n}, () => ({x: rnd()*W, y: rnd()*H, c: rnd(), r: 1.5 + rnd()*2.5, ph: rnd()*6.28}));
+  E = [];
+  N.forEach((a,i) => { N.map((b,j) => [j, Math.hypot(a.x-b.x, a.y-b.y)]).filter(([j]) => j !== i).sort((p,q) => p[1]-q[1]).slice(0,2).forEach(([j]) => { if (i < j || !E.some(e => e[0]===j && e[1]===i)) E.push([i,j]); }); });
+  P = Array.from({length: Math.round(E.length*1.2)}, (_,k) => ({e: k % E.length, t: rnd(), s: .0015 + rnd()*.004}));
+}
+function col(c, a){ return c < .6 ? `rgba(52,211,153,${a})` : `rgba(251,191,36,${a})`; }
+function frame(ts){
+  cx.clearRect(0,0,W,H);
+  cx.lineWidth = 1;
+  for (const [i,j] of E){ const a = N[i], b = N[j]; cx.strokeStyle = 'rgba(110,231,183,.12)'; cx.beginPath(); cx.moveTo(a.x,a.y); cx.lineTo(b.x,b.y); cx.stroke(); }
+  for (const p of P){ const [i,j] = E[p.e], a = N[i], b = N[j]; if (!reduce) p.t = (p.t + p.s) % 1; const x = a.x + (b.x-a.x)*p.t, y = a.y + (b.y-a.y)*p.t; cx.fillStyle = col(a.c, .9); cx.beginPath(); cx.arc(x, y, 1.6, 0, 6.28); cx.fill(); }
+  for (const a of N){ const pulse = reduce ? 0 : (Math.sin(ts/900 + a.ph)+1)/2; cx.fillStyle = col(a.c, .10 + .12*pulse); cx.beginPath(); cx.arc(a.x, a.y, a.r*4 + pulse*4, 0, 6.28); cx.fill(); cx.fillStyle = col(a.c, .95); cx.beginPath(); cx.arc(a.x, a.y, a.r, 0, 6.28); cx.fill(); }
+  if (!reduce && !document.hidden) raf = requestAnimationFrame(frame);
+}
+const ro = new ResizeObserver(() => { build(); cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); });
+ro.observe(cv);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !reduce){ cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); } });
+}
+
+
+// ---------- Credits & meters
+{
+const td = new Date(); const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const pd = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const som = new Date(td.getFullYear(), td.getMonth(), 1), end3 = new Date(td.getFullYear(), td.getMonth()+3, 1);
+let K = LS.get('credits2', {pools:[{p:'Anthropic', a:25000, s:iso(som), e:iso(end3)},{p:'OpenAI', a:20000, s:iso(som), e:iso(end3)},{p:'Google', a:12000, s:iso(som), e:iso(end3)}],
+  use:[{t:'Finance', k:'finance', n:3000, m:'claude-opus-5-5'},{t:'Customer support', k:'email', n:20000, m:'claude-sonnet-5-5'},{t:'Research', k:'research', n:1500, m:'gpt-6-2-astra'},{t:'Engineering', k:'coding', n:4000, m:'gpt-6-2-sol'},{t:'Operations', k:'spreadsheet', n:2500, m:'gemini-4-carbon'}],
+  budget:20000, price:100});
+const PR = provs;
+const perTask = (k, mid) => { const t = T.find(x => x.id === k), m = M.find(x => x.id === mid), e = est(m, t.in_tokens, t.out_tokens); return {c:e.cost, k:e.mid, g:e.kg, prov:m.provider}; };
+const routedTask = (k, prov) => { const t = T.find(x => x.id === k), r = route(t, {q:'standard', p:'cost', prov:[prov]}).best; return r ? r.ec : null; };
+function rows(){
+  $('#k-pools').innerHTML = K.pools.map((p,i) => `<div class="step" style="grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.2fr) 44px"><div><label for="kp${i}">Provider</label><select id="kp${i}" data-g="pools" data-i="${i}" data-k="p">${PR.map(x => `<option${x===p.p?' selected':''}>${esc(x)}</option>`).join('')}</select></div><div><label for="ka${i}">Credits ($)</label><input id="ka${i}" type="number" min="0" data-g="pools" data-i="${i}" data-k="a" value="${+p.a}"></div><div><label for="ks${i}">Starts</label><input id="ks${i}" type="date" data-g="pools" data-i="${i}" data-k="s" value="${esc(p.s)}"></div><div><label for="ke${i}">Ends</label><input id="ke${i}" type="date" data-g="pools" data-i="${i}" data-k="e" value="${esc(p.e)}"></div><button class="ghost" type="button" data-g="pools" data-del="${i}" aria-label="Remove pool">×</button></div>`).join('');
+  $('#k-use').innerHTML = K.use.map((u,i) => `<div class="step" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1.3fr) minmax(6em,.9fr) minmax(0,1.4fr) 44px"><div><label for="kt${i}">Team</label><input id="kt${i}" data-g="use" data-i="${i}" data-k="t" value="${esc(u.t)}"></div><div><label for="kk${i}">Main task</label><select id="kk${i}" data-g="use" data-i="${i}" data-k="k">${opt(T, u.k)}</select></div><div><label for="kn${i}">Tasks/day</label><input id="kn${i}" type="number" min="0" data-g="use" data-i="${i}" data-k="n" value="${+u.n}"></div><div><label for="km${i}">Model</label><select id="km${i}" data-g="use" data-i="${i}" data-k="m">${opt(M, u.m)}</select></div><button class="ghost" type="button" data-g="use" data-del="${i}" aria-label="Remove team">×</button></div>`).join('');
+  $('#k-budget').value = K.budget; $('#k-price').value = K.price;
+}
+const host = $('#v-credits');
+host.addEventListener('input', e => { const d = e.target.dataset; if (d.g && d.k){ const v = e.target.type === 'number' ? +e.target.value : e.target.value; K[d.g][d.i][d.k] = v; draw(); } else if (e.target.id === 'k-budget'){ K.budget = +e.target.value; draw(); } else if (e.target.id === 'k-price'){ K.price = +e.target.value; draw(); } });
+host.addEventListener('click', e => { const d = e.target.dataset; if (d.del !== undefined && d.g){ K[d.g].splice(+d.del,1); rows(); draw(); } });
+$('#k-addp').addEventListener('click', () => { K.pools.push({p:'Anthropic', a:10000, s:iso(som), e:iso(end3)}); rows(); draw(); });
+$('#k-addu').addEventListener('click', () => { K.use.push({t:'New team', k:'summarize', n:1000, m:'claude-haiku-5-5'}); rows(); draw(); });
+const fd = d => d.toLocaleDateString(undefined, {month:'short', day:'numeric', year:'numeric'});
+function ring(p){ const r = 48, c = 2*Math.PI*r, v = Math.min(1, p); const col = p >= .8 ? '#d97706' : '#10b981';
+  return `<svg class="ring" viewBox="0 0 116 116" role="img" aria-label="${pct(p)} used"><circle cx="58" cy="58" r="${r}" fill="none" stroke="var(--card2)" stroke-width="12"/><circle cx="58" cy="58" r="${r}" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${v*c} ${c}" transform="rotate(-90 58 58)"/><text x="58" y="64" text-anchor="middle">${pct(p)}</text></svg>`; }
+function draw(){
+  LS.set('credits2', K);
+  const day = 864e5, now = new Date(td.getFullYear(), td.getMonth(), td.getDate());
+  $('#k-meters').innerHTML = K.pools.map(p => {
+    const s = pd(p.s), e = pd(p.e), days = Math.max(1, (e-s)/day), el = Math.min(days, Math.max(0, (now-s)/day));
+    const us = K.use.filter(u => M.find(m => m.id === u.m).provider === p.p);
+    const burn = us.reduce((a,u) => a + u.n*perTask(u.k,u.m).c, 0);
+    const rburn = us.reduce((a,u) => a + u.n*Math.min(perTask(u.k,u.m).c, routedTask(u.k, p.p) ?? Infinity), 0);
+    const used = burn*el, left = Math.max(0, p.a-used), frac = p.a ? used/p.a : 0;
+    const out = burn > 0 ? new Date(+now + left/burn*day) : null, rout = rburn > 0 ? new Date(+now + left/rburn*day) : null;
+    const pos = d => Math.max(0, Math.min(100, (d-s)/(e-s)*100));
+    const early = out && out < e ? Math.round((e-out)/day) : 0;
+    const st = !us.length ? `<span class="st ok">● No team uses ${esc(p.p)} models yet</span>` : early ? `<span class="st bad">■ Runs out ${fd(out)}, ${early} days before the period ends</span>` : `<span class="st ok">● On track: lasts past ${fd(e)}</span>`;
+    const gain = out && rout && rout > out ? Math.round((rout-out)/day) : 0;
+    return `<div class="panel meter">${ring(frac)}<div><h3 style="margin:0">${esc(p.p)} credits · ${fmt$(p.a)}</h3><div class="note">${fmt$(used)} used so far · ${fmt$(burn)} per day · ${fd(s)} to ${fd(e)}</div>
+    <div class="tl"><div class="used" style="width:${pos(now)}%"></div><i class="today" style="left:${pos(now)}%"></i>${out && out < e ? `<i class="out" style="left:${pos(out)}%"></i>` : ''}${rout && rout < e && early && rout > out ? `<i class="rt" style="left:${pos(rout)}%"></i>` : ''}</div>
+    <div class="tlk"><span style="--c:var(--ink)">Today</span>${early ? `<span style="--c:#d97706">Run-out at current pace</span>` : ''}${early && rout && rout < e && rout > out ? `<span style="--c:#10b981">Run-out with routing</span>` : ''}</div>
+    <p style="margin:10px 0 0">${st}${gain ? ` Routing to cheaper ${esc(p.p)} models that meet the same quality would add about <b>${gain} days</b> of runway${early && rout >= e ? ', enough to last the full period' : ''}.` : ''}</p>
+    ${frac >= .8 ? `<p class="st bad" style="margin:6px 0 0">■ Alert: ${pct(frac)} of these credits are used.</p>` : ''}</div></div>`;
+  }).join('') || '<div class="panel">Add a credit pool to start metering.</div>';
+  const span = Math.max(1, ...K.pools.map(p => (pd(p.e)-pd(p.s))/day));
+  const teams = {};
+  K.use.forEach(u => { const x = perTask(u.k,u.m), t = teams[u.t] ??= {c:0,k:0,g:0}; t.c += x.c*u.n*span; t.k += x.k*u.n*span; t.g += x.g*u.n*span; });
+  const tg = Object.values(teams).reduce((a,t) => a+t.g, 0);
+  const bp = K.budget ? tg/K.budget : 0;
+  $('#k-carbon').innerHTML = `<h3 style="margin:0 0 4px">Carbon budget</h3><div class="note">Projected for the whole period vs your budget of ${fmtG(K.budget||0)}</div>
+  <div class="row" style="margin-top:12px"><div class="n">${fmtG(tg)} projected</div><div class="track"><div class="fill ${bp>1?'hi':''}" style="width:${Math.min(100,bp*100)}%"></div></div><div class="v">${K.budget?pct(bp):'no budget'}</div></div>
+  <p style="margin:10px 0 0">${!K.budget ? 'Set a budget to track it.' : bp > 1 ? `<span class="st bad">■ Over budget by ${fmtG(tg-K.budget)}.</span> The model picker can show cleaner options for the heaviest teams.` : `<span class="st ok">● Within budget, ${fmtG(K.budget-tg)} to spare.</span>`} Internal carbon fee at $${+K.price||0}/t: <b>${fmt$(tg/1000*(+K.price||0))}</b>.</p>`;
+  $('#k-teams').innerHTML = `<thead><tr><th>Team</th><th class="num">AI spend</th><th class="num">Electricity</th><th class="num">CO2e</th><th class="num">Carbon fee</th></tr></thead><tbody>` + Object.entries(teams).sort((a,b) => b[1].c-a[1].c).map(([n,t]) => `<tr><td><b>${esc(n)}</b></td><td class="num">${fmt$(t.c)}</td><td class="num">${fmtWh(t.k)}</td><td class="num">${fmtG(t.g)}</td><td class="num">${fmt$(t.g/1000*(+K.price||0))}</td></tr>`).join('') + '</tbody>';
+}
+rows(); draw();
+}
+
+// ---------- Views
+function show(){
+  const id = (location.hash || '#home').slice(1);
+  const v = document.getElementById('v-' + id) ? id : 'home';
+  document.querySelectorAll('section.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
+  document.querySelectorAll('nav a').forEach(a => { if (a.getAttribute('href') === '#' + v) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+}
+addEventListener('hashchange', () => { show(); scrollTo(0,0); });
+if ('serviceWorker' in navigator && location.protocol === 'https:') { try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch(e) {} }
+drawRouter(); drawCompare(); drawSavRows(); drawSav(); drawWfRows(); drawWf(); drawReg(); show();
+}
+</script>
+</body>
+</html>

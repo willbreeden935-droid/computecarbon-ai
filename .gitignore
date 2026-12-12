@@ -1,0 +1,6 @@
+__pycache__/
+.pytest_cache/
+*.db
+audit_log.jsonl
+.venv/
+BENCHMARK_RESULTS_RUN.md

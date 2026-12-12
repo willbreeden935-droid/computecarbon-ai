@@ -1,0 +1,30 @@
+# CLAUDE.md — ComputeCarbon AI
+
+Guidance for any AI assistant (or person) working on this repository.
+
+## Mission
+Answer: *What is the least resource-intensive way to successfully complete a particular business task without compromising its required quality?* The unit of analysis is the **successfully completed business task**, not the prompt or token.
+
+## Seven-pillar research framework (keep every change tied to one or more)
+1. **Underutilized information** – combine model-size estimates (EcoLogits), hardware/latency data, API prices, data-center PUE/WUE and grid intensity (EcoLogits mixes, Google Cloud region data via CodeCarbon) into one task-level view.
+2. **Corporate demand** – enterprises track AI *spend* (FinOps) but rarely tie it to task success or emissions. Test willingness to pay with the interview guide in COMPETITIVE_ANALYSIS.md.
+3. **Artificial intelligence** – predict resources per task and route to the model that satisfies quality constraints at the lowest expected cost/carbon/time, including escalation on failure.
+4. **Product development** – Python package + FastAPI API + single-file website; runs on a MacBook, no GPU needed.
+5. **Autonomous intelligence** – `computecarbon/monitor.py` checks model releases, price staleness, scheduled price changes and grid datasets, and writes an audit log.
+6. **Competitive advantage** – completed-task accounting + quality-constrained routing + environmental intelligence + savings in one tool. Prior art exists (see COMPETITIVE_ANALYSIS.md); do not claim originality for components.
+7. **Financial and environmental value** – savings calculator and strategy comparison quantify $, kWh, kg CO2e and failed-output reductions.
+
+## Non-negotiable rules
+- Never fabricate measurements, benchmarks, quality scores, savings, data connections or emissions.
+- Label every number: `measured`, `provider-reported`, `modeled`, `assumed`, `unavailable`.
+- API-model energy is **modeled** (EcoLogits) with ranges; never claim to measure ChatGPT/Claude/Gemini electricity.
+- Apply PUE once (EcoLogits already does). Report embodied emissions separately from operational.
+- Do not assign an API request to a specific data center or utility.
+- `capability_tier` in `data/catalog.json` is an assumption; benchmark results in `benchmarks/results.json` override it automatically.
+- Re-verify prices on official pages at least monthly; update `prices_checked`.
+
+## Layout
+- `computecarbon/estimator.py` energy/cost per call · `carbon.py` grid + regions · `router.py` routing + explanations + strategy comparison · `savings.py` · `credits.py` credit pools, usage meters, carbon budget, chargeback · `tracking.py` task-level telemetry (SQLite, privacy-first) · `monitor.py` · `api.py` FastAPI · `__main__.py` CLI
+- `benchmarks/` ground-truth tasks + Ollama/CodeCarbon harness
+- `scripts/export_web_data.py` + `scripts/build_web.py` → `docs/index.html` (GitHub Pages site, PWA) and `web/index.html`
+- `tests/` pytest suite — run `python -m pytest -q tests` before every change.
