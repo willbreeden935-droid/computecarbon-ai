@@ -1,0 +1,832 @@
+{
+ "locations": {
+  "VA": {
+   "id": "US-VA",
+   "label": "Northern Virginia, USA",
+   "lat": 39.04,
+   "lon": -77.49,
+   "kg_per_kwh": 0.2448,
+   "grid_source": "EPA eGRID2023 state average (STC2ERTA)",
+   "water_l_per_kwh": 3.1321,
+   "water_source": "EcoLogits USA mix (state data not available)"
+  },
+  "OH": {
+   "id": "US-OH",
+   "label": "Columbus, Ohio, USA",
+   "lat": 40.0,
+   "lon": -83.0,
+   "kg_per_kwh": 0.4846,
+   "grid_source": "EPA eGRID2023 state average (STC2ERTA)",
+   "water_l_per_kwh": 3.1321,
+   "water_source": "EcoLogits USA mix (state data not available)"
+  },
+  "OR": {
+   "id": "US-OR",
+   "label": "Oregon, USA",
+   "lat": 45.6,
+   "lon": -121.2,
+   "kg_per_kwh": 0.1655,
+   "grid_source": "EPA eGRID2023 state average (STC2ERTA)",
+   "water_l_per_kwh": 3.1321,
+   "water_source": "EcoLogits USA mix (state data not available)"
+  },
+  "IN": {
+   "id": "US-IN",
+   "label": "New Carlisle, Indiana, USA",
+   "lat": 41.7,
+   "lon": -86.51,
+   "kg_per_kwh": 0.6647,
+   "grid_source": "EPA eGRID2023 state average (STC2ERTA)",
+   "water_l_per_kwh": 3.1321,
+   "water_source": "EcoLogits USA mix (state data not available)"
+  },
+  "IA": {
+   "id": "US-IA",
+   "label": "Council Bluffs, Iowa, USA",
+   "lat": 41.26,
+   "lon": -95.86,
+   "kg_per_kwh": 0.2876,
+   "grid_source": "EPA eGRID2023 state average (STC2ERTA)",
+   "water_l_per_kwh": 3.1321,
+   "water_source": "EcoLogits USA mix (state data not available)"
+  },
+  "TX": {
+   "id": "US-TX",
+   "label": "Abilene, Texas, USA",
+   "lat": 32.45,
+   "lon": -99.73,
+   "kg_per_kwh": 0.3498,
+   "grid_source": "EPA eGRID2023 state average (STC2ERTA)",
+   "water_l_per_kwh": 3.1321,
+   "water_source": "EcoLogits USA mix (state data not available)"
+  },
+  "TXS": {
+   "id": "US-TX",
+   "label": "San Antonio, Texas, USA",
+   "lat": 29.42,
+   "lon": -98.49,
+   "kg_per_kwh": 0.3498,
+   "grid_source": "EPA eGRID2023 state average (STC2ERTA)",
+   "water_l_per_kwh": 3.1321,
+   "water_source": "EcoLogits USA mix (state data not available)"
+  },
+  "AZ": {
+   "id": "US-AZ",
+   "label": "Phoenix area, Arizona, USA",
+   "lat": 33.45,
+   "lon": -112.07,
+   "kg_per_kwh": 0.3126,
+   "grid_source": "EPA eGRID2023 state average (STC2ERTA)",
+   "water_l_per_kwh": 3.1321,
+   "water_source": "EcoLogits USA mix (state data not available)"
+  },
+  "CA": {
+   "id": "US-CA",
+   "label": "Northern California, USA",
+   "lat": 37.4,
+   "lon": -121.9,
+   "kg_per_kwh": 0.1791,
+   "grid_source": "EPA eGRID2023 state average (STC2ERTA)",
+   "water_l_per_kwh": 3.1321,
+   "water_source": "EcoLogits USA mix (state data not available)"
+  },
+  "NLD": {
+   "id": "NLD",
+   "label": "Netherlands",
+   "lat": 52.37,
+   "lon": 4.9,
+   "kg_per_kwh": 0.25356,
+   "grid_source": "EcoLogits electricity mix (country annual average)",
+   "water_l_per_kwh": 3.433,
+   "water_source": "EcoLogits electricity mix"
+  },
+  "IRL": {
+   "id": "IRL",
+   "label": "Dublin, Ireland",
+   "lat": 53.35,
+   "lon": -6.26,
+   "kg_per_kwh": 0.25654,
+   "grid_source": "EcoLogits electricity mix (country annual average)",
+   "water_l_per_kwh": 1.4769,
+   "water_source": "EcoLogits electricity mix"
+  },
+  "SWE": {
+   "id": "SWE",
+   "label": "Sweden",
+   "lat": 60.67,
+   "lon": 17.14,
+   "kg_per_kwh": 0.03526,
+   "grid_source": "EcoLogits electricity mix (country annual average)",
+   "water_l_per_kwh": 6.0315,
+   "water_source": "EcoLogits electricity mix"
+  },
+  "DEU": {
+   "id": "DEU",
+   "label": "Frankfurt, Germany",
+   "lat": 50.11,
+   "lon": 8.68,
+   "kg_per_kwh": 0.32965,
+   "grid_source": "EcoLogits electricity mix (country annual average)",
+   "water_l_per_kwh": 1.947,
+   "water_source": "EcoLogits electricity mix"
+  },
+  "FRA": {
+   "id": "FRA",
+   "label": "Paris, France",
+   "lat": 48.86,
+   "lon": 2.35,
+   "kg_per_kwh": 0.04144,
+   "grid_source": "EcoLogits electricity mix (country annual average)",
+   "water_l_per_kwh": 3.6737,
+   "water_source": "EcoLogits electricity mix"
+  },
+  "GBR": {
+   "id": "GBR",
+   "label": "London, UK",
+   "lat": 51.5,
+   "lon": -0.12,
+   "kg_per_kwh": 0.21741,
+   "grid_source": "EcoLogits electricity mix (country annual average)",
+   "water_l_per_kwh": 2.329,
+   "water_source": "EcoLogits electricity mix"
+  },
+  "JPN": {
+   "id": "JPN",
+   "label": "Tokyo, Japan",
+   "lat": 35.68,
+   "lon": 139.69,
+   "kg_per_kwh": 0.47726,
+   "grid_source": "EcoLogits electricity mix (country annual average)",
+   "water_l_per_kwh": 2.3063,
+   "water_source": "EcoLogits electricity mix"
+  },
+  "AUS": {
+   "id": "AUS",
+   "label": "Sydney, Australia",
+   "lat": -33.87,
+   "lon": 151.21,
+   "kg_per_kwh": 0.52518,
+   "grid_source": "EcoLogits electricity mix (country annual average)",
+   "water_l_per_kwh": 4.7293,
+   "water_source": "EcoLogits electricity mix"
+  },
+  "IND": {
+   "id": "IND",
+   "label": "Mumbai, India",
+   "lat": 19.08,
+   "lon": 72.88,
+   "kg_per_kwh": 0.67013,
+   "grid_source": "EcoLogits electricity mix (country annual average)",
+   "water_l_per_kwh": 3.4368,
+   "water_source": "EcoLogits electricity mix"
+  },
+  "CAN": {
+   "id": "CAN",
+   "label": "Montreal, Canada",
+   "lat": 45.5,
+   "lon": -73.57,
+   "kg_per_kwh": 0.19072,
+   "grid_source": "EcoLogits electricity mix (country annual average)",
+   "water_l_per_kwh": 8.1662,
+   "water_source": "EcoLogits electricity mix"
+  },
+  "SGP": {
+   "id": "SGP",
+   "label": "Singapore",
+   "lat": 1.35,
+   "lon": 103.82,
+   "kg_per_kwh": 0.49709,
+   "grid_source": "EcoLogits electricity mix (country annual average)",
+   "water_l_per_kwh": 3.908,
+   "water_source": "EcoLogits electricity mix"
+  },
+  "BRA": {
+   "id": "BRA",
+   "label": "S\u00e3o Paulo, Brazil",
+   "lat": -23.55,
+   "lon": -46.63,
+   "kg_per_kwh": 0.10995,
+   "grid_source": "EcoLogits electricity mix (country annual average)",
+   "water_l_per_kwh": 18.6033,
+   "water_source": "EcoLogits electricity mix"
+  },
+  "KOR": {
+   "id": "KOR",
+   "label": "Seoul, South Korea",
+   "lat": 37.57,
+   "lon": 126.98,
+   "kg_per_kwh": 0.41706,
+   "grid_source": "EcoLogits electricity mix (country annual average)",
+   "water_l_per_kwh": 1.8877,
+   "water_source": "EcoLogits electricity mix"
+  },
+  "CHE": {
+   "id": "CHE",
+   "label": "Zurich, Switzerland",
+   "lat": 47.37,
+   "lon": 8.54,
+   "kg_per_kwh": 0.03922,
+   "grid_source": "EcoLogits electricity mix (country annual average)",
+   "water_l_per_kwh": 5.6641,
+   "water_source": "EcoLogits electricity mix"
+  },
+  "FIN": {
+   "id": "FIN",
+   "label": "Hamina, Finland",
+   "lat": 60.57,
+   "lon": 27.2,
+   "kg_per_kwh": 0.05747,
+   "grid_source": "EcoLogits electricity mix (country annual average)",
+   "water_l_per_kwh": 4.5289,
+   "water_source": "EcoLogits electricity mix"
+  },
+  "BEL": {
+   "id": "BEL",
+   "label": "St. Ghislain, Belgium",
+   "lat": 50.47,
+   "lon": 3.82,
+   "kg_per_kwh": 0.14982,
+   "grid_source": "EcoLogits electricity mix (country annual average)",
+   "water_l_per_kwh": 2.6198,
+   "water_source": "EcoLogits electricity mix"
+  },
+  "USA": {
+   "id": "USA",
+   "label": "United States (national average)",
+   "lat": 39.5,
+   "lon": -98.35,
+   "kg_per_kwh": 0.3844,
+   "grid_source": "EcoLogits electricity mix (country annual average)",
+   "water_l_per_kwh": 3.1321,
+   "water_source": "EcoLogits electricity mix"
+  },
+  "WOR": {
+   "id": "WOR",
+   "label": "World average",
+   "lat": 0,
+   "lon": 0,
+   "kg_per_kwh": 0.45829,
+   "grid_source": "EcoLogits electricity mix (country annual average)",
+   "water_l_per_kwh": 3.908,
+   "water_source": "EcoLogits electricity mix"
+  }
+ },
+ "gcp": [
+  {
+   "id": "gcp-us-central1",
+   "label": "Council Bluffs, Iowa (us-central1)",
+   "lat": 41.26,
+   "lon": -95.86,
+   "kg_per_kwh": 0.43,
+   "grid_source": "Google Cloud published region grid intensity (via CodeCarbon)",
+   "water_l_per_kwh": 3.1321,
+   "water_source": "EcoLogits USA mix"
+  },
+  {
+   "id": "gcp-us-east1",
+   "label": "Moncks Corner, South Carolina (us-east1)",
+   "lat": 33.2,
+   "lon": -80.0,
+   "kg_per_kwh": 0.56,
+   "grid_source": "Google Cloud published region grid intensity (via CodeCarbon)",
+   "water_l_per_kwh": 3.1321,
+   "water_source": "EcoLogits USA mix"
+  },
+  {
+   "id": "gcp-us-east4",
+   "label": "Ashburn, Virginia (us-east4)",
+   "lat": 39.04,
+   "lon": -77.49,
+   "kg_per_kwh": 0.322,
+   "grid_source": "Google Cloud published region grid intensity (via CodeCarbon)",
+   "water_l_per_kwh": 3.1321,
+   "water_source": "EcoLogits USA mix"
+  },
+  {
+   "id": "gcp-us-east5",
+   "label": "Columbus, Ohio (us-east5)",
+   "lat": 40.0,
+   "lon": -83.0,
+   "kg_per_kwh": 0.322,
+   "grid_source": "Google Cloud published region grid intensity (via CodeCarbon)",
+   "water_l_per_kwh": 3.1321,
+   "water_source": "EcoLogits USA mix"
+  },
+  {
+   "id": "gcp-us-south1",
+   "label": "Dallas, Texas (us-south1)",
+   "lat": 32.78,
+   "lon": -96.8,
+   "kg_per_kwh": 0.321,
+   "grid_source": "Google Cloud published region grid intensity (via CodeCarbon)",
+   "water_l_per_kwh": 3.1321,
+   "water_source": "EcoLogits USA mix"
+  },
+  {
+   "id": "gcp-us-west1",
+   "label": "The Dalles, Oregon (us-west1)",
+   "lat": 45.6,
+   "lon": -121.18,
+   "kg_per_kwh": 0.094,
+   "grid_source": "Google Cloud published region grid intensity (via CodeCarbon)",
+   "water_l_per_kwh": 3.1321,
+   "water_source": "EcoLogits USA mix"
+  },
+  {
+   "id": "gcp-us-west4",
+   "label": "Las Vegas, Nevada (us-west4)",
+   "lat": 36.17,
+   "lon": -115.14,
+   "kg_per_kwh": 0.373,
+   "grid_source": "Google Cloud published region grid intensity (via CodeCarbon)",
+   "water_l_per_kwh": 3.1321,
+   "water_source": "EcoLogits USA mix"
+  },
+  {
+   "id": "gcp-europe-west1",
+   "label": "St. Ghislain, Belgium (europe-west1)",
+   "lat": 50.47,
+   "lon": 3.82,
+   "kg_per_kwh": 0.122,
+   "grid_source": "Google Cloud published region grid intensity (via CodeCarbon)",
+   "water_l_per_kwh": 2.6198,
+   "water_source": "EcoLogits BEL mix"
+  },
+  {
+   "id": "gcp-europe-west4",
+   "label": "Eemshaven, Netherlands (europe-west4)",
+   "lat": 53.44,
+   "lon": 6.83,
+   "kg_per_kwh": 0.236,
+   "grid_source": "Google Cloud published region grid intensity (via CodeCarbon)",
+   "water_l_per_kwh": 3.433,
+   "water_source": "EcoLogits NLD mix"
+  },
+  {
+   "id": "gcp-europe-north1",
+   "label": "Hamina, Finland (europe-north1)",
+   "lat": 60.57,
+   "lon": 27.2,
+   "kg_per_kwh": 0.046,
+   "grid_source": "Google Cloud published region grid intensity (via CodeCarbon)",
+   "water_l_per_kwh": 4.5289,
+   "water_source": "EcoLogits FIN mix"
+  },
+  {
+   "id": "gcp-europe-west9",
+   "label": "Paris, France (europe-west9)",
+   "lat": 48.86,
+   "lon": 2.35,
+   "kg_per_kwh": 0.034,
+   "grid_source": "Google Cloud published region grid intensity (via CodeCarbon)",
+   "water_l_per_kwh": 3.6737,
+   "water_source": "EcoLogits FRA mix"
+  },
+  {
+   "id": "gcp-europe-west3",
+   "label": "Frankfurt, Germany (europe-west3)",
+   "lat": 50.11,
+   "lon": 8.68,
+   "kg_per_kwh": 0.345,
+   "grid_source": "Google Cloud published region grid intensity (via CodeCarbon)",
+   "water_l_per_kwh": 1.947,
+   "water_source": "EcoLogits DEU mix"
+  },
+  {
+   "id": "gcp-europe-west2",
+   "label": "London, UK (europe-west2)",
+   "lat": 51.5,
+   "lon": -0.12,
+   "kg_per_kwh": 0.136,
+   "grid_source": "Google Cloud published region grid intensity (via CodeCarbon)",
+   "water_l_per_kwh": 2.329,
+   "water_source": "EcoLogits GBR mix"
+  },
+  {
+   "id": "gcp-asia-northeast1",
+   "label": "Tokyo, Japan (asia-northeast1)",
+   "lat": 35.68,
+   "lon": 139.69,
+   "kg_per_kwh": 0.459,
+   "grid_source": "Google Cloud published region grid intensity (via CodeCarbon)",
+   "water_l_per_kwh": 2.3063,
+   "water_source": "EcoLogits JPN mix"
+  },
+  {
+   "id": "gcp-asia-southeast1",
+   "label": "Jurong West, Singapore (asia-southeast1)",
+   "lat": 1.35,
+   "lon": 103.7,
+   "kg_per_kwh": 0.369,
+   "grid_source": "Google Cloud published region grid intensity (via CodeCarbon)",
+   "water_l_per_kwh": 3.908,
+   "water_source": "EcoLogits SGP mix"
+  },
+  {
+   "id": "gcp-australia-southeast1",
+   "label": "Sydney, Australia (australia-southeast1)",
+   "lat": -33.87,
+   "lon": 151.21,
+   "kg_per_kwh": 0.501,
+   "grid_source": "Google Cloud published region grid intensity (via CodeCarbon)",
+   "water_l_per_kwh": 4.7293,
+   "water_source": "EcoLogits AUS mix"
+  },
+  {
+   "id": "gcp-northamerica-northeast1",
+   "label": "Montreal, Canada (northamerica-northeast1)",
+   "lat": 45.5,
+   "lon": -73.57,
+   "kg_per_kwh": 0.002,
+   "grid_source": "Google Cloud published region grid intensity (via CodeCarbon)",
+   "water_l_per_kwh": 8.1662,
+   "water_source": "EcoLogits CAN mix"
+  },
+  {
+   "id": "gcp-asia-south1",
+   "label": "Mumbai, India (asia-south1)",
+   "lat": 19.08,
+   "lon": 72.88,
+   "kg_per_kwh": 0.648,
+   "grid_source": "Google Cloud published region grid intensity (via CodeCarbon)",
+   "water_l_per_kwh": 3.4368,
+   "water_source": "EcoLogits IND mix"
+  },
+  {
+   "id": "gcp-southamerica-east1",
+   "label": "S\u00e3o Paulo, Brazil (southamerica-east1)",
+   "lat": -23.55,
+   "lon": -46.63,
+   "kg_per_kwh": 0.056,
+   "grid_source": "Google Cloud published region grid intensity (via CodeCarbon)",
+   "water_l_per_kwh": 18.6033,
+   "water_source": "EcoLogits BRA mix"
+  }
+ ],
+ "aws": [
+  {
+   "region": "us-east-1",
+   "loc": "VA"
+  },
+  {
+   "region": "us-east-2",
+   "loc": "OH"
+  },
+  {
+   "region": "us-west-2",
+   "loc": "OR"
+  },
+  {
+   "region": "us-west-1",
+   "loc": "CA"
+  },
+  {
+   "region": "ca-central-1",
+   "loc": "CAN"
+  },
+  {
+   "region": "eu-central-1",
+   "loc": "DEU"
+  },
+  {
+   "region": "eu-west-1",
+   "loc": "IRL"
+  },
+  {
+   "region": "eu-west-2",
+   "loc": "GBR"
+  },
+  {
+   "region": "eu-west-3",
+   "loc": "FRA"
+  },
+  {
+   "region": "eu-north-1",
+   "loc": "SWE"
+  },
+  {
+   "region": "ap-northeast-1",
+   "loc": "JPN"
+  },
+  {
+   "region": "ap-southeast-2",
+   "loc": "AUS"
+  },
+  {
+   "region": "ap-south-1",
+   "loc": "IND"
+  },
+  {
+   "region": "ap-northeast-2",
+   "loc": "KOR"
+  },
+  {
+   "region": "ap-southeast-1",
+   "loc": "SGP"
+  },
+  {
+   "region": "sa-east-1",
+   "loc": "BRA"
+  }
+ ],
+ "routes": [
+  {
+   "id": "anthropic-global",
+   "provider": "Anthropic",
+   "label": "Claude API, default (inference_geo: global)",
+   "certainty": "assumed",
+   "disclosed": "Anthropic says inference 'may run in any available geography'. The response field usage.inference_geo reports the geography afterwards, but not the data center.",
+   "doc": "https://platform.claude.com/docs/en/build-with-claude/data-residency",
+   "scenarios": [
+    {
+     "loc": "IN",
+     "why": "AWS Project Rainier campus, publicly reported as built for Anthropic",
+     "source": "https://siliconangle.com/2025/10/29/aws-opens-11b-project-rainier-data-center-campus-built-anthropic/"
+    },
+    {
+     "loc": "VA",
+     "why": "AWS us-east-1, AWS's largest region (assumed)",
+     "source": null
+    },
+    {
+     "loc": "IA",
+     "why": "Google Cloud us-central1; Anthropic also uses Google TPUs (assumed site)",
+     "source": null
+    },
+    {
+     "loc": "WOR",
+     "why": "Non-US capacity, world-average grid (assumed)",
+     "source": null
+    }
+   ]
+  },
+  {
+   "id": "anthropic-us",
+   "provider": "Anthropic",
+   "label": "Claude API, US-only (inference_geo: us, 1.1x price)",
+   "certainty": "provider-reported",
+   "disclosed": "Country is provider-reported (US-based infrastructure). The specific site is not disclosed.",
+   "doc": "https://platform.claude.com/docs/en/build-with-claude/data-residency",
+   "scenarios": [
+    {
+     "loc": "IN",
+     "why": "AWS Project Rainier campus, publicly reported",
+     "source": "https://siliconangle.com/2025/10/29/aws-opens-11b-project-rainier-data-center-campus-built-anthropic/"
+    },
+    {
+     "loc": "VA",
+     "why": "AWS us-east-1 (assumed)",
+     "source": null
+    },
+    {
+     "loc": "IA",
+     "why": "Google Cloud us-central1 (assumed)",
+     "source": null
+    }
+   ]
+  },
+  {
+   "id": "bedrock",
+   "provider": "Anthropic",
+   "label": "Claude on Amazon Bedrock (you pick the AWS region)",
+   "certainty": "verified",
+   "select": "aws",
+   "disclosed": "The AWS region is set by your endpoint, so the region is known. Cross-region inference profiles can route to other regions in the same geography.",
+   "doc": "https://platform.claude.com/docs/en/build-with-claude/data-residency"
+  },
+  {
+   "id": "vertex",
+   "provider": "Google",
+   "label": "Claude or Gemini on Google Vertex AI (you pick the region)",
+   "certainty": "verified",
+   "select": "gcp",
+   "disclosed": "Regional endpoints run in the region you choose; Google publishes each region's grid intensity.",
+   "doc": "https://cloud.google.com/sustainability/region-carbon"
+  },
+  {
+   "id": "openai-default",
+   "provider": "OpenAI",
+   "label": "OpenAI API, default (no data residency)",
+   "certainty": "assumed",
+   "disclosed": "No processing-location constraint by default. OpenAI does not say which data center serves a request.",
+   "doc": "https://developers.openai.com/api/docs/guides/data-residency",
+   "scenarios": [
+    {
+     "loc": "TX",
+     "why": "Stargate Abilene, Texas, publicly announced OpenAI capacity",
+     "source": "https://epoch.ai/blog/openai-stargate-where-the-us-sites-stand"
+    },
+    {
+     "loc": "VA",
+     "why": "Azure East US region (assumed)",
+     "source": null
+    },
+    {
+     "loc": "IA",
+     "why": "Azure Central US region (assumed)",
+     "source": null
+    },
+    {
+     "loc": "AZ",
+     "why": "Azure West US 3 region (assumed)",
+     "source": null
+    }
+   ]
+  },
+  {
+   "id": "openai-us",
+   "provider": "OpenAI",
+   "label": "OpenAI API, US data residency (us.api.openai.com)",
+   "certainty": "provider-reported",
+   "disclosed": "Processing stays in the US per OpenAI docs; the site is not disclosed.",
+   "doc": "https://developers.openai.com/api/docs/guides/data-residency",
+   "scenarios": [
+    {
+     "loc": "TX",
+     "why": "Stargate Abilene, Texas, publicly announced",
+     "source": "https://epoch.ai/blog/openai-stargate-where-the-us-sites-stand"
+    },
+    {
+     "loc": "VA",
+     "why": "Azure East US (assumed)",
+     "source": null
+    },
+    {
+     "loc": "IA",
+     "why": "Azure Central US (assumed)",
+     "source": null
+    },
+    {
+     "loc": "AZ",
+     "why": "Azure West US 3 (assumed)",
+     "source": null
+    }
+   ]
+  },
+  {
+   "id": "openai-eu",
+   "provider": "OpenAI",
+   "label": "OpenAI API, Europe data residency (eu.api.openai.com)",
+   "certainty": "provider-reported",
+   "disclosed": "Processing stays in the EEA or Switzerland per OpenAI docs; the country and site are not disclosed.",
+   "doc": "https://developers.openai.com/api/docs/guides/data-residency",
+   "scenarios": [
+    {
+     "loc": "NLD",
+     "why": "Azure West Europe, Netherlands (assumed)",
+     "source": null
+    },
+    {
+     "loc": "IRL",
+     "why": "Azure North Europe, Ireland (assumed)",
+     "source": null
+    },
+    {
+     "loc": "SWE",
+     "why": "Azure Sweden Central (assumed)",
+     "source": null
+    },
+    {
+     "loc": "DEU",
+     "why": "Azure Germany West Central (assumed)",
+     "source": null
+    }
+   ]
+  },
+  {
+   "id": "openai-jp",
+   "provider": "OpenAI",
+   "label": "OpenAI API, Japan data residency",
+   "certainty": "provider-reported",
+   "disclosed": "Processing stays in Japan per OpenAI docs.",
+   "doc": "https://developers.openai.com/api/docs/guides/data-residency",
+   "scenarios": [
+    {
+     "loc": "JPN",
+     "why": "Japan (country average; site not disclosed)",
+     "source": null
+    }
+   ]
+  },
+  {
+   "id": "openai-au",
+   "provider": "OpenAI",
+   "label": "OpenAI API, Australia data residency",
+   "certainty": "provider-reported",
+   "disclosed": "Processing stays in Australia per OpenAI docs.",
+   "doc": "https://developers.openai.com/api/docs/guides/data-residency",
+   "scenarios": [
+    {
+     "loc": "AUS",
+     "why": "Australia (country average; site not disclosed)",
+     "source": null
+    }
+   ]
+  },
+  {
+   "id": "openai-in",
+   "provider": "OpenAI",
+   "label": "OpenAI API, India data residency",
+   "certainty": "provider-reported",
+   "disclosed": "Processing stays in India per OpenAI docs.",
+   "doc": "https://developers.openai.com/api/docs/guides/data-residency",
+   "scenarios": [
+    {
+     "loc": "IND",
+     "why": "India (country average; site not disclosed)",
+     "source": null
+    }
+   ]
+  },
+  {
+   "id": "gemini-api",
+   "provider": "Google",
+   "label": "Gemini API (Google AI Studio)",
+   "certainty": "assumed",
+   "disclosed": "Served from Google's own data centers; Google does not say which one serves a request.",
+   "doc": "https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference",
+   "scenarios": [
+    {
+     "loc": "gcp-us-central1",
+     "why": "Google's Iowa campus (assumed)",
+     "source": null
+    },
+    {
+     "loc": "gcp-us-east1",
+     "why": "Google's South Carolina campus (assumed)",
+     "source": null
+    },
+    {
+     "loc": "gcp-us-west1",
+     "why": "Google's Oregon campus (assumed)",
+     "source": null
+    },
+    {
+     "loc": "gcp-europe-west4",
+     "why": "Google's Netherlands campus (assumed)",
+     "source": null
+    }
+   ]
+  },
+  {
+   "id": "self",
+   "provider": "Self-hosted",
+   "label": "Your own computer or server",
+   "certainty": "verified",
+   "select": "any",
+   "disclosed": "You know where your hardware is, so the location is exact. Measure energy with the benchmark kit for a measured result.",
+   "doc": null
+  }
+ ],
+ "provider_infra": {
+  "anthropic": {
+   "pue": [
+    1.09,
+    1.14
+   ],
+   "wue": [
+    0.13,
+    0.999
+   ]
+  },
+  "openai": {
+   "pue": [
+    1.2,
+    1.2
+   ],
+   "wue": [
+    0.569,
+    0.569
+   ]
+  },
+  "google": {
+   "pue": [
+    1.09,
+    1.09
+   ],
+   "wue": [
+    0.999,
+    0.999
+   ]
+  },
+  "mistralai": {
+   "pue": [
+    1.16,
+    1.16
+   ],
+   "wue": [
+    0.09,
+    0.09
+   ]
+  }
+ },
+ "google_disclosure": {
+  "wh": 0.24,
+  "g": 0.03,
+  "ml": 0.26,
+  "wh_active_only": 0.1,
+  "pue": 1.09,
+  "date": "May 2025",
+  "url": "https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference"
+ }
+}

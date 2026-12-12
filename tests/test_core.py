@@ -128,3 +128,19 @@ def test_credit_meters():
     assert r["carbon_budget"]["over"] in (True, False)
     fin = next(t for t in r["teams"] if t["team"] == "Finance")
     assert abs(fin["carbon_fee_usd"] - fin["kg"] / 1000 * 100) < 1e-12
+
+
+def test_trace_matches_ecologits_and_labels_locations():
+    from ecologits.estimations import text_impacts
+    from computecarbon.trace import trace
+    from computecarbon.estimator import model
+    for mid in ("claude-opus-5-5", "gpt-6-luna", "ministral-8b"):
+        r = text_impacts(model(mid)["ecologits_id"], 0, 800, datacenter_location="FRA")
+        t = trace(mid, 800, "self", "FRA")["scenarios"][0]
+        lo = getattr(r.energy.value, "min", r.energy.value)
+        assert abs(lo - t["low"]["facility_kwh"]) < 1e-15
+    b = trace("claude-sonnet-5-5", 500, "bedrock", "eu-north-1")
+    assert b["scenarios"][0]["label"] == "verified" and b["scenarios"][0]["loc"]["id"] == "SWE"
+    g = trace("claude-sonnet-5-5", 500, "anthropic-global")
+    assert all(s["label"] == "assumed" for s in g["scenarios"]) and abs(sum(s["weight"] for s in g["scenarios"]) - 1) < 1e-9
+    assert g["kg_range"][0] < g["kg_range"][1]

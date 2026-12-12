@@ -20,6 +20,12 @@ Access/licence facts were checked on 2026-12-12 where marked ✔; others should 
 | Ember | Annual/monthly generation & intensity by country | planned | CC-BY | monthly/annual | Country averages |
 | EIA (Form 930, electricity prices) | US hourly balancing-authority data, retail prices | planned | public API key | hourly / monthly | US only |
 | Cloud sustainability reports (Google, Microsoft, AWS) | PUE, WUE, renewable %, fleet emissions | partial (EcoLogits PUE defaults) | public PDFs | annual | Fleet averages; not per-request |
+| EPA eGRID2023 ✔ | US state CO2e output rates | integrated (trace) | public, via CodeCarbon | annual | State average; not hourly or marginal |
+| Anthropic data residency docs ✔ | `inference_geo` global/us; Bedrock, Vertex and Foundry region rules | integrated (trace) | public | checked 2026-12-12 | Geography, not site |
+| OpenAI data residency docs ✔ | Regions with in-region processing (US, EU, JP, AU, IN) vs storage-only | integrated (trace) | public | checked 2026-12-12 | Site not disclosed |
+| Public reporting on AI campuses ✔ | AWS Project Rainier (Indiana, for Anthropic), OpenAI Stargate (Abilene, Texas) | integrated as *assumed* scenarios | news / Epoch AI | ad hoc | Says capacity exists, not that a given request runs there |
+| Google Gemini inference disclosure ✔ | 0.24 Wh / 0.03 g / 0.26 mL median prompt, PUE 1.09 | integrated (cross-check) | public blog + arXiv 2508.15734 | one-off (May 2025 data) | Not independently verified |
+| Natural Earth via world-atlas 2.0.2 | World land outline for the map | integrated | public domain / ISC | static | 1:110m resolution |
 | OpenTelemetry GenAI semantic conventions | Standard attribute names for LLM spans | integrated (`to_otel_attributes`) | Apache-2.0 | evolving spec | Naming only; exporter not configured |
 | Published studies (e.g., Luccioni et al. "Power Hungry Processing"; Google's 2025 Gemini per-prompt disclosure) | Per-query energy evidence | planned for validation | papers | one-off | Different boundaries; use for cross-checks only |
 

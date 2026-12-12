@@ -9,6 +9,7 @@ from computecarbon.estimator import estimate_call
 from computecarbon.carbon import cloud_regions, COUNTRY_NAMES
 from computecarbon import monitor
 import ecologits, codecarbon
+from computecarbon.trace import locations, _arch
 
 cat = catalog()
 models = []
@@ -19,7 +20,10 @@ for m in cat["models"]:
                    "lat_a": 2 * tps_lat[0] - tps_lat[1], "lat_b": (tps_lat[1] - tps_lat[0]) / 1000})
 mixes = grid_mixes()
 zones = [{"zone": z, "name": n, "kg_per_kwh": mixes[z]["gwp"]} for z, n in COUNTRY_NAMES.items() if z in mixes]
-data = {"generated": "2026-12-12", "prices_checked": cat["prices_checked"], "models": models,
+arch = {m["id"]: _arch(m["id"]) for m in cat["models"]}
+land = json.loads(Path("/tmp/land.json").read_text()) if Path("/tmp/land.json").exists() else json.loads((ROOT / "web" / "land.json").read_text())
+(ROOT / "web" / "land.json").write_text(json.dumps(land))
+data = {"arch": arch, "loc": locations(), "land": land, "generated": "2026-12-12", "prices_checked": cat["prices_checked"], "models": models,
         "task_types": cat["task_types"], "zones": sorted(zones, key=lambda z: z["kg_per_kwh"]),
         "cloud_regions": cloud_regions(),
         "monitor": monitor.run_all(write=False),

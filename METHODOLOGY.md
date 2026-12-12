@@ -36,3 +36,20 @@ For each allowed model m with fallback f (the most capable allowed model):
 
 ## 7. Evaluation design (to run)
 Compare largest-model, cheapest-model, rule-based, quality-constrained (and later ML) routing on the benchmark suite with ≥3 repeated trials, fixed prompts, temperature 0, and documented hardware. Metrics: energy, CO2e, cost and latency per successful task; accuracy; retry rate; routing regret (vs oracle best model per task). Current strategy figures on the website are **modeled** with assumed priors, not experimental results.
+
+## 8. Request tracing: location, step-by-step math (`trace.py`, website "Trace")
+**Location certainty labels.** *verified*: you chose the region (Amazon Bedrock or Vertex AI endpoint, or your own hardware). *provider-reported*: the provider guarantees the country or geography (Anthropic `inference_geo: "us"`; OpenAI data residency with in-region processing: US, EU, Japan, Australia, India) but not the site. *assumed*: plausible sites from public reporting (AWS Project Rainier in Indiana; OpenAI Stargate in Abilene, Texas) or the provider's cloud regions. No provider discloses which data center served a given request, so assumed scenarios get equal weights and results are shown as a range.
+
+**Grid and water factors per site.** US states: EPA eGRID2023 state CO2e output rate (via CodeCarbon). Google Cloud regions: Google's published region intensity. Other countries: EcoLogits country mixes. Grid water intensity is country-level (US states use the US value).
+
+**Steps** (identical to EcoLogits 0.12; a test checks `trace.py` reproduces EcoLogits' energy exactly):
+1. tokens T (output only)
+2. memory = 1.2 × total params × 2 bytes; GPUs = next power of 2 ≥ memory / 80 GB
+3. GPU Wh/token = 1.1665e-6 · e^(−0.0112·64) · active params + 4.053e-5; GPU kWh = T × that × GPUs / 1000
+4. latency = T / tokens-per-second + time-to-first-token; server kWh = latency/3600 × 1.2 kW × GPUs/8 / 64
+5. facility kWh = (server + GPU) × PUE
+6. CO2e = facility kWh × site grid factor
+7. water = IT kWh × (on-site WUE + PUE × grid water intensity)
+8. embodied = latency × (GPUs/8 × 5,700 + GPUs × 273 kg) / (3 years × 64)
+
+Cross-check: Google's disclosed median Gemini Apps text prompt (May 2025): 0.24 Wh, 0.03 g CO2e, 0.26 mL, full boundary with PUE 1.09.
