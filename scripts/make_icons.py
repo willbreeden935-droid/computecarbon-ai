@@ -1,23 +1,16 @@
-"""Generate app icons (green tile with a lightning bolt) for the installable web app."""
+"""Render docs/logo.svg (microchip + leaf) to PNG app icons with headless Chrome.
+
+Usage: python scripts/make_icons.py   (needs google-chrome on PATH)
+"""
+import shutil, subprocess, tempfile
 from pathlib import Path
-from PIL import Image, ImageDraw
-OUT = Path(__file__).resolve().parents[1] / "docs"
-for size in (192, 512, 180):
-    s = 4 * size
-    im = Image.new("RGBA", (s, s), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    top, bot = (52, 211, 153), (11, 138, 95)
-    for y in range(s):  # vertical gradient
-        t = y / s
-        d.line([(0, y), (s, y)], fill=tuple(int(a + (b - a) * t) for a, b in zip(top, bot)) + (255,))
-    mask = Image.new("L", (s, s), 0)
-    ImageDraw.Draw(mask).rounded_rectangle([0, 0, s - 1, s - 1], radius=int(s * .22), fill=255)
-    im.putalpha(mask)
-    k = s / 24
-    bolt = [(13, 2), (4, 14), (11, 14), (10, 22), (19, 10), (12, 10)]
-    pad = s * .18
-    sc = (s - 2 * pad) / 24
-    d.polygon([(pad + x * sc, pad + y * sc) for x, y in bolt], fill=(4, 19, 13, 255))
-    im = im.resize((size, size), Image.LANCZOS)
-    im.save(OUT / ("apple-touch-icon.png" if size == 180 else f"icon-{size}.png"))
+DOCS = Path(__file__).resolve().parents[1] / "docs"
+for size, name in ((512, "icon-512.png"), (192, "icon-192.png"), (180, "apple-touch-icon.png")):
+    with tempfile.TemporaryDirectory() as d:
+        shutil.copy(DOCS / "logo.svg", Path(d) / "logo.svg")
+        (Path(d) / "r.html").write_text(f"<style>html,body{{margin:0;background:transparent}}</style>"
+                                        f"<img src='logo.svg' width={size} height={size} style='display:block'>")
+        subprocess.run(["google-chrome", "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
+                        "--default-background-color=00000000", f"--window-size={size},{size}",
+                        f"--screenshot={DOCS / name}", f"file://{d}/r.html"], check=True, capture_output=True)
 print("icons written")

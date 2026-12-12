@@ -8,6 +8,7 @@
 <meta name="description" content="Find the AI model that does the job for the least money, electricity and carbon. Compare models, meter AI credits, and estimate savings.">
 <meta name="theme-color" content="#06100d">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:title" content="ComputeCarbon AI">
@@ -35,8 +36,8 @@ a{color:var(--em)}
 header{position:sticky;top:0;z-index:20;background:light-dark(rgba(255,255,255,.86),rgba(10,18,16,.86));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
 header .wrap{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;margin-right:auto;white-space:nowrap;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
-.mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#34d399,#0b8a5f);display:grid;place-items:center;box-shadow:0 8px 20px -10px rgba(16,185,129,.8);flex:none}
-.mark svg{width:18px;height:18px}
+.mark{width:34px;height:34px;display:block;flex:none;filter:drop-shadow(0 6px 14px rgba(16,185,129,.35))}
+.mark svg{width:34px;height:34px;display:block}
 nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 nav a{color:var(--ink2);text-decoration:none;padding:8px 11px;border-radius:999px;white-space:nowrap;font-weight:600;font-size:14px;flex:none}
 nav a:hover{color:var(--ink)}
@@ -179,7 +180,16 @@ footer a{color:#6ee7b7}
 </head>
 <body>
 <header><div class="wrap">
-<a class="logo" href="#home"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#04130d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>ComputeCarbon AI</a>
+<a class="logo" href="#home"><span class="mark"><svg viewBox="0 0 64 64" aria-hidden="true">  <defs><linearGradient id="lg-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f2e24"/><stop offset="1" stop-color="#06100d"/></linearGradient>
+  <linearGradient id="lg-l" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#10b981"/><stop offset="1" stop-color="#a7f3d0"/></linearGradient></defs>
+  <rect width="64" height="64" rx="15" fill="url(#lg-g)"/>
+  <g stroke="#34d399" stroke-width="3" stroke-linecap="round">
+    <path d="M24 12v6M32 12v6M40 12v6M24 46v6M32 46v6M40 46v6M12 24h6M12 32h6M12 40h6M46 24h6M46 32h6M46 40h6"/>
+  </g>
+  <rect x="18" y="18" width="28" height="28" rx="6" fill="none" stroke="#34d399" stroke-width="3"/>
+  <path d="M25 40c0-10 6-15 15-15 0 9-5 15-15 15z" fill="url(#lg-l)"/>
+  <path d="M25 40l9-9" stroke="#06100d" stroke-width="2" stroke-linecap="round"/>
+</svg></span>ComputeCarbon AI</a>
 <nav aria-label="Sections">
 <a href="#home">Overview</a><a href="#router">Best AI</a><a href="#compare">Compare</a><a href="#savings">Savings</a><a href="#credits">Credits</a><a href="#workflow">Workflows</a><a href="#regions">Regions</a><a href="#feed">Updates</a><a href="#method">Method</a>
 </nav></div></header>
