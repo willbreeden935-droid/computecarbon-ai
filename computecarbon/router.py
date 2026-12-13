@@ -12,10 +12,10 @@ from __future__ import annotations
 
 import json
 import math
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
 
-from .estimator import catalog, estimate_call, CallEstimate, grid_mixes
+from .estimator import catalog, estimate_call, CallEstimate
 
 QUALITY_LEVELS = {"basic": 0, "standard": 1, "high": 2}  # extra tiers of headroom required
 PRIORITIES = {
@@ -191,7 +191,6 @@ def explain(best: Option, alts: list[Option], big: Option, t: dict, c: Constrain
 
 def compare_strategies(portfolio: dict[str, int], quality: str = "standard") -> list[dict]:
     """Modeled comparison of routing strategies across a task portfolio {task_id: count}."""
-    from .estimator import model as get_model
     models = catalog()["models"]
     api = [m for m in models if m["hosting"] == "api"]
     largest = max(api, key=lambda m: m["price_out"])["id"]

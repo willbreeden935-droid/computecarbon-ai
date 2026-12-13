@@ -4,12 +4,15 @@ Estimate, compare and optimize the money, electricity and carbon behind **succes
 
 - **Website:** https://willbreeden935-droid.github.io/computecarbon-ai/ (GitHub Pages, served from `docs/`). Installable as an app: open it in Chrome or Edge and choose *Install*, or on iPhone use *Share → Add to Home Screen*.
 - **Python toolkit + API:** this folder.
+- **Benchmark Laboratory** (`#lab` on the site): a real, graded run of 4 open models on 30 business tasks, a Pareto frontier, CSV/JSON downloads, and a bring-your-own-key runner for Anthropic, OpenAI, Gemini, Mistral and DeepSeek. Results: BENCHMARK_RESULTS.md.
+
+Project docs: AUDIT · ROADMAP · COMPETITIVE_ANALYSIS · DATA_CATALOG · MODEL_CARD · METHODOLOGY · RESEARCH_METHODOLOGY · BENCHMARK_RESULTS · API_SETUP · DEPLOYMENT · TEST_RESULTS · CHANGELOG.
 
 ## Install (Mac or Linux, no GPU needed)
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
-pip install ecologits==0.12.0 codecarbon==3.3.3 fastapi uvicorn pytest httpx
-python -m pytest -q tests          # 14 tests should pass
+pip install -r requirements.txt
+python -m pytest -q tests          # unit + browser tests (browser tests need Playwright + Chromium, else skipped)
 ```
 
 ## Use it
@@ -19,6 +22,8 @@ python -m computecarbon estimate claude-sonnet-5-5 --out 800  # energy / CO2e / 
 python -m computecarbon strategies                            # compare routing strategies
 python -m computecarbon monitor                               # run monitoring checks, append audit_log.jsonl
 uvicorn computecarbon.api:app --reload                        # REST API, docs at http://127.0.0.1:8000/docs
+python benchmarks/run_benchmark.py --backend litellm --models anthropic/claude-haiku-5-5 --trials 3   # benchmark API models with your key
+python benchmarks/routing_experiment.py                       # pilot routing test on the published run
 ```
 
 ### API endpoints
@@ -58,3 +63,11 @@ git add docs && git commit -m "Update site" && git push               # GitHub P
 The site is a static, installable web app (manifest + offline service worker in `docs/`). To ship it later as a native desktop or mobile app, wrap `docs/` with Tauri/Electron (desktop) or Capacitor (iOS/Android) without changing the code.
 
 See METHODOLOGY.md, DATA_SOURCES.md, BENCHMARK_RESULTS.md, COMPETITIVE_ANALYSIS.md, ROADMAP.md and MASTER_PROJECT_MEMO.md.
+
+### Send real requests through the gateway (LiteLLM)
+```python
+from computecarbon.gateway import Gateway
+gw = Gateway(spend_limit_usd=1.00, fallbacks=["gemini/gemini-3.6-flash"])
+r = gw.complete("anthropic/claude-haiku-5-5", [{"role": "user", "content": "Summarize ..."}], simulate=True)  # simulate=False sends it
+print(r.cost_usd, r.output_tokens, r.seconds, r.kwh, r.energy_label)
+```

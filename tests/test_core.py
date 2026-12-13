@@ -1,9 +1,9 @@
-import json, sys
+import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from computecarbon.estimator import estimate_call, linear_coefficients, catalog, grid_mixes
 from computecarbon.router import recommend, Constraints, compare_strategies
-from computecarbon.carbon import cloud_regions, region_options, country_intensity
+from computecarbon.carbon import cloud_regions, region_options
 from computecarbon.tracking import Tracker
 from computecarbon.savings import annual_savings
 from computecarbon import monitor
@@ -98,20 +98,52 @@ def test_monitor_runs_without_writing():
 
 
 def test_benchmark_harness_with_fake_backend():
-    def fake(model, prompt):
-        answers = {"how many watt-hours": "17.5", "(17 * 23)": "379"}
-        for k, v in answers.items():
-            if k in prompt:
-                return {"text": v, "input_tokens": 10, "output_tokens": 2}
-        return {"text": "no idea", "input_tokens": 10, "output_tokens": 2}
-    res = rb.run(["fake"], 1, {}, backend=fake)
-    math = next(s for s in res["summary"] if s["task_type"] == "math")
-    assert abs(math["success_rate"] - 2 / 3) < 1e-9
+    class Fake(rb.Backend):
+        name = "fake"
+        def chat(self, model, prompt, seed, temperature):
+            answers = {"how many watt-hours": "17.5", "(17 * 23)": "379"}
+            text = next((v for k, v in answers.items() if k in prompt), "no idea")
+            return {"text": text, "input_tokens": 10, "output_tokens": 2, "reasoning_tokens": 0, "api_cost_usd": 0.0}
+    tasks = [t for t in rb.load_tasks() if t["category"] == "math"]
+    res = rb.run(Fake(), ["fake"], 1, tasks=tasks, progress=lambda *_: None)
+    m = next(s for s in res["summary"] if s["category"] == "math")
+    assert abs(m["success_rate"] - 2 / 3) < 1e-9
+    # retry policy: the unparseable "no idea" reply is re-asked once
+    row = next(r for r in res["rows"] if r["task"] == "math-1")
+    assert row["retries"] == 1 and row["attempts"] == 2
+    lo, hi = m["success_ci95"]
+    assert 0 < lo < 2 / 3 < hi < 1
+    assert res["pareto"] == ["fake"]
+
+
+def test_graders_json_label_wordlimit():
+    t = {"grader": "json", "answer": {"site": "Austin", "kwh": 1250000}}
+    assert rb.grade(t, 'Here: {"site": "austin", "kwh": "1,250,000"}') == 1.0
+    assert rb.grade(t, '{"site": "Austin", "kwh": 5}') == 0.5
+    lab = {"grader": "label", "answer": "Scope 3", "choices": ["Scope 1", "Scope 2", "Scope 3"]}
+    assert rb.grade(lab, "Scope 3") == 1.0
+    assert rb.grade(lab, "Scope 1 or Scope 3") == 0.0  # hedging is not an answer
+    w = {"grader": "contains_all", "answer": ["18%"], "max_words": 5}
+    assert rb.grade(w, "cut 18%") == 1.0 and rb.grade(w, "a b c d e f 18%") == 0.0
+
+
+def test_gateway_simulation_and_spend_limit():
+    from computecarbon.gateway import Gateway, SpendLimitExceeded
+    g = Gateway(spend_limit_usd=0.01)
+    r = g.complete("anthropic/claude-haiku-5-5", [{"role": "user", "content": "hi"}], simulate=True, mock_text="ok")
+    assert r.simulated and r.text == "ok" and r.cost_usd > 0 and r.price_source.startswith("catalog")
+    assert r.kwh and r.energy_label.startswith("modeled")
+    try:
+        g.complete("anthropic/claude-opus-5-5", [{"role": "user", "content": "x" * 50000}], max_tokens=100000, simulate=True)
+        raise AssertionError("spend limit not enforced")
+    except SpendLimitExceeded:
+        pass
+    assert g.summary()["spent_usd"] == 0.0  # simulated calls cost nothing
 
 
 def test_python_grader():
     t = {"grader": "python_tests", "answer": "assert f() == 1"}
-    assert rb.grade(t, "```python\ndef f():\n    return 1\n```")
+    assert rb.grade(t, "```python\ndef f():\n    return 1\n```") == 1.0
     assert not rb.grade(t, "```python\ndef f():\n    return 2\n```")
 
 
@@ -144,3 +176,29 @@ def test_trace_matches_ecologits_and_labels_locations():
     g = trace("claude-sonnet-5-5", 500, "anthropic-global")
     assert all(s["label"] == "assumed" for s in g["scenarios"]) and abs(sum(s["weight"] for s in g["scenarios"]) - 1) < 1e-9
     assert g["kg_range"][0] < g["kg_range"][1]
+
+
+def test_external_registry_normalizers():
+    from computecarbon.registry_sources import normalize_openrouter, normalize_hf, match_catalog
+    from computecarbon.estimator import catalog
+    orr = normalize_openrouter({"data": [{"id": "anthropic/claude-sonnet-5.5", "name": "Claude Sonnet 5.5", "context_length": 1000000,
+                                          "pricing": {"prompt": "0.000002", "completion": "0.00001", "internal_reasoning": "-1"},
+                                          "architecture": {"input_modalities": ["text", "image"]}}]}, retrieved="t")
+    r = orr[0]
+    assert r["price_in_per_m"] == 2.0 and r["price_out_per_m"] == 10.0 and r["reasoning_price_per_m"] is None
+    assert "not direct provider" in r["label"]
+    assert "claude-sonnet-5-5" in match_catalog(orr, catalog()["models"])
+    hf = normalize_hf({"id": "Qwen/Qwen3-1.7B", "safetensors": {"total": 2031739904}, "cardData": {"license": "apache-2.0"}}, retrieved="t")
+    assert hf["params"] == 2031739904 and hf["license"] == "apache-2.0" and "self-reported" in hf["label"]
+
+
+def test_routing_experiment_runs_on_published_results():
+    import importlib.util
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1]
+    spec = importlib.util.spec_from_file_location("rexp", root / "benchmarks" / "routing_experiment.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    res = m.run()
+    assert set(res) == {"category_router", "best_single_model", "always_largest"}
+    assert all(v["n"] == 90 for v in res.values())

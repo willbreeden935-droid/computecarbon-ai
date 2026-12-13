@@ -269,6 +269,26 @@
    "grid_source": "EcoLogits electricity mix (country annual average)",
    "water_l_per_kwh": 3.908,
    "water_source": "EcoLogits electricity mix"
+  },
+  "CHN": {
+   "id": "CHN",
+   "label": "China",
+   "lat": 35.0,
+   "lon": 105.0,
+   "kg_per_kwh": 0.52534,
+   "grid_source": "EcoLogits electricity mix (country annual average)",
+   "water_l_per_kwh": 6.0065,
+   "water_source": "EcoLogits electricity mix"
+  },
+  "EEE": {
+   "id": "EEE",
+   "label": "Europe (EU/EFTA average)",
+   "lat": 50.0,
+   "lon": 10.0,
+   "kg_per_kwh": 0.28268,
+   "grid_source": "EcoLogits electricity mix (European average)",
+   "water_l_per_kwh": 3.908,
+   "water_source": "EcoLogits electricity mix (world-average water factor)"
   }
  },
  "gcp": [
@@ -776,6 +796,71 @@
    "select": "any",
    "disclosed": "You know where your hardware is, so the location is exact. Measure energy with the benchmark kit for a measured result.",
    "doc": null
+  },
+  {
+   "id": "mistral-global",
+   "provider": "Mistral",
+   "label": "Mistral API, default (api.mistral.ai)",
+   "certainty": "assumed",
+   "disclosed": "Mistral says it does not commit to a specific inference location for the global endpoint.",
+   "doc": "https://docs.mistral.ai/inference/regional-inference",
+   "scenarios": [
+    {
+     "loc": "EEE",
+     "why": "EU/EFTA data centers (Mistral's regional option; assumed share)",
+     "source": "https://docs.mistral.ai/inference/regional-inference"
+    },
+    {
+     "loc": "USA",
+     "why": "US data centers (Mistral's regional option; assumed share)",
+     "source": "https://docs.mistral.ai/inference/regional-inference"
+    }
+   ]
+  },
+  {
+   "id": "mistral-eu",
+   "provider": "Mistral",
+   "label": "Mistral API, EU region (api.eu.mistral.ai, 1.1x price)",
+   "certainty": "provider-reported",
+   "disclosed": "Inference in multiple data centers in EU and EFTA countries; sites and countries not named.",
+   "doc": "https://docs.mistral.ai/inference/regional-inference",
+   "scenarios": [
+    {
+     "loc": "EEE",
+     "why": "EU/EFTA, country not disclosed: European average grid",
+     "source": "https://docs.mistral.ai/inference/regional-inference"
+    }
+   ]
+  },
+  {
+   "id": "mistral-us",
+   "provider": "Mistral",
+   "label": "Mistral API, US region (api.us.mistral.ai, 1.1x price)",
+   "certainty": "provider-reported",
+   "disclosed": "Inference in multiple US data centers; sites not named.",
+   "doc": "https://docs.mistral.ai/inference/regional-inference",
+   "scenarios": [
+    {
+     "loc": "USA",
+     "why": "United States, state not disclosed: US average grid",
+     "source": "https://docs.mistral.ai/inference/regional-inference"
+    }
+   ]
+  },
+  {
+   "id": "deepseek",
+   "provider": "DeepSeek",
+   "label": "DeepSeek API (api.deepseek.com)",
+   "certainty": "provider-reported",
+   "disclosed": "DeepSeek's privacy policy says it collects, processes and stores personal data in the People's Republic of China (the policy says open-platform end users are covered by developers' own policies). Sites not named.",
+   "doc": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html",
+   "scenarios": [
+    {
+     "loc": "CHN",
+     "why": "China, province not disclosed: national average grid",
+     "source": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html"
+    }
+   ]
   }
  ],
  "provider_infra": {
@@ -818,6 +903,17 @@
     0.09,
     0.09
    ]
+  },
+  "deepseek": {
+   "pue": [
+    1.16,
+    1.16
+   ],
+   "wue": [
+    0.09,
+    0.09
+   ],
+   "note": "EcoLogits lists this model under Mistral's infrastructure defaults; DeepSeek publishes no PUE or WUE (assumed)"
   }
  },
  "google_disclosure": {

@@ -17,7 +17,6 @@ import sqlite3
 import time
 import uuid
 from contextlib import contextmanager
-from pathlib import Path
 
 from .estimator import estimate_call
 

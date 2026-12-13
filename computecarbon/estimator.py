@@ -14,7 +14,6 @@ assumed | unavailable.
 from __future__ import annotations
 
 import json
-import logging
 from dataclasses import dataclass, asdict, field
 from functools import lru_cache
 from pathlib import Path
@@ -107,6 +106,8 @@ def estimate_call(model_id: str, input_tokens: int, output_tokens: int,
 
     m = model(model_id)
     kw = {}
+    if grid_zone is None and m.get("default_zone"):
+        grid_zone = m["default_zone"]  # e.g. DeepSeek API, served from China
     if grid_zone is None and m["hosting"] == "local":
         grid_zone = "USA"  # default for self-hosted; override with the user's real location
     if grid_zone:

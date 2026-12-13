@@ -1,5 +1,6 @@
 """Command line:  python -m computecarbon route email --priority carbon"""
-import argparse, json
+import argparse
+import json
 from .router import recommend, Constraints, compare_strategies
 from .estimator import estimate_call
 from . import monitor

@@ -4,3 +4,6 @@ fastapi
 uvicorn
 pytest
 httpx
+litellm>=1.80
+# optional: local benchmark backend (CPU build from source takes a few minutes)
+# llama-cpp-python==0.3.16

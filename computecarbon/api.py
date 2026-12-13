@@ -56,7 +56,7 @@ def estimate(body: EstimateIn):
     try:
         return estimate_call(body.model_id, body.input_tokens, body.output_tokens, body.grid_zone).to_dict()
     except KeyError as e:
-        raise HTTPException(404, str(e))
+        raise HTTPException(404, str(e)) from e
 
 
 @app.post("/route")
@@ -84,7 +84,8 @@ def regions(energy_kwh_per_task: float = 0.001, tasks: int = 100000, urgent: boo
 
 @app.post("/tasks")
 def start_task(task_type: str):
-    import uuid, time, json
+    import uuid
+    import time
     tid = str(uuid.uuid4())
     tracker.db.execute("INSERT INTO tasks VALUES(?,?,?,?,?,?,?,?)", (tid, task_type, time.time(), None, None, None, None, "{}"))
     tracker.db.commit()

@@ -14,7 +14,7 @@ an emissions reduction and is reported separately.
 from __future__ import annotations
 
 import datetime as dt
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 from .estimator import catalog, estimate_call, model
 from .router import recommend, Constraints

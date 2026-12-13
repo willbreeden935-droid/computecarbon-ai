@@ -1,5 +1,6 @@
 """Export engine outputs to web/data.json so the website uses the same numbers as the Python engine."""
-import json, sys
+import json
+import sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -8,7 +9,8 @@ from computecarbon.router import _latency, compare_strategies
 from computecarbon.estimator import estimate_call
 from computecarbon.carbon import cloud_regions, COUNTRY_NAMES
 from computecarbon import monitor
-import ecologits, codecarbon
+import ecologits
+import codecarbon
 from computecarbon.trace import locations, _arch
 
 cat = catalog()
@@ -23,7 +25,15 @@ zones = [{"zone": z, "name": n, "kg_per_kwh": mixes[z]["gwp"]} for z, n in COUNT
 arch = {m["id"]: _arch(m["id"]) for m in cat["models"]}
 land = json.loads(Path("/tmp/land.json").read_text()) if Path("/tmp/land.json").exists() else json.loads((ROOT / "web" / "land.json").read_text())
 (ROOT / "web" / "land.json").write_text(json.dumps(land))
-data = {"arch": arch, "loc": locations(), "land": land, "generated": "2026-12-12", "prices_checked": cat["prices_checked"], "models": models,
+bres = json.loads((ROOT / "benchmarks" / "results_local.json").read_text())
+bmods = json.loads((ROOT / "benchmarks" / "local_models.json").read_text())["models"]
+bench = {k: v for k, v in bres.items() if k != "rows"}
+bench["rows"] = [{**r, "answer": r["answer"][:240]} for r in bres["rows"]]
+bench["models"] = bmods
+bench["routing"] = json.loads((ROOT / "benchmarks" / "routing_experiment.json").read_text())
+btasks = [json.loads(l) for l in (ROOT / "benchmarks" / "tasks.jsonl").read_text().splitlines() if l.strip()]
+data = {"bench": bench, "btasks": btasks, "arch": arch, "loc": locations(), "land": land,
+        "generated": "2026-12-13", "prices_checked": cat["prices_checked"], "models": models,
         "task_types": cat["task_types"], "zones": sorted(zones, key=lambda z: z["kg_per_kwh"]),
         "cloud_regions": cloud_regions(),
         "monitor": monitor.run_all(write=False),

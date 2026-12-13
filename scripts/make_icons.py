@@ -2,7 +2,9 @@
 
 Usage: python scripts/make_icons.py   (needs google-chrome on PATH)
 """
-import shutil, subprocess, tempfile
+import shutil
+import subprocess
+import tempfile
 from pathlib import Path
 DOCS = Path(__file__).resolve().parents[1] / "docs"
 for size, name in ((512, "icon-512.png"), (192, "icon-192.png"), (180, "apple-touch-icon.png")):

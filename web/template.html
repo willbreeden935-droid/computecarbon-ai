@@ -190,6 +190,24 @@ td.num,th.num{text-align:right}td.num{white-space:nowrap}
 footer{background:#06100d;color:#b9cec5}
 footer a{color:#6ee7b7}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:calc(8em + 12px);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--ink3);font-family:"Manrope",sans-serif}.stack td:empty{display:none}}
+.lab-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:8px}
+.lab-kpis div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.lab-kpis b{display:block;font-size:26px;letter-spacing:-.02em}.lab-kpis span{font-size:13px;color:var(--ink3);font-weight:600}
+.lab-ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;align-items:end}
+.lab-ctl label{margin:0 0 6px}label.chk{display:flex;gap:8px;align-items:center;min-height:46px;font-weight:600}
+#lb-chart{display:block;width:100%;height:auto;margin-top:16px}
+#lb-chart text{font:600 12px Manrope,sans-serif;fill:var(--ink)}#lb-chart .ax text{fill:var(--ink3);font-weight:500}
+#lb-chart .ax line{stroke:var(--line)}#lb-chart .front{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:6 5}
+#lb-chart .ci{stroke-width:1.6}#lb-chart .lab{paint-order:stroke;stroke:var(--card);stroke-width:4px}
+table.mat td{min-width:7.5em}.mbar{display:block;height:8px;border-radius:4px;margin-top:6px;background:var(--card2);overflow:hidden}
+.mbar i{display:block;height:100%;background:repeating-linear-gradient(135deg,#0072B2 0 4px,#4a9bd1 4px 7px)}
+.lv-models{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:14px}
+.lv-models label{display:grid;grid-template-columns:20px minmax(0,1fr);gap:4px 8px;align-items:center;font-weight:600;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--card2);margin:0}
+.lv-models input[type=text]{grid-column:2;min-height:36px;font-size:13.5px;font-family:"IBM Plex Mono",monospace}
+.lv-log{margin-top:14px;font:500 13px "IBM Plex Mono",monospace;max-height:220px;overflow:auto;background:var(--card2);border-radius:12px;padding:0 12px;white-space:pre-wrap}
+.lv-log:not(:empty){padding:10px 12px}
+.okx{font-weight:800}.okx.y::before{content:"✓ "}.okx.n::before{content:"✗ "}.okx.y{color:var(--em)}.okx.n{color:var(--amber)}
+#rx-tab td:last-child{max-width:28em;white-space:normal;font-size:13px;color:var(--ink2)}
 @media(prefers-reduced-motion:no-preference){.fill{transition:width .35s ease}}
 </style>
 
@@ -208,7 +226,7 @@ footer a{color:#6ee7b7}
   <path d="M25 40l9-9" stroke="#06100d" stroke-width="2" stroke-linecap="round"/>
 </svg></span>ComputeCarbon AI</a>
 <nav aria-label="Sections">
-<a href="#home">Overview</a><a href="#router">Best AI</a><a href="#trace">Trace</a><a href="#compare">Compare</a><a href="#savings">Savings</a><a href="#credits">Credits</a><a href="#workflow">Workflows</a><a href="#regions">Regions</a><a href="#feed">Updates</a><a href="#method">Method</a>
+<a href="#home">Overview</a><a href="#router">Best AI</a><a href="#lab">Lab</a><a href="#trace">Trace</a><a href="#compare">Compare</a><a href="#savings">Savings</a><a href="#credits">Credits</a><a href="#workflow">Workflows</a><a href="#regions">Regions</a><a href="#feed">Updates</a><a href="#method">Method</a>
 </nav></div></header>
 
 <main>
@@ -350,6 +368,52 @@ footer a{color:#6ee7b7}
 <div class="scroll"><table class="stack" id="k-teams"></table></div>
 <p class="note">Spend uses official list prices; electricity and CO2e are ▲ modeled. Buying offsets doesn't reduce these emissions and should be reported separately.</p></div>
 </div></div></section>
+<section class="view band" id="v-lab"><div class="wrap">
+<span class="eyebrow"><i></i>Benchmark Laboratory</span>
+<h1>Run the same business tasks on several AI models and see which one is worth it</h1>
+<p class="lede">Every model gets identical tasks. Answers are graded automatically against known correct answers, so quality is measured, not guessed. We then count cost, time and electricity per <b>successful</b> task, including failed attempts and retries.</p>
+<div class="lab-kpis" id="lb-kpis"></div>
+<div class="panel" style="margin-top:20px">
+<div class="lab-ctl">
+<div><label for="lb-x">Compare success against</label><select id="lb-x"><option value="kwh">Electricity per successful task</option><option value="sec">Time per successful task</option><option value="cost">Cost per successful task</option></select></div>
+<div><label for="lb-cat">Task category</label><select id="lb-cat"></select></div>
+<div><label for="lb-src">Results shown</label><select id="lb-src"><option value="all">Published run and your runs</option><option value="pub">Published run only</option><option value="live">Your runs only</option></select></div>
+</div>
+<svg id="lb-chart" role="img" aria-label="Scatter chart of success rate against resource use per successful task"></svg>
+<p class="note" id="lb-chart-note"></p>
+</div>
+<h2 style="margin-top:36px">Scorecard</h2>
+<p class="note">Success is the share of runs whose answer was fully correct. The range in brackets is a 95% confidence interval (Wilson), so overlapping ranges mean the difference may be chance.</p>
+<div class="scroll"><table class="stack" id="lb-tab"></table></div>
+<h2 style="margin-top:36px">Success by task category</h2>
+<p class="note">Each cell shows the success rate and number of runs. The bar length repeats the number, so color is never the only cue.</p>
+<div class="scroll"><table id="lb-mat" class="mat"></table></div>
+<h2 style="margin-top:36px">Run it yourself on real AI services</h2>
+<div class="panel" id="lb-live">
+<p class="note" style="margin-top:0"><b>Your key stays in this browser tab.</b> It is sent only to the provider you pick, is never saved, and disappears when you close the tab. Use a key with a low spending cap. Results (not keys) are kept on this device so you can compare them with the published run.</p>
+<div class="lab-ctl">
+<div><label for="lv-prov">Provider</label><select id="lv-prov"></select></div>
+<div><label for="lv-key">API key</label><input id="lv-key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste a key, or tick Simulate"></div>
+<div><label for="lv-limit">Stop if spending would pass ($)</label><input id="lv-limit" type="number" min="0" step="0.05" value="0.25"></div>
+</div>
+<div id="lv-models" class="lv-models"></div>
+<div class="lab-ctl" style="margin-top:12px">
+<div><label for="lv-cat">Tasks</label><select id="lv-cat"></select></div>
+<div><label for="lv-trials">Repeats per task</label><select id="lv-trials"><option>1</option><option>2</option><option>3</option></select></div>
+<div><label class="chk"><input type="checkbox" id="lv-sim"> Simulate (no key, no charge; tests the plumbing only)</label></div>
+</div>
+<p class="note" id="lv-est"></p>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-em" type="button" id="lv-run">Run benchmark</button><button class="ghost" type="button" id="lv-stop" disabled>Stop</button><button class="ghost" type="button" id="lv-clear">Clear my runs</button></div>
+<div id="lv-log" class="lv-log" aria-live="polite"></div>
+</div>
+<h2 style="margin-top:36px">Every run</h2>
+<div class="lab-ctl"><div><label for="rx-model">Model</label><select id="rx-model"></select></div><div><label for="rx-cat">Category</label><select id="rx-cat"></select></div><div><label for="rx-ok">Outcome</label><select id="rx-ok"><option value="">All</option><option value="1">Correct</option><option value="0">Wrong</option></select></div></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0"><button class="ghost" type="button" id="rx-csv">Download runs (CSV)</button><button class="ghost" type="button" id="rx-json">Download full results (JSON)</button></div>
+<div class="scroll"><table class="stack" id="rx-tab"></table></div>
+<p class="note" id="rx-more"></p>
+<h2 style="margin-top:36px">How this run was done</h2>
+<div class="cols" id="lb-how"></div>
+</div></section>
 <section class="view band" id="v-workflow"><div class="wrap">
 <span class="eyebrow"><i></i>Workflow explorer</span>
 <h1>Find the step that burns the most energy in an AI agent</h1>
@@ -375,9 +439,9 @@ footer a{color:#6ee7b7}
 </div></section>
 
 <section class="view band" id="v-feed"><div class="wrap">
-<span class="eyebrow"><i></i>Live intelligence</span>
+<span class="eyebrow"><i></i>Model and price watch</span>
 <h1>What changed, and how it moves the recommendations</h1>
-<p class="lede">The monitor checks model releases daily, prices weekly and grid data yearly. Each finding is logged with its effect.</p>
+<p class="lede">A snapshot from the last site build. The monitor script checks new model releases, price staleness, scheduled price changes and grid data each time it runs; it is not yet scheduled to run automatically, so check the date on each finding.</p>
 <div class="grid"><ul class="feed" id="f-list"></ul>
 <div><h3>Routing strategies compared across a mixed workload</h3><p class="note">100 tasks of each type. Modeled with assumed success rates, not an experiment yet.</p><div id="f-strat"></div></div></div>
 </div></section>
@@ -582,7 +646,7 @@ const spread = Math.round(Math.max(...rs)/Math.min(...rs));
 const zs = D.zones.map(z => z.kg_per_kwh), zspread = Math.round(Math.max(...zs)/Math.min(...zs));
 const st = D.strategies.reduce((o,x) => (o[x.strategy]=x, o), {});
 const cut = Math.round((1 - st.quality_constrained.cost_usd/st.always_largest.cost_usd)*100);
-$('#h-stats').innerHTML = [[spread+'×','spread in electricity for the same research task across models ▲'],[zspread+'×','gap in grid carbon between the cleanest and dirtiest countries listed'],[cut+'%','lower spend than always using the biggest model, mixed workload ▲'],[String(M.length),'AI models priced from official pages, checked '+D.prices_checked]].map(([b,t]) => `<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join('');
+$('#h-stats').innerHTML = [[spread+'×','spread in electricity for the same research task across models ▲'],[zspread+'×','gap in grid carbon between the cleanest and dirtiest countries listed'],[cut+'%','lower spend than always using the biggest model, mixed workload ▲'],[String(M.filter(m => m.hosting === 'api' && m.price_status === 'provider-reported').length),'API models with prices copied from official pages, checked '+D.prices_checked]].map(([b,t]) => `<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join('');
 const F = [['trace','Trace a request','See which data centers could serve your request and the full electricity, water and carbon math.'],['router','Find the best AI','Describe a job, set your quality bar and priorities, get a recommendation with reasons.'],['compare','Compare models','Cost, electricity, emissions and speed side by side, with uncertainty ranges.'],['savings','Savings calculator','Enter your monthly workload to see yearly dollars, kWh and CO2e you could save.'],['credits','Credits & meters','Track AI credits per provider, see run-out dates, set carbon budgets and charge teams back.'],['workflow','Agent workflows','Find the step in a multi-step AI agent that burns the most energy.'],['regions','Where it runs','Compare 23 country grids and 40 cloud regions for workloads you control.'],['feed','What changed','Model releases and price changes the monitor found, and what they affect.']];
 $('#h-feats').innerHTML = F.map(([h,t,p]) => `<a class="feat" href="#${h}"><h3>${esc(t)}</h3><p>${esc(p)}</p><span>Open →</span></a>`).join('');
 // typing demo
@@ -782,6 +846,232 @@ fillRoutes(); drawT();
 }
 
 // ---------- Views
+// ---------------------------------------------------------------- Benchmark Laboratory
+const BENCH = D.bench, BT = D.btasks;
+const OI = ['#0072B2','#D55E00','#009E73','#CC79A7','#E69F00','#56B4E9','#000000','#8C564B'];
+const SHP = ['circle','square','triangle','diamond','down','cross','circle','square'];
+const CATS = {summarization:'Summarization', extraction:'Data extraction', finance:'Financial analysis', coding:'Coding', sustainability:'Sustainability reporting', math:'Math and reasoning', qa:'Question answering', classification:'Classification', agent:'Multi-step agent workflow', writing:'Writing'};
+const LBM = Object.fromEntries(BENCH.models.map(m => [m.id, m]));
+const mLabel = id => LBM[id]?.label || (M.find(m => m.id === id)?.label) || id;
+const LB = {x:'kwh', cat:'all', src:'all', live: LS.get('lab-live', [])};
+const ELEC_LAB = BENCH.electricity_usd_per_kwh;
+
+function wilson(k, n){ if (!n) return [0,1]; const z = 1.96, p = k/n, d = 1 + z*z/n, c = (p + z*z/(2*n))/d, h = z*Math.sqrt(p*(1-p)/n + z*z/(4*n*n))/d; return [Math.max(0,c-h), Math.min(1,c+h)]; }
+function labRows(){
+  const pub = LB.src === 'live' ? [] : BENCH.rows.map(r => Object.assign({src:'pub'}, r));
+  const live = LB.src === 'pub' ? [] : LB.live.filter(r => !r.simulated).map(r => Object.assign({src:'live'}, r));
+  return pub.concat(live);
+}
+function summ(rows){
+  const g = {};
+  for (const r of rows){ if (r.quality === null || r.quality === undefined) continue; const k = r.src + '|' + r.model; (g[k] = g[k] || {model:r.model, src:r.src, rows:[]}).rows.push(r); }
+  return Object.values(g).map(s => {
+    const n = s.rows.length, k = s.rows.filter(r => r.ok).length, sum = f => s.rows.reduce((t,r) => t + (f(r) || 0), 0);
+    const kwh = sum(r => r.kwh), sec = sum(r => r.seconds), cost = sum(r => (r.api_cost_usd || 0) + (r.src === 'pub' ? (r.kwh || 0)*ELEC_LAB : 0));
+    return Object.assign(s, {n, k, rate: k/n, ci: wilson(k,n), q: sum(r => r.quality)/n, retries: sum(r => r.retries), kwh: k ? kwh/k : null, sec: k ? sec/k : null, cost: k ? cost/k : null,
+      tout: sum(r => r.output_tokens)/n, kwhLabel: s.src === 'pub' ? 'modeled (CodeCarbon CPU estimate)' : 'modeled (EcoLogits)'});
+  }).sort((a,b) => b.rate - a.rate || (a.kwh||0) - (b.kwh||0));
+}
+function front(S, x){
+  const ok = S.filter(s => s.k && s[x] !== null);
+  return ok.filter(a => !ok.some(b => b !== a && b.rate >= a.rate && b[x] <= a[x] && (b.rate > a.rate || b[x] < a[x]))).sort((a,b) => a[x] - b[x]);
+}
+const XF = {kwh: v => fmtWh(v), sec: v => v < 10 ? v.toFixed(2) + ' s' : v.toPrecision(3) + ' s', cost: v => fmt$(v)};
+const XL = {kwh:'Electricity per successful task (log scale)', sec:'Seconds per successful task (log scale)', cost:'US$ per successful task (log scale)'};
+function shape(t, x, y, r, c, hollow){
+  const f = hollow ? `fill="var(--card)" stroke="${c}" stroke-width="2.4"` : `fill="${c}" stroke="var(--card)" stroke-width="1.5"`;
+  if (t === 'square') return `<rect x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" ${f}/>`;
+  if (t === 'triangle') return `<path d="M${x},${y-r*1.2}L${x+r*1.1},${y+r*.8}L${x-r*1.1},${y+r*.8}Z" ${f}/>`;
+  if (t === 'down') return `<path d="M${x},${y+r*1.2}L${x+r*1.1},${y-r*.8}L${x-r*1.1},${y-r*.8}Z" ${f}/>`;
+  if (t === 'diamond') return `<path d="M${x},${y-r*1.3}L${x+r*1.3},${y}L${x},${y+r*1.3}L${x-r*1.3},${y}Z" ${f}/>`;
+  if (t === 'cross') return `<path d="M${x-r},${y-r}L${x+r},${y+r}M${x-r},${y+r}L${x+r},${y-r}" stroke="${c}" stroke-width="3"/>`;
+  return `<circle cx="${x}" cy="${y}" r="${r}" ${f}/>`;
+}
+const styleOf = (() => { const ids = BENCH.models.map(m => m.id); return id => { let i = ids.indexOf(id); if (i < 0){ ids.push(id); i = ids.length - 1; } return {c: OI[i % OI.length], s: SHP[i % SHP.length]}; }; })();
+function drawLab(){
+  const rows = labRows().filter(r => LB.cat === 'all' || r.category === LB.cat);
+  const S = summ(rows), x = LB.x;
+  const pts = S.filter(s => s.k && s[x] > 0);
+  const svg = $('#lb-chart'), cw = svg.getBoundingClientRect().width || 760, W = Math.round(Math.max(330, Math.min(760, cw))), H = W < 520 ? 330 : 380, L = 56, R = 16, Tp = 20, B = 52;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  if (!pts.length){ svg.innerHTML = `<text x="${W/2}" y="${H/2}" text-anchor="middle">No successful runs to plot for this selection.</text>`; $('#lb-chart-note').textContent = ''; }
+  else {
+    let lo = Math.min(...pts.map(s => s[x])), hi = Math.max(...pts.map(s => s[x]));
+    lo = Math.pow(10, Math.floor(Math.log10(lo))); hi = Math.pow(10, Math.ceil(Math.log10(hi))); if (hi <= lo) hi = lo*10;
+    const narrow = W < 520;
+    const X = v => L + (Math.log10(v) - Math.log10(lo)) / (Math.log10(hi) - Math.log10(lo)) * (W - L - R), Y = p => Tp + (1 - p) * (H - Tp - B);
+    let g = '<g class="ax">';
+    for (let p = 0; p <= 1.0001; p += .25) g += `<line x1="${L}" x2="${W-R}" y1="${Y(p)}" y2="${Y(p)}"/><text x="${L-8}" y="${Y(p)+4}" text-anchor="end">${Math.round(p*100)}%</text>`;
+    for (let e = Math.log10(lo); e <= Math.log10(hi) + 1e-9; e++){ const v = Math.pow(10, e); const an = e <= Math.log10(lo) + 1e-9 ? 'start' : e >= Math.log10(hi) - 1e-9 ? 'end' : 'middle'; g += `<line x1="${X(v)}" x2="${X(v)}" y1="${Tp}" y2="${H-B}"/><text x="${X(v)}" y="${H-B+18}" text-anchor="${an}">${XF[x](v)}</text>`; }
+    g += `<text x="${(L+W-R)/2}" y="${H-10}" text-anchor="middle">${narrow ? XL[x].replace(' (log scale)', '') + ' →' : XL[x] + ' · better to the left →'}</text><text transform="translate(14 ${(Tp+H-B)/2}) rotate(-90)" text-anchor="middle">Tasks fully correct (higher is better)</text></g>`;
+    const F = front(S, x);
+    if (F.length > 1) g += `<path class="front" d="${F.map((s,i) => (i?'L':'M') + X(s[x]) + ',' + Y(s.rate)).join('')}"/>`;
+    const placed = [];
+    for (const s of pts){
+      const st = styleOf(s.model), cx = X(s[x]), cy = Y(s.rate);
+      g += `<line class="ci" x1="${cx}" x2="${cx}" y1="${Y(s.ci[0])}" y2="${Y(s.ci[1])}" stroke="${st.c}"/><line class="ci" x1="${cx-5}" x2="${cx+5}" y1="${Y(s.ci[0])}" y2="${Y(s.ci[0])}" stroke="${st.c}"/><line class="ci" x1="${cx-5}" x2="${cx+5}" y1="${Y(s.ci[1])}" y2="${Y(s.ci[1])}" stroke="${st.c}"/>`;
+      g += shape(st.s, cx, cy, 7, st.c, s.src === 'live');
+      let ly = cy - 12; while (placed.some(p => Math.abs(p[0]-cx) < 150 && Math.abs(p[1]-ly) < 15)) ly += 16; placed.push([cx, ly]);
+      const right = cx < W*0.62;
+      if (!narrow) g += `<text class="lab" x="${right ? cx + 12 : cx - 12}" y="${ly}" text-anchor="${right?'start':'end'}">${esc(mLabel(s.model))}${s.src === 'live' ? ' (your run)' : ''}${F.includes(s) ? ' ★' : ''}</text>`;
+    }
+    if (narrow){ const lh = 22, y0 = H + 8; pts.forEach((s, i) => { const st = styleOf(s.model); g += shape(st.s, L + 8, y0 + i*lh, 6, st.c, s.src === 'live') + `<text class="lab" x="${L + 22}" y="${y0 + i*lh + 4}">${esc(mLabel(s.model))}${s.src === 'live' ? ' (your run)' : ''}${F.includes(s) ? ' ★' : ''}</text>`; }); svg.setAttribute('viewBox', `0 0 ${W} ${H + 16 + pts.length*lh}`); }
+    svg.innerHTML = g;
+    $('#lb-chart-note').innerHTML = `Each shape is one model; vertical whiskers are 95% confidence intervals. ★ and the dashed line mark the <b>Pareto frontier</b>: models no other model beats on both success and ${x === 'kwh' ? 'electricity' : x === 'sec' ? 'time' : 'cost'}. Hollow shapes are your own runs. Electricity is ${tag('modeled')}; quality is ${tag('measured')}.${x === 'cost' ? ' Published local runs have no API fee, so their cost is electricity only at an assumed $' + ELEC_LAB + '/kWh.' : ''}`;
+  }
+  const F = front(S, x);
+  $('#lb-tab').innerHTML = `<thead><tr><th>Model</th><th>Source</th><th class="num">Runs</th><th class="num">Fully correct (95% CI)</th><th class="num">Avg quality</th><th class="num">Retries</th><th class="num">Electricity per success</th><th class="num">Time per success</th><th class="num">Cost per success</th><th>On frontier</th></tr></thead><tbody>` +
+    S.map(s => `<tr><td><b>${esc(mLabel(s.model))}</b></td><td>${s.src === 'pub' ? 'Published run' : 'Your run'}</td><td class="num">${s.n}</td><td class="num">${pct(s.rate)} <span class="note">(${pct(s.ci[0])}–${pct(s.ci[1])})</span></td><td class="num">${s.q.toFixed(2)}</td><td class="num">${s.retries}</td><td class="num">${s.kwh !== null ? fmtWh(s.kwh) : 'n/a'}</td><td class="num">${s.sec !== null ? XF.sec(s.sec) : 'n/a'}</td><td class="num">${s.cost !== null ? fmt$(s.cost) : 'n/a'}</td><td>${F.includes(s) ? '★ yes' : 'no'}</td></tr>`).join('') + '</tbody>';
+  // category matrix (ignores category filter)
+  const all = labRows(), cats = Object.keys(CATS).filter(c => all.some(r => r.category === c));
+  const keys = [...new Set(all.map(r => r.src + '|' + r.model))];
+  $('#lb-mat').innerHTML = `<thead><tr><th>Model</th>${cats.map(c => `<th>${esc(CATS[c])}</th>`).join('')}</tr></thead><tbody>` + keys.map(k => { const [src, m] = k.split('|');
+    return `<tr><td><b>${esc(mLabel(m))}</b>${src === 'live' ? '<div class="note">your run</div>' : ''}</td>` + cats.map(c => { const rs = all.filter(r => r.src === src && r.model === m && r.category === c && r.quality !== null && r.quality !== undefined); if (!rs.length) return '<td class="note">not run</td>'; const p = rs.filter(r => r.ok).length / rs.length; return `<td><b>${pct(p)}</b> <span class="note">of ${rs.length}</span><span class="mbar"><i style="width:${p*100}%"></i></span></td>`; }).join('') + '</tr>'; }).join('') + '</tbody>';
+  drawRuns();
+}
+function drawRuns(){
+  const all = labRows(), fm = $('#rx-model').value, fc = $('#rx-cat').value, fo = $('#rx-ok').value;
+  const rs = all.filter(r => (!fm || r.model === fm) && (!fc || r.category === fc) && (fo === '' || (r.ok ? '1' : '0') === fo));
+  const show = rs.slice(0, LB.more || 40);
+  $('#rx-tab').innerHTML = `<thead><tr><th>Model</th><th>Task</th><th>Repeat</th><th>Result</th><th class="num">Tokens in / out</th><th class="num">Retries</th><th class="num">Seconds</th><th class="num">Electricity</th><th>Answer (start)</th></tr></thead><tbody>` +
+    show.map(r => `<tr><td>${esc(mLabel(r.model))}${r.src === 'live' ? ' <span class="note">(your run)</span>' : ''}</td><td>${esc(r.task)} <span class="note">${esc(CATS[r.category] || r.category)}</span></td><td>${r.trial + 1}</td><td><span class="okx ${r.ok ? 'y' : 'n'}">${r.quality === null ? 'not graded' : r.ok ? 'correct' : r.quality > 0 ? 'partly (' + r.quality.toFixed(2) + ')' : 'wrong'}</span></td><td class="num">${r.input_tokens} / ${r.output_tokens}${r.reasoning_tokens ? ' +' + r.reasoning_tokens + ' reasoning' : ''}</td><td class="num">${r.retries}</td><td class="num">${(+r.seconds).toFixed(2)}</td><td class="num">${r.kwh ? fmtWh(r.kwh) : 'n/a'}</td><td>${esc((r.answer || '').slice(0, 140))}</td></tr>`).join('') + '</tbody>';
+  $('#rx-more').innerHTML = rs.length > show.length ? `Showing ${show.length} of ${rs.length} runs. <button class="ghost" type="button" id="rx-show">Show 100 more</button> or download the CSV for all of them.` : `${rs.length} runs.`;
+}
+function download(name, text, type){ const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], {type})); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
+const CSVK = ['src','model','model_version','task','category','trial','quality','ok','retries','attempts','input_tokens','output_tokens','reasoning_tokens','seconds','kwh','kg_co2e','api_cost_usd','energy_label','timestamp','answer'];
+const csvCell = v => { const s = v === null || v === undefined ? '' : String(v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+$('#rx-csv').addEventListener('click', () => download('computecarbon-benchmark-runs.csv', CSVK.join(',') + '\n' + labRows().map(r => CSVK.map(k => csvCell(k === 'energy_label' ? (r.energy_label || (r.src === 'pub' ? 'modeled (CodeCarbon CPU estimate)' : '')) : k === 'kg_co2e' && r.kg_co2e === undefined ? null : r[k])).join(',')).join('\n'), 'text/csv'));
+$('#rx-json').addEventListener('click', () => download('computecarbon-benchmark.json', JSON.stringify({published: BENCH, your_runs: LB.live}, null, 1), 'application/json'));
+
+// ---------------------------------------------------------------- live runner (your key, your browser)
+const LIVE = {
+  anthropic:{label:'Anthropic', prov:'Anthropic', names:{'claude-haiku-5-5':'claude-haiku-5-5','claude-sonnet-5-5':'claude-sonnet-5-5','claude-opus-5-5':'claude-opus-5-5'}},
+  openai:{label:'OpenAI', prov:'OpenAI', names:{'gpt-6-luna':'gpt-6-luna','gpt-6-2-sol':'gpt-6.2-sol','gpt-6-2-astra':'gpt-6.2-astra'}},
+  gemini:{label:'Google Gemini', prov:'Google', names:{'gemini-3-5-flash-lite':'gemini-3.5-flash-lite','gemini-3-6-flash':'gemini-3.6-flash','gemini-4-carbon':'gemini-4-carbon'}},
+  mistral:{label:'Mistral (may be blocked by browser security; use the Python runner if so)', prov:'Mistral', names:{'mistral-small-4':'mistral-small-latest','mistral-medium-3-5':'mistral-medium-latest','mistral-large-3':'mistral-large-2512'}},
+  deepseek:{label:'DeepSeek (may be blocked by browser security; use the Python runner if so)', prov:'DeepSeek', names:{'deepseek-flash':'deepseek-flash'}},
+};
+const SYS = 'You are a precise assistant for business and sustainability work. Follow the requested output format exactly.';
+const MAXTOK = 384;
+async function callModel(p, key, model, prompt, signal){
+  const t0 = performance.now(); let r, j;
+  if (p === 'anthropic'){
+    r = await fetch('https://api.anthropic.com/v1/messages', {method:'POST', signal, headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'}, body: JSON.stringify({model, max_tokens:MAXTOK, system:SYS, messages:[{role:'user', content:prompt}]})});
+    j = await r.json(); if (!r.ok) throw Object.assign(new Error(j.error?.message || r.status), {status:r.status});
+    return {text:(j.content||[]).filter(c => c.type === 'text').map(c => c.text).join(''), input_tokens:j.usage.input_tokens, output_tokens:j.usage.output_tokens, reasoning_tokens:0, model_version:j.model, seconds:(performance.now()-t0)/1000};
+  }
+  if (p === 'gemini'){
+    r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {method:'POST', signal, headers:{'content-type':'application/json','x-goog-api-key':key}, body: JSON.stringify({systemInstruction:{parts:[{text:SYS}]}, contents:[{role:'user', parts:[{text:prompt}]}], generationConfig:{maxOutputTokens:MAXTOK}})});
+    j = await r.json(); if (!r.ok) throw Object.assign(new Error(j.error?.message || r.status), {status:r.status});
+    const u = j.usageMetadata || {};
+    return {text:(j.candidates?.[0]?.content?.parts||[]).map(x => x.text || '').join(''), input_tokens:u.promptTokenCount||0, output_tokens:u.candidatesTokenCount||0, reasoning_tokens:u.thoughtsTokenCount||0, model_version:j.modelVersion || model, seconds:(performance.now()-t0)/1000};
+  }
+  const url = {openai:'https://api.openai.com/v1/chat/completions', mistral:'https://api.mistral.ai/v1/chat/completions', deepseek:'https://api.deepseek.com/chat/completions'}[p];
+  const body = {model, messages:[{role:'system', content:SYS}, {role:'user', content:prompt}]}; body[p === 'openai' ? 'max_completion_tokens' : 'max_tokens'] = MAXTOK;
+  r = await fetch(url, {method:'POST', signal, headers:{'content-type':'application/json', authorization:'Bearer ' + key}, body: JSON.stringify(body)});
+  j = await r.json(); if (!r.ok) throw Object.assign(new Error(j.error?.message || j.message || r.status), {status:r.status});
+  const rt = j.usage?.completion_tokens_details?.reasoning_tokens || 0;
+  // OpenAI-style completion_tokens already include reasoning tokens
+  return {text:j.choices?.[0]?.message?.content || '', input_tokens:j.usage?.prompt_tokens||0, output_tokens:(j.usage?.completion_tokens||0) - rt, reasoning_tokens:rt, model_version:j.model || model, seconds:(performance.now()-t0)/1000};
+}
+// graders: same rules as benchmarks/run_benchmark.py (python_tests needs the Python runner)
+function jsonObj(t){ const m = t.match(/\{[\s\S]*\}/); if (!m) return null; try { return JSON.parse(m[0]); } catch(e){ return null; } }
+function parseable(task, t){ const g = task.grader; if (g === 'number') return /-?\d/.test(t); if (g === 'json') return !!jsonObj(t); if (g === 'label') return task.choices.some(c => t.toLowerCase().includes(c.toLowerCase())); return !!t.trim(); }
+function gradeJS(task, t){
+  const g = task.grader, a = task.answer;
+  if (task.max_words && t.trim().split(/\s+/).length > task.max_words) return 0;
+  if (g === 'number'){ const n = t.match(/-?\d[\d,]*\.?\d*/g); if (!n) return 0; const v = parseFloat(n[n.length-1].replace(/,/g,'').replace(/\.$/,'')); return Math.abs(v - a) <= (task.tol || 0) ? 1 : 0; }
+  if (g === 'regex') return new RegExp(a).test(t.trim()) ? 1 : 0;
+  if (g === 'contains_all') return a.every(s => t.toLowerCase().includes(s.toLowerCase())) ? 1 : 0;
+  if (g === 'label'){ const f = task.choices.filter(c => new RegExp('\\b' + c.replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + '\\b', 'i').test(t)); return f.length === 1 && f[0].toLowerCase() === a.toLowerCase() ? 1 : 0; }
+  if (g === 'json'){ const o = jsonObj(t); if (!o || typeof o !== 'object') return 0; let h = 0; for (const [k, v] of Object.entries(a)){ const got = o[k]; if (typeof v === 'number'){ const x = parseFloat(String(got).replace(/[,$]/g,'')); h += Math.abs(x - v) <= 1e-6*Math.max(1, Math.abs(v)) ? 1 : 0; } else h += String(got).trim().toLowerCase() === String(v).trim().toLowerCase() ? 1 : 0; } return h / Object.keys(a).length; }
+  return null;
+}
+const lvTasks = () => BT.filter(t => t.grader !== 'python_tests' && ($('#lv-cat').value === 'all' || t.category === $('#lv-cat').value));
+const lvChosen = () => [...document.querySelectorAll('#lv-models input[type=checkbox]:checked')].map(c => ({id:c.value, name:document.getElementById('lvn-' + c.value).value.trim()}));
+function worst(m, prompt){ const cm = M.find(x => x.id === m); const tin = Math.ceil(prompt.length/3) + 60; return (tin*cm.price_in + MAXTOK*cm.price_out)/1e6; }
+function lvEstimate(){
+  const ts = lvTasks(), ms = lvChosen(), n = +$('#lv-trials').value;
+  const w = ms.reduce((t, m) => t + ts.reduce((u, k) => u + (k.steps || [k.prompt]).reduce((v, s) => v + 2*worst(m.id, s), 0), 0), 0) * n;
+  $('#lv-est').innerHTML = ms.length ? `${ts.length} tasks × ${ms.length} model${ms.length>1?'s':''} × ${n} repeat${n>1?'s':''} = ${ts.length*ms.length*n} runs. Worst case if every answer hit the ${MAXTOK}-token limit and needed a retry: <b>${fmt$(w)}</b>. Typical cost is far lower. The run stops before any call that could push spending past your limit. Coding tasks are left out here because grading them needs Python.` : 'Pick at least one model.';
+}
+function lvFill(){
+  const p = $('#lv-prov').value, cfg = LIVE[p];
+  $('#lv-models').innerHTML = Object.entries(cfg.names).map(([id, nm], i) => `<label><input type="checkbox" value="${esc(id)}"${i === 0 ? ' checked' : ''}><span>${esc(mLabel(id))} <span class="note">$${M.find(m => m.id === id).price_in}/$${M.find(m => m.id === id).price_out} per M tokens</span></span><input type="text" id="lvn-${esc(id)}" value="${esc(nm)}" aria-label="API model name for ${esc(mLabel(id))}" title="API model name. Check your provider's docs if a call fails."></label>`).join('');
+  lvEstimate();
+}
+$('#lv-prov').innerHTML = Object.entries(LIVE).map(([k, v]) => `<option value="${k}">${esc(v.label)}</option>`).join('');
+const catOpts = (withAll, lab) => (withAll ? `<option value="${withAll}">${lab}</option>` : '') + Object.entries(CATS).filter(([c]) => BT.some(t => t.category === c)).map(([c, l]) => `<option value="${c}">${esc(l)}</option>`).join('');
+$('#lv-cat').innerHTML = catOpts('all', 'All browser-gradable tasks');
+$('#lb-cat').innerHTML = catOpts('all', 'All categories');
+$('#rx-cat').innerHTML = catOpts(' ', 'All').replace('value=" "', 'value=""');
+function rxModels(){ const ids = [...new Set(labRows().map(r => r.model))]; const cur = $('#rx-model').value; $('#rx-model').innerHTML = '<option value="">All</option>' + ids.map(i => `<option value="${esc(i)}"${i===cur?' selected':''}>${esc(mLabel(i))}</option>`).join(''); }
+lvFill();
+['#lv-prov'].forEach(s => $(s).addEventListener('change', lvFill));
+['#lv-cat','#lv-trials'].forEach(s => $(s).addEventListener('change', lvEstimate));
+$('#lv-models').addEventListener('change', lvEstimate);
+$('#lb-x').addEventListener('change', e => { LB.x = e.target.value; drawLab(); });
+$('#lb-cat').addEventListener('change', e => { LB.cat = e.target.value; drawLab(); });
+$('#lb-src').addEventListener('change', e => { LB.src = e.target.value; rxModels(); drawLab(); });
+['#rx-model','#rx-cat','#rx-ok'].forEach(s => $(s).addEventListener('change', () => { LB.more = 40; drawRuns(); }));
+$('#rx-more').addEventListener('click', e => { if (e.target.id === 'rx-show'){ LB.more = (LB.more || 40) + 100; drawRuns(); } });
+$('#lv-clear').addEventListener('click', () => { LB.live = []; LS.set('lab-live', []); $('#lv-log').textContent = ''; rxModels(); drawLab(); });
+let lvAbort = null;
+$('#lv-stop').addEventListener('click', () => lvAbort && lvAbort.abort());
+const log = s => { const el = $('#lv-log'); el.textContent += s + '\n'; el.scrollTop = el.scrollHeight; };
+$('#lv-run').addEventListener('click', async () => {
+  const p = $('#lv-prov').value, key = $('#lv-key').value.trim(), sim = $('#lv-sim').checked, limit = +$('#lv-limit').value || 0;
+  const ms = lvChosen(), ts = lvTasks(), n = +$('#lv-trials').value;
+  if (!ms.length) return log('Pick at least one model.');
+  if (!key && !sim) return log('Paste an API key, or tick Simulate to test without one.');
+  lvAbort = new AbortController(); $('#lv-run').disabled = true; $('#lv-stop').disabled = false;
+  let spent = 0; log(`Starting ${ts.length*ms.length*n} runs on ${LIVE[p].label.split(' (')[0]}${sim ? ' (SIMULATED: no request is sent, answers are placeholders and are not plotted)' : ''}.`);
+  try {
+    for (const m of ms) for (let k = 0; k < n; k++) for (const t of ts){
+      const cm = M.find(x => x.id === m.id), steps = t.steps || [t.prompt];
+      const row = {model:m.id, model_version:m.name, task:t.id, category:t.category, trial:k, retries:0, attempts:0, input_tokens:0, output_tokens:0, reasoning_tokens:0, seconds:0, api_cost_usd:0, simulated:sim, timestamp:new Date().toISOString()};
+      let prev = '', text = '';
+      for (let si = 0; si < steps.length; si++){
+        const prompt = steps[si].replace('{prev}', prev);
+        for (let a = 0; a < 2; a++){
+          const w = worst(m.id, prompt);
+          if (!sim && spent + w > limit) throw new Error(`Stopped: the next call could cost up to ${fmt$(w)} and ${fmt$(spent)} is already spent (limit ${fmt$(limit)}).`);
+          let out, tries = 0;
+          for (;;){
+            try { out = sim ? {text:'SIMULATED', input_tokens:Math.ceil(prompt.length/4), output_tokens:3, reasoning_tokens:0, model_version:m.name + ' (simulated)', seconds:0} : await callModel(p, key, m.name, prompt, lvAbort.signal); break; }
+            catch(e){ if (e.name === 'AbortError') throw new Error('Stopped by you.'); if ((e.status === 429 || e.status >= 500) && tries < 2){ tries++; row.retries++; log(`  ${m.name}: ${e.status}, waiting and retrying`); await new Promise(r => setTimeout(r, 2000*tries)); continue; } if (e instanceof TypeError) throw new Error(`The browser blocked the request to ${LIVE[p].label.split(' (')[0]} (network or CORS). Use the Python runner in benchmarks/run_benchmark.py instead.`); throw new Error(`${m.name}: ${e.message}`); }
+          }
+          row.attempts++; row.input_tokens += out.input_tokens; row.output_tokens += out.output_tokens; row.reasoning_tokens += out.reasoning_tokens; row.seconds += out.seconds; row.model_version = out.model_version;
+          const c = sim ? 0 : (out.input_tokens*cm.price_in + (out.output_tokens + out.reasoning_tokens)*cm.price_out)/1e6; row.api_cost_usd += c; spent += c;
+          text = out.text;
+          const last = si === steps.length - 1;
+          if (last ? parseable(t, text) : !!text.trim()) break;
+          row.retries++;
+        }
+        prev = text;
+      }
+      const e = est(cm, Math.round(row.input_tokens/Math.max(1,row.attempts)), row.output_tokens + row.reasoning_tokens);
+      row.kwh = e.mid; row.kg_co2e = e.kg; row.energy_label = 'modeled (EcoLogits linear fit, midpoint)';
+      row.quality = gradeJS(t, text); row.ok = row.quality === 1; row.answer = text.slice(0, 400);
+      LB.live.push(row); LS.set('lab-live', LB.live.slice(-2000));
+      log(`${m.name} · ${t.id} · repeat ${k+1}: ${row.quality === null ? 'not graded' : row.ok ? 'correct' : 'wrong'} · ${row.output_tokens} tokens · ${row.seconds.toFixed(1)} s · ${fmt$(row.api_cost_usd)}`);
+    }
+    log(`Done. Spent about ${fmt$(spent)} at list prices.`);
+  } catch(e){ log(e.message); }
+  $('#lv-run').disabled = false; $('#lv-stop').disabled = true; lvAbort = null; rxModels(); drawLab();
+});
+// KPIs and method
+(() => {
+  const s = BENCH; const nm = s.models.length;
+  $('#lb-kpis').innerHTML = [[nm, 'open models tested'], [s.n_tasks, 'graded tasks in 10 categories'], [s.trials, 'repeats per task'], [s.rows.length, 'graded runs'], [s.timestamp.slice(0,10), 'run date (UTC)']].map(([b, t]) => `<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join('');
+  $('#lb-how').innerHTML = `<div><h3>Models</h3><ul class="note" style="padding-left:18px">${s.models.map(m => `<li><b>${esc(m.label)}</b>, ${m.params_b}B parameters, ${esc(m.quant)} 4-bit, ${esc(m.license)}. <a href="${esc(m.source)}" target="_blank" rel="noopener">source</a> · sha256 ${esc(m.sha256.slice(0,12))}…</li>`).join('')}</ul><p class="note">Small open models were chosen because they run on an ordinary computer with no GPU and no API fees. They are not a substitute for testing the large commercial models: use "Run it yourself" for those.</p></div>
+  <div><h3>Grading and retries</h3><p class="note">Graders are deterministic: number within a tolerance, exact label, required words with a word limit, JSON fields (partial credit per field; only 1.0 counts as correct) and Python unit tests that are executed. If a reply cannot be read in the required format, the model is asked once more and the retry is counted. Multi-step workflows pass the first answer into the second prompt. Temperature ${s.temperature}, ${s.max_tokens} tokens max, seeds fixed per repeat.</p></div>
+  <div><h3>Energy, emissions and cost</h3><p class="note">${tag('modeled')} ${esc(s.energy_method)}. Emissions use ${s.grid_kg_per_kwh} kg CO2e per kWh (US annual average). Local runs have no API fee; their cost is electricity at an assumed $${s.electricity_usd_per_kwh}/kWh. For API models, electricity is an EcoLogits estimate and no local meter is used: a laptop meter cannot measure a remote data center.</p></div>
+  <div><h3>Pilot test: does routing help?</h3>${(() => { const R = s.routing, f = k => R[k]; return `<p class="note">Picking a model per task category (chosen on two repeats, scored on the third) was fully correct <b>${pct(f('category_router').success_rate)}</b> of the time at <b>${fmtWh(f('category_router').wh_per_success/1000)}</b> per success, versus <b>${pct(f('always_largest').success_rate)}</b> and <b>${fmtWh(f('always_largest').wh_per_success/1000)}</b> for always using the largest model (Llama 3.2 3B), and ${pct(f('best_single_model').success_rate)} for the best single model. Paired exact test against the largest model: p ≈ 0.035. This is a pilot: the held-out repeats reuse the same 30 tasks, the models are small, and energy is modeled. It is evidence worth testing on new tasks and commercial models, not a proven result.</p>`; })()}</div>
+  <div><h3>Reproduce it</h3><p class="note">Hardware: ${esc(s.environment.cpu)} (cloud virtual machine, 4 cores, no GPU), Python ${esc(s.environment.python)}, llama-cpp-python ${esc(s.environment.llama_cpp_python || '')}. Commands: <code>bash scripts/fetch_models.sh</code> then <code>python benchmarks/run_benchmark.py --backend llamacpp --gguf name=path ...</code>. Tasks, graders and raw runs are in the <a href="https://github.com/willbreeden935-droid/computecarbon-ai/tree/main/benchmarks" target="_blank" rel="noopener">repository</a>.</p></div>`;
+})();
+rxModels(); drawLab();
+
 function show(){
   const id = (location.hash || '#home').slice(1);
   const v = document.getElementById('v-' + id) ? id : 'home';
@@ -789,8 +1079,9 @@ function show(){
   document.querySelectorAll('nav a').forEach(a => { if (a.getAttribute('href') === '#' + v) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
   const cur = document.querySelector('nav a[aria-current]'); if (cur) { const n = cur.parentElement; n.scrollLeft = cur.offsetLeft - n.offsetLeft - (n.clientWidth - cur.offsetWidth)/2; }
   if (v === 'trace') requestAnimationFrame(() => drawMap(trace().sc));
+  if (v === 'lab') requestAnimationFrame(drawLab);
 }
-{ let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (location.hash === '#trace') drawMap(trace().sc); }, 150); }); }
+{ let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (location.hash === '#trace') drawMap(trace().sc); if (location.hash === '#lab') drawLab(); }, 150); }); }
 addEventListener('hashchange', () => { show(); scrollTo(0,0); });
 if ('serviceWorker' in navigator && location.protocol === 'https:') { try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch(e) {} }
 drawRouter(); drawCompare(); drawSavRows(); drawSav(); drawWfRows(); drawWf(); drawReg(); show();

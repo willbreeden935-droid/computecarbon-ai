@@ -1,6 +1,6 @@
 # Competitive analysis
 
-Status: desk review from general knowledge plus a December 2026 literature search. Product feature claims should be re-verified on each vendor's site before external use.
+Status: desk review, updated 2026-12-13 with web research (sources linked below). Feature and price claims come from vendor pages or press on the dates shown and should be re-checked before external use. We do not claim that no competing product exists.
 
 | Category | Examples | What they do | Gap ComputeCarbon targets |
 |---|---|---|---|
@@ -38,3 +38,29 @@ The combination of (1) **completed-task accounting** that includes failed attemp
 - **Enterprise**: 10–20% of verified annual API savings, or $50k–$150k/yr license with on-premises deployment, SSO, audit exports for CSRD/ISSB disclosures.
 - **API**: per 1,000 routed tasks.
 Validate with ≥15 interviews and 3 design partners before committing.
+
+
+## 2026-12-13 update: named competitors with sources
+
+| Company / project | What it offers (as published) | Pricing seen | Overlap with ComputeCarbon | Source |
+|---|---|---|---|---|
+| **Not Diamond** | Model router (now focused on coding agents) choosing model and reasoning effort per step; claims 20–40% savings with no quality loss; metadata-only privacy mode | Pay-as-you-go $0.05 per million routed tokens; enterprise custom | Strong on routing. No energy or emissions objective seen | [notdiamond.ai/pricing](https://notdiamond.ai/pricing) (fetched 2026-12-13) |
+| **Artificial Analysis** | Independent model benchmarks; Intelligence Index v5 (Oct 27, 2026) with cost per index task (e.g., $10.04/task for one top model) | Free public site; paid insights | Closest public "cost per task" data. No energy or emissions in the index article | [Intelligence Index v5](https://artificialanalysis.ai/es/articles/artificial-analysis-intelligence-index-v5) |
+| **Sustainable AI Group, CLEER** | Dashboard estimating per-token energy for closed models (Claude, GPT, Gemini) by comparison with measured open models; water planned | Not stated | Direct overlap with our energy estimates; no routing or cost | [Computing, Sep 30 2026](https://www.computing.co.uk/news/2026/ai/new-dashboard-estimates-energy-consumption-of-claude-gpt-and-gemini) |
+| **Neuralwatt** | Real-time per-request carbon tracking for AI workloads using grid intensity at run time; Cloud, Deploy, Optimize products; aimed at CSRD reporting | "Energy-based pricing", no figures | Overlap on carbon accounting for operators who control hardware; not a multi-provider API router | [GeekWire, Jun 16 2026](https://www.geekwire.com/2026/startup-led-by-microsoft-veterans-debuts-the-first-real-time-carbon-tracker-for-ai-workloads/) |
+| **Hugging Face AI Energy Score** | Star ratings of measured GPU energy for open models on standard tasks | Free | Measured energy for open models; useful calibration source for us | [AI Energy Score](https://huggingface.github.io/AIEnergyScore) |
+| **ML.ENERGY Leaderboard** | Measured inference energy on H100/B200 for open models | Free | Calibration data (EcoLogits fits on it) | [ml.energy](https://ml.energy/) |
+| **OpenGateLLM (French government, Etalab)** | Open-source LLM gateway that returns EcoLogits kWh and kgCO2e min/max in each response's usage field | Open source | Shows "gateway + EcoLogits" is already done in the public sector; we must differentiate on task-level success accounting and routing | [docs](https://docs.opengatellm.etalab.gouv.fr/docs/functionalities/environmental_footprint) |
+| **Langfuse** | Open-source LLM observability: traces, costs, evals; launched an AI gateway | Hobby free (50k units), Core $29/mo, Pro $199/mo, Enterprise $2,499/mo; $8 per extra 100k units | Telemetry and evals; no environmental metrics seen | [langfuse.com/pricing](https://langfuse.com/pricing) |
+| **Portkey** | AI gateway with cost management | Its pricing URL now redirects to Palo Alto Networks' AI gateway page (observed 2026-12-13); treat ownership and pricing as unverified | Gateway, budgets, fallbacks | [portkey.ai/docs](https://portkey.ai/docs/product/product-feature-comparison) |
+| **LiteLLM** | Open-source multi-provider SDK and proxy with spend tracking, budgets and fallbacks | Open source; enterprise tier | **We build on it** (`computecarbon/gateway.py`) | [docs.litellm.ai](https://docs.litellm.ai/) |
+
+### What this changes
+- "Gateway + EcoLogits numbers" is **not differentiating** (OpenGateLLM ships it). "Router that saves money" is **not differentiating** (Not Diamond, Martian, OpenRouter). "Closed-model energy estimates" is contested (CLEER, EcoLogits).
+- The remaining, still-unverified opening is the **completed-task unit**: cost, energy and emissions per *successful* task, including retries and escalations, measured on the customer's own task set, with labeled uncertainty a sustainability team can defend. Artificial Analysis publishes cost per index task, but on public benchmarks, not the customer's tasks, and without energy.
+- Commercial barrier: routers and gateways could add an EcoLogits column quickly. The defensible asset would be a growing, customer-specific benchmark corpus plus audit-ready methodology, not the calculator.
+
+### Testable willingness-to-pay hypotheses (add to interviews)
+1. A FinOps lead spending over $500k/yr on LLM APIs will pay for a 2-week benchmark of their own tasks if it shows at least 20% savings at equal measured quality (test: offer a paid pilot at $5k–$15k).
+2. A sustainability lead will pay for audit-ready AI emissions estimates only if the method is accepted by their assurance provider (test: show METHODOLOGY.md to two assurance practitioners).
+3. Teams already paying for Langfuse or a gateway prefer a plug-in over a new platform (test: ask which they'd adopt; build a Langfuse/LiteLLM callback first).

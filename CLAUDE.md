@@ -25,6 +25,8 @@ Answer: *What is the least resource-intensive way to successfully complete a par
 
 ## Layout
 - `computecarbon/estimator.py` energy/cost per call · `carbon.py` grid + regions · `router.py` routing + explanations + strategy comparison · `savings.py` · `credits.py` credit pools, usage meters, carbon budget, chargeback · `tracking.py` task-level telemetry (SQLite, privacy-first) · `monitor.py` · `api.py` FastAPI · `__main__.py` CLI
-- `benchmarks/` ground-truth tasks + Ollama/CodeCarbon harness
+- `gateway.py` LiteLLM gateway (spend limit, fallbacks, retries, simulation) · `registry_sources.py` OpenRouter/Hugging Face normalizers (never mixed with official prices)
+- `benchmarks/` 30 ground-truth tasks, harness (llama.cpp/Ollama/LiteLLM backends), `results_local.json` (published run), `routing_experiment.py`
+- Work on the `dev` branch; merging to `main` deploys the live site, so ask the owner first.
 - `scripts/export_web_data.py` + `scripts/build_web.py` → `docs/index.html` (GitHub Pages site, PWA) and `web/index.html`
 - `tests/` pytest suite — run `python -m pytest -q tests` before every change.
