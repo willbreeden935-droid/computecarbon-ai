@@ -107,3 +107,28 @@ def test_core_interactions(browser):
     assert page.locator("#k-pools .step").count() == n + 1
     assert not errors, errors
     ctx.close()
+
+
+def test_trace_paste_prompt_sizes_request_locally(browser):
+    ctx, page, errors = _open(browser, 1280, "trace")
+    requests = []
+    page.on("request", lambda r: requests.append(r.url))
+    page.click("#t-pp summary")
+    page.fill("#t-prompt", "Please summarize this report in three bullet points. " + "Revenue grew and emissions fell. " * 60)
+    page.wait_for_timeout(500)
+    info = page.locator("#t-pinfo").inner_text()
+    assert "input tokens" in info and "Summarize" in info
+    assert page.locator("#t-task").input_value() == "summarize"
+    assert "at list price" in page.locator("#t-sum").inner_text()
+    page.fill("#t-reply", "One. Two. Three.")
+    page.wait_for_timeout(500)
+    assert page.locator("#t-tok").input_value() in ("4", "5")
+    assert "counted from the answer" in page.locator("#t-pinfo").inner_text()
+    assert not [u for u in requests if not u.startswith("file:")], "the prompt page must not make network requests"
+    stored = page.evaluate("localStorage.getItem('cc-trace')")
+    assert "Revenue grew" not in (stored or "")
+    page.click("#t-pclear")
+    page.wait_for_timeout(400)
+    assert page.locator("#t-pinfo").inner_text() == ""
+    assert not errors, errors
+    ctx.close()
