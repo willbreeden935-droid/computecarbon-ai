@@ -12,6 +12,7 @@
 - `scripts/fetch_models.sh`, `benchmarks/local_models.json`.
 - CI workflow (ruff, pytest, Playwright), `ruff.toml`, browser end-to-end tests.
 - Docs: AUDIT, ROADMAP (rewritten), DATA_CATALOG, MODEL_CARD, API_SETUP, RESEARCH_METHODOLOGY, TEST_RESULTS, DEPLOYMENT, this changelog.
+- Trace: "Paste what you asked the AI" box. Counts prompt and reply tokens in the browser (never sent or saved), guesses the task type, and shows cost at list price.
 ### Changed
 - GPT-6.2 Astra standard price relabeled assumed (not shown in OpenAI's standard table on 2026-12-13).
 - Updates page renamed "Model and price watch" and no longer claims daily checks.

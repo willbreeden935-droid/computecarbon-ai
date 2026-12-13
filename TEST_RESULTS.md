@@ -6,8 +6,8 @@ Run 2026-12-13 on the `dev` branch (Python 3.13, Chromium via Playwright).
 |---|---|---|
 | Lint | `ruff check computecarbon benchmarks scripts tests` | All checks passed |
 | Unit tests | `python -m pytest -q tests/test_core.py` | 20 passed |
-| Browser tests | `python -m pytest -q tests/test_site_e2e.py` | 26 passed |
-| **Total** | `python -m pytest -q tests` | **46 passed** |
+| Browser tests | `python -m pytest -q tests/test_site_e2e.py` | 27 passed |
+| **Total** | `python -m pytest -q tests` | **47 passed** |
 
 ## What is covered
 - Estimator: EcoLogits parity of the step-by-step tracer, price math (including Haiku long-prompt tier), unit conversions (eGRID lbs/MWh → kg/kWh).
