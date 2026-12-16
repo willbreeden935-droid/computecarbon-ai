@@ -7,3 +7,4 @@ ignore = ["E731", "B023", "E402", "E702", "E741", "B905"]
 # long explanation strings shown to users
 "computecarbon/{calc,engine,task_interpreter}.py" = ["E501"]
 "scripts/{import_efficiency,validate_engine}.py" = ["E501"]
+"benchmarks/generate_tasks.py" = ["E501"]  # task text templates

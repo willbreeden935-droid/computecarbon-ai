@@ -11,7 +11,7 @@ import pytest
 
 pw = pytest.importorskip("playwright.sync_api")
 SITE = (Path(__file__).resolve().parents[1] / "docs" / "index.html").as_uri()
-VIEWS = ["home", "router", "lab", "trace", "compare", "savings", "credits", "workflow", "regions", "feed", "method"]
+VIEWS = ["home", "router", "lab", "research", "trace", "compare", "savings", "credits", "workflow", "regions", "feed", "method"]
 
 
 @pytest.fixture(scope="module")
@@ -212,5 +212,23 @@ def test_home_calculate_what_i_used(browser, tmp_path):
     page.wait_for_timeout(300)
     assert page.locator("#a-out-wrap tbody tr").count() == 2
     assert "stand-in" in page.locator("#a-out-wrap").inner_text()
+    assert not errors, errors
+    ctx.close()
+
+
+def test_usage_export_department_breakdown(browser):
+    sample = Path(__file__).resolve().parents[1] / "data_sources" / "samples" / "sample_usage_log.csv"
+    ctx, page, errors = _open(browser, 1280, "home")
+    page.click("#tab-used")
+    page.check("input[name=u-how][value=file]")
+    page.set_input_files("#u-file", str(sample))
+    page.wait_for_timeout(400)
+    page.click("#u-go")
+    page.wait_for_timeout(500)
+    txt = page.locator("#a-out-wrap").inner_text()
+    assert "By department" in txt
+    for d in ("Finance", "Marketing", "Engineering", "Sustainability"):
+        assert d in txt
+    assert "example text that will be dropped" not in txt
     assert not errors, errors
     ctx.close()

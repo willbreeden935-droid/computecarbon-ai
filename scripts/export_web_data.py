@@ -81,5 +81,43 @@ ll = {"rules": json.loads((ROOT / "computecarbon" / "data" / "task_rules.json").
       "sources": {k: {"publisher": v["publisher"], "url": v["url"]} for k, v in infra.observations()["sources"].items()}}
 data["ll"] = ll
 data["generated"] = "2026-12-16"
+_ul = ROOT / "docs" / "update_log.json"
+data["update_log"] = {**json.loads(_ul.read_text()), "last_state": None} if _ul.exists() else None
+
+# ---- research dashboard: 200-task run + strategy comparison + downloads (docs/research/)
+R200, STRAT = ROOT / "benchmarks" / "results_200.json", ROOT / "benchmarks" / "strategy_results.json"
+if R200.exists() and STRAT.exists():
+    import csv
+    import hashlib
+    import io
+    import shutil
+    r2 = json.loads(R200.read_text())
+    out_dir = ROOT / "docs" / "research"
+    out_dir.mkdir(exist_ok=True)
+    shutil.copy(ROOT / "benchmarks" / "tasks_200.jsonl", out_dir / "tasks_200.jsonl")
+    shutil.copy(STRAT, out_dir / "strategy_results.json")
+    (out_dir / "results_200.json").write_text(json.dumps(r2, indent=1))
+    cols = ["model", "model_version", "task", "category", "task_type", "trial", "ok", "quality", "retries", "attempts",
+            "input_tokens", "output_tokens", "seconds", "kwh", "kg_co2e", "timestamp"]
+    buf = io.StringIO()
+    w = csv.DictWriter(buf, fieldnames=cols, extrasaction="ignore")
+    w.writeheader()
+    w.writerows(r2["rows"])
+    (out_dir / "runs_200.csv").write_text(buf.getvalue())
+    files = {f.name: {"bytes": f.stat().st_size, "sha256": hashlib.sha256(f.read_bytes()).hexdigest()[:16]}
+             for f in sorted(out_dir.iterdir())}
+    by = {}
+    for row in r2["rows"]:
+        k = (row["model"], row["category"])
+        a = by.setdefault(k, [0, 0])
+        a[0] += int(bool(row["ok"]))
+        a[1] += 1
+    data["research"] = {
+        "strategy": json.loads(STRAT.read_text()),
+        "summary": [x for x in r2["summary"] if x.get("category") in (None, "all")] or r2["summary"],
+        "matrix": [[m, c, s, n] for (m, c), (s, n) in sorted(by.items())],
+        "run": {k: r2.get(k) for k in ("timestamp", "backend", "trials", "temperature", "n_tasks", "energy_method",
+                                       "grid_kg_per_kwh", "max_tokens", "max_retries", "environment", "task_file")},
+        "models": bmods, "files": files}
 (ROOT / "web" / "data.json").write_text(json.dumps(data, separators=(",", ":")))
 print("wrote web/data.json", len(json.dumps(data)) // 1024, "KB")

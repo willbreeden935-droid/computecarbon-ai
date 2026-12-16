@@ -5,6 +5,13 @@ Checks, each at a source-appropriate frequency (nothing here is "real time"):
 * price_staleness (weekly):  flags prices not re-verified within 30 days
 * scheduled_price (daily):   applies announced price changes on their effective date
 * grid_factors    (yearly):  annual-average grid factors; flags if the dataset version changes
+* package_versions (daily):  PyPI releases of ecologits / codecarbon / litellm vs what we use
+* price_crosscheck (daily):  LiteLLM's community price map vs our verified catalog prices.
+                             A mismatch is FLAGGED for a person to verify on the official page;
+                             it is never applied automatically (LiteLLM's map is not official).
+
+`python -m computecarbon.monitor --update-log docs/update_log.json` runs every check and
+appends only CHANGED findings to the public update log (run daily by GitHub Actions).
 
 Every finding is appended to audit_log.jsonl with what changed and which
 recommendations it can affect. Live price scraping is deliberately not done:
@@ -59,7 +66,7 @@ def check_scheduled_prices(today: dt.date | None = None) -> list[dict]:
         if not ch:
             continue
         eff = dt.date.fromisoformat(ch["effective"])
-        state = "now in effect" if today >= eff else f"takes effect in {(eff - today).days} days"
+        state = "now in effect" if today >= eff else "announced, not yet in effect"
         out.append({"check": "scheduled_price", "model": m["id"],
                     "finding": f"{m['label']} price changes to ${ch['price_in']}/${ch['price_out']} per M tokens "
                                f"on {ch['effective']} ({state})",
@@ -75,6 +82,88 @@ def check_grid_dataset() -> list[dict]:
              "impact": "Location-based emissions. Re-check yearly or when either package updates."}]
 
 
+def _get_json(url: str) -> dict:
+    import urllib.request
+    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "computecarbon-monitor"}), timeout=30) as r:  # noqa: S310
+        return json.loads(r.read().decode())
+
+
+PACKAGES = ("ecologits", "codecarbon", "litellm")
+LITELLM_PRICES = "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json"
+
+
+def _pins() -> dict:
+    req = DATA.parent.parent / "requirements.txt"
+    pins = {}
+    for line in req.read_text().splitlines() if req.exists() else []:
+        if "==" in line and not line.lstrip().startswith("#"):
+            k, v = line.split("==", 1)
+            pins[k.strip().lower()] = v.strip()
+    return pins
+
+
+def check_package_versions(fetch=_get_json) -> list[dict]:
+    """Latest PyPI release of each methodology package vs the version pinned in requirements.txt."""
+    pins, out = _pins(), []
+    for pkg in PACKAGES:
+        try:
+            latest = fetch(f"https://pypi.org/pypi/{pkg}/json")["info"]["version"]
+        except Exception as e:  # network failures are reported, not hidden
+            out.append({"check": "package_versions", "key": pkg, "finding": f"Could not reach PyPI for {pkg}: {type(e).__name__}"})
+            continue
+        pin = pins.get(pkg)
+        if pin and pin != latest:
+            out.append({"check": "package_versions", "key": pkg, "value": latest,
+                        "finding": f"{pkg} {latest} is out (we pin {pin})",
+                        "impact": "Methodology or factors may change; re-run validation before upgrading."})
+        elif not pin:
+            out.append({"check": "package_versions", "key": pkg, "value": latest,
+                        "finding": f"{pkg} {latest} is the latest release (not pinned; used for routing and its price map)",
+                        "impact": "New model names and prices may be available to the gateway."})
+    return out
+
+
+def check_price_crosscheck(fetch=_get_json) -> list[dict]:
+    from .gateway import LITELLM_NAMES
+    try:
+        lp = fetch(LITELLM_PRICES)
+    except Exception as e:
+        return [{"check": "price_crosscheck", "key": "fetch", "finding": f"Could not fetch LiteLLM price map: {type(e).__name__}"}]
+    out = []
+    for m in catalog()["models"]:
+        name = LITELLM_NAMES.get(m["id"])
+        e = name and (lp.get(name) or lp.get(name.split("/", 1)[-1]))
+        if not e or "input_cost_per_token" not in e:
+            continue
+        pin, pout = round(e["input_cost_per_token"] * 1e6, 4), round(e.get("output_cost_per_token", 0) * 1e6, 4)
+        if abs(pin - m["price_in"]) > 1e-6 or abs(pout - m["price_out"]) > 1e-6:
+            out.append({"check": "price_crosscheck", "key": m["id"], "value": [pin, pout],
+                        "finding": f"{m['label']}: LiteLLM lists ${pin}/${pout} per M tokens; our verified price is "
+                                   f"${m['price_in']}/${m['price_out']}",
+                        "impact": "Flagged for a person to check the official pricing page. Not applied automatically."})
+    return out
+
+
+def update_public_log(path: Path, fetch=_get_json, today: dt.date | None = None) -> list[dict]:
+    """Append findings that are new or changed since the last run to a public JSON log."""
+    today = today or dt.date.today()
+    log = json.loads(path.read_text()) if path.exists() else {"entries": [], "last_state": {}}
+    events = (check_model_releases() + check_price_staleness(today) + check_scheduled_prices(today) + check_grid_dataset()
+              + check_package_versions(fetch) + check_price_crosscheck(fetch))
+    state = log.get("last_state", {})
+    new = []
+    for e in events:
+        k = f"{e['check']}:{e.get('key') or e.get('model') or ''}"
+        if state.get(k) != e["finding"]:
+            new.append({"date": today.isoformat(), **e})
+            state[k] = e["finding"]
+    log["entries"] = (new + log["entries"])[:500]
+    log["last_state"] = state
+    log["last_run"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+    path.write_text(json.dumps(log, indent=1) + "\n")
+    return new
+
+
 def run_all(write: bool = True) -> list[dict]:
     events = check_model_releases() + check_price_staleness() + check_scheduled_prices() + check_grid_dataset()
     now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
@@ -82,5 +171,10 @@ def run_all(write: bool = True) -> list[dict]:
 
 
 if __name__ == "__main__":
-    for e in run_all():
-        print(e)
+    import sys
+    if len(sys.argv) > 2 and sys.argv[1] == "--update-log":
+        for e in update_public_log(Path(sys.argv[2])):
+            print(e["check"], "-", e["finding"])
+    else:
+        for e in run_all():
+            print(e)

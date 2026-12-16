@@ -314,7 +314,7 @@ footer{background:#eef3f9;color:var(--ink2);border-top:1px solid var(--line)}foo
   <path d="M25 40l9-9" stroke="#06100d" stroke-width="2" stroke-linecap="round"/>
 </svg></span>ComputeCarbon AI</a>
 <nav aria-label="Sections">
-<a href="#home">Overview</a><a href="#router">Best AI</a><a href="#lab">Lab</a><a href="#trace">Trace</a><a href="#compare">Compare</a><a href="#savings">Savings</a><a href="#credits">Credits</a><a href="#workflow">Workflows</a><a href="#regions">Regions</a><a href="#feed">Updates</a><a href="#method">Method</a>
+<a href="#home">Overview</a><a href="#router">Best AI</a><a href="#lab">Lab</a><a href="#research">Research</a><a href="#trace">Trace</a><a href="#compare">Compare</a><a href="#savings">Savings</a><a href="#credits">Credits</a><a href="#workflow">Workflows</a><a href="#regions">Regions</a><a href="#feed">Updates</a><a href="#method">Method</a>
 </nav></div></header>
 
 <main>
@@ -574,6 +574,13 @@ footer{background:#eef3f9;color:var(--ink2);border-top:1px solid var(--line)}foo
 <h2 style="margin-top:36px">How this run was done</h2>
 <div class="cols" id="lb-how"></div>
 </div></section>
+<section class="view band" id="v-research"><div class="wrap">
+<span class="eyebrow"><i></i>Research dashboard</span>
+<h1>Does picking the model for each task really save energy without hurting quality?</h1>
+<p class="lede">We ran every task in a 200-task dataset on four open AI models, graded every answer automatically, then replayed four ways of choosing a model on those recorded results. Nothing on this page is simulated: each number comes from a real, graded run, except energy, which is modeled.</p>
+<div class="lab-kpis" id="rs-kpis"></div>
+<div id="rs-body"><p class="note">The 200-task run has not been published yet.</p></div>
+</div></section>
 <section class="view band" id="v-workflow"><div class="wrap">
 <span class="eyebrow"><i></i>Workflow explorer</span>
 <h1>Find the step that burns the most energy in an AI agent</h1>
@@ -601,7 +608,8 @@ footer{background:#eef3f9;color:var(--ink2);border-top:1px solid var(--line)}foo
 <section class="view band" id="v-feed"><div class="wrap">
 <span class="eyebrow"><i></i>Model and price watch</span>
 <h1>What changed, and how it moves the recommendations</h1>
-<p class="lede">A snapshot from the last site build. The monitor script checks new model releases, price staleness, scheduled price changes and grid data each time it runs; it is not yet scheduled to run automatically, so check the date on each finding.</p>
+<p class="lede">A monitor runs every day on GitHub. It checks new model releases, package updates, price changes (cross-checked against LiteLLM's public price list) and grid data, and adds anything that changed to the public log below. Price differences are flagged for a person to verify on the official page; they are never applied automatically.</p>
+<div class="panel" style="margin-bottom:20px"><h3 style="margin-top:0">Update log</h3><ul class="feed" id="f-log"><li class="note">Loading the log…</li></ul></div>
 <div class="grid"><ul class="feed" id="f-list"></ul>
 <div><h3>Routing strategies compared across a mixed workload</h3><p class="note">100 tasks of each type. Modeled with assumed success rates, not an experiment yet.</p><div id="f-strat"></div></div></div>
 </div></section>
@@ -791,6 +799,10 @@ function drawReg(){
 
 // ---------- Feed
 $('#f-list').innerHTML = D.monitor.map(e => `<li><b>${esc(e.finding)}</b><div>${esc(e.impact)}</div>${e.examples?`<div class="note">e.g. ${e.examples.slice(-4).map(esc).join(', ')}</div>`:''}<div class="note">${esc(e.check.replace('_',' '))} · checked ${esc(e.ts.slice(0,10))}</div></li>`).join('') + `<li><b>Prices verified against official pricing pages on ${esc(D.prices_checked)}</b><div>OpenAI's page shows two tables; GPT-6 Luna's standard price is inferred and marked assumed.</div></li>`;
+{ const LBL = {model_releases: 'New models', price_staleness: 'Price check', scheduled_price: 'Scheduled price', grid_factors: 'Grid data', package_versions: 'Package update', price_crosscheck: 'Price difference flagged'};
+  const drawLog = L => { const e = (L && L.entries) || []; $('#f-log').innerHTML = e.length ? e.slice(0, 40).map(x => `<li><b>${esc(x.finding)}</b>${x.impact ? `<div>${esc(x.impact)}</div>` : ''}<div class="note">${esc(LBL[x.check] || x.check)} · ${esc(x.date)}</div></li>`).join('') + `<li class="note">Last check ${esc((L.last_run || '').slice(0,16).replace('T',' '))} UTC</li>` : '<li class="note">No entries yet.</li>'; };
+  drawLog(D.update_log);
+  if (location.protocol.startsWith('http')) fetch('update_log.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : null).then(L => L && drawLog(L)).catch(() => {}); }
 const SN = {always_largest:'Always the biggest model', always_cheapest:'Always the cheapest model', rule_based:'Simple rule (easy → small, else mid)', quality_constrained:'ComputeCarbon routing'};
 const sm = Math.max(...D.strategies.map(s => s.cost_usd));
 $('#f-strat').innerHTML = `<div class="rows">${D.strategies.map(s => `<div class="row ${s.strategy==='quality_constrained'?'win':''}"><div class="n">${SN[s.strategy]}<div class="note">${pct(s.success_rate)} tasks succeed · ${fmtWh(s.kwh)}</div></div><div class="track"><div class="fill" style="width:${s.cost_usd/sm*100}%"></div></div><div class="v">${fmt$(s.cost_usd)}</div></div>`).join('')}</div><p class="note">The cheapest model is cheapest only because almost half its tasks fail and need human rework, which isn't counted here.</p>`;
@@ -1176,15 +1188,18 @@ function parseCSV(t){
 function usageExport(rows){
   const h = rows[0].map(x => x.trim().toLowerCase());
   const find = re => h.findIndex(x => re.test(x));
-  const ci = {model: find(/model/), inp: find(/(input|prompt|context).*tok|n_context/), out: find(/(output|completion|generated).*tok|n_generated/), req: find(/request|^count$|num_/), cost: find(/cost|spend|amount|usd/)};
+  const ci = {model: find(/model/), inp: find(/(input|prompt|context).*tok|n_context/), out: find(/(output|completion|generated).*tok|n_generated/), req: find(/request|^count$|num_/), cost: find(/cost|spend|amount|usd/), dept: find(/^(department|dept|team|cost.?cent(er|re)|business.?unit|project(_id|_name)?)$/)};
   if (ci.inp < 0 && ci.out < 0) return null;
-  const agg = {};
+  const agg = {}, dept = {};
   for (const r of rows.slice(1)){
     const name = ci.model >= 0 ? (r[ci.model] || '').trim() : '(all)';
     const g = agg[name] || (agg[name] = {inp: 0, out: 0, req: 0, cost: 0, rows: 0});
     const num = i => i >= 0 ? (+String(r[i]).replace(/[$,]/g, '') || 0) : 0;
     g.inp += num(ci.inp); g.out += num(ci.out); g.req += ci.req >= 0 ? num(ci.req) : 1; g.cost += num(ci.cost); g.rows++;
+    if (ci.dept >= 0){ const dn = (r[ci.dept] || '').trim() || '(none)', dm = dept[dn] || (dept[dn] = {}), d = dm[name] || (dm[name] = {inp: 0, out: 0, req: 0, cost: 0});
+      d.inp += num(ci.inp); d.out += num(ci.out); d.req += ci.req >= 0 ? num(ci.req) : 1; d.cost += num(ci.cost); }
   }
+  if (Object.keys(dept).length) Object.defineProperty(agg, '__dept', {value: dept, enumerable: false});
   return agg;
 }
 const norm = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
@@ -1255,10 +1270,27 @@ function renderExport(F, fallback){
     rows.push({name, hit, mm, g, R});
   }
   if (!rows.length) return uFail('The export had no token counts we could read.');
+  const DEP = F.agg.__dept, deps = [];
+  if (DEP) for (const [dn, ms] of Object.entries(DEP)){
+    const t = {name: dn, req: 0, fac: [0,0,0], co2: [0,0,0], cost: [0,0,0], own: 0};
+    for (const [name, g] of Object.entries(ms)){
+      if (!g.out && !g.inp) continue;
+      const hit = matchModel(name), mm = hit ? {m: hit, a: D.arch[hit.id]} : fallback, path = hit ? pathsFor(hit)[0] : US.path;
+      const R = computeWith(usageSpec(US.task, tri(g.inp), tri(g.out), g.req || 1, 'from your usage export'), mm, path, US.reg);
+      t.req += g.req; R.fac.forEach((v, i) => t.fac[i] += v || 0); R.co2.forEach((v, i) => t.co2[i] += v || 0);
+      R.cost.forEach((v, i) => t.cost[i] += g.cost ? g.cost : (v || 0)); if (g.cost) t.own = 1;
+    }
+    deps.push(t);
+  }
+  deps.sort((a, b) => b.co2[1] - a.co2[1]);
+  const dmax = Math.max(...deps.map(d => d.co2[2] || d.co2[1]), 1e-12);
+  const depHtml = deps.length > 1 ? `<h3 style="margin-top:22px">By department</h3><p class="note">From the department, team or project column in your file. Bars show the middle carbon estimate, with the line marking the range.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Department</th><th class="num">Requests</th><th class="num">Electricity</th><th>Carbon (CO2e)</th><th class="num">Cost</th></tr></thead><tbody>${deps.map(d => `<tr><td><b>${esc(d.name)}</b></td><td class="num">${d.req.toLocaleString()}</td><td class="num">${r3(d.fac, wh)}</td><td>${r3(d.co2, gC)}<span class="mbar"><i style="width:${d.co2[1]/dmax*100}%"></i></span></td><td class="num">${r3(d.cost, usd)}${d.own ? ' <span class="note">(from your file)</span>' : ''}</td></tr>`).join('')}</tbody></table></div>
+  <p class="note">Want model-swap savings with uncertainty ranges per department? The API endpoint <code>/api/v1/enterprise/analyze</code> does that on a server; see API_SETUP.md.</p>` : '';
   const out = $('#a-out-wrap');
   out.innerHTML = `<span class="eyebrow"><i></i>Your usage export</span><h2>${esc(F.name)}</h2>
   <div class="ecards">${[['⚡','Electricity', r3(tot.fac, wh)],['☁','Carbon (location-based)', r3(tot.co2, gC) + ' CO2e'],['🌊','Water from making the electricity', r3(tot.gw, L_)],['$','Cost', r3(tot.cost, usd)]].map(([i,t,v]) => `<article class="ecard"><div class="eh"><span class="ei" aria-hidden="true">${i}</span><h3>${esc(t)}</h3>${i === '$' ? '' : tag('modeled')}</div><div class="ev mono">${v}</div></article>`).join('')}</div>
-  <div class="scroll" style="margin-top:16px"><table class="stack"><thead><tr><th>Model in your file</th><th>Counted as</th><th class="num">Requests</th><th class="num">Input / output tokens</th><th class="num">Electricity</th><th class="num">CO2e</th><th class="num">Cost (yours)</th><th>Location</th></tr></thead><tbody>${rows.map(({name, hit, mm, g, R}) => `<tr><td><b>${esc(name)}</b></td><td>${hit ? esc(hit.label) : `<span class="st">■ ${esc(mm.m.label)} (stand-in: not in our list)</span>`}</td><td class="num">${g.req.toLocaleString()}</td><td class="num">${g.inp.toLocaleString()} / ${g.out.toLocaleString()}</td><td class="num">${r3(R.fac, wh)}</td><td class="num">${r3(R.co2, gC)}</td><td class="num">${g.cost ? usd(g.cost) : r3(R.cost, usd)}</td><td>${LV[R.P.level][0]} ${esc(R.P.level)}</td></tr>`).join('')}</tbody></table></div>
+  <div class="scroll" style="margin-top:16px"><table class="stack"><thead><tr><th>Model in your file</th><th>Counted as</th><th class="num">Requests</th><th class="num">Input / output tokens</th><th class="num">Electricity</th><th class="num">CO2e</th><th class="num">Cost (yours)</th><th>Location</th></tr></thead><tbody>${rows.map(({name, hit, mm, g, R}) => `<tr><td><b>${esc(name)}</b></td><td>${hit ? esc(hit.label) : `<span class="st">■ ${esc(mm.m.label)} (stand-in: not in our list)</span>`}</td><td class="num">${g.req.toLocaleString()}</td><td class="num">${g.inp.toLocaleString()} / ${g.out.toLocaleString()}</td><td class="num">${r3(R.fac, wh)}</td><td class="num">${r3(R.co2, gC)}</td><td class="num">${g.cost ? usd(g.cost) : r3(R.cost, usd)}</td><td>${LV[R.P.level][0]} ${esc(R.P.level)}</td></tr>`).join('')}</tbody></table></div>${depHtml}
   ${srcList([['Token counts', 'Your usage export (read on your device)', null, 'input'], ['Energy per word', 'EcoLogits open method (model size estimated)', 'https://ecologits.ai/', 'estimate'], ['Grid carbon and data-center overhead', 'EPA eGRID, EcoLogits country mixes, AWS/Google/Microsoft reports', 'https://www.epa.gov/egrid', 'official']])}
   <p class="note">Models not in our list are counted with the model you picked above as a stand-in (■ assumed). Cost uses the amounts in your file when present, otherwise list prices. Data-center water is unknown for most provider defaults and is not counted as zero.</p>`;
   $('#a-outband').style.display = '';
@@ -1622,6 +1654,56 @@ $('#lv-run').addEventListener('click', async () => {
   <div><h3>Reproduce it</h3><p class="note">Hardware: ${esc(s.environment.cpu)} (cloud virtual machine, 4 cores, no GPU), Python ${esc(s.environment.python)}, llama-cpp-python ${esc(s.environment.llama_cpp_python || '')}. Commands: <code>bash scripts/fetch_models.sh</code> then <code>python benchmarks/run_benchmark.py --backend llamacpp --gguf name=path ...</code>. Tasks, graders and raw runs are in the <a href="https://github.com/willbreeden935-droid/computecarbon-ai/tree/main/benchmarks" target="_blank" rel="noopener">repository</a>.</p></div>`;
 })();
 rxModels(); drawLab();
+
+// ---------- Research dashboard (200-task experiment, observed outcomes)
+(() => {
+  const R = D.research; if (!R) return;
+  const S = R.strategy, M = S.meta, run = R.run;
+  const NAME = {'frontier': 'Always the largest model', 'cheapest': 'Always the smallest model', 'complexity': 'By task complexity (fixed rules)',
+    'complexity+esc': 'By complexity, retry on the largest if the answer looks wrong', 'adaptive': 'Adaptive: learns from graded results',
+    'adaptive-oracle': 'Adaptive with a perfect checker (upper bound)', 'best-fixed (hindsight)': 'Best single model, chosen after seeing the answers'};
+  const SHAPE = {'frontier': '■', 'cheapest': '□', 'complexity': '▲', 'complexity+esc': '△', 'adaptive': '●', 'adaptive-oracle': '○', 'best-fixed (hindsight)': '◆'};
+  const REF = new Set(['adaptive-oracle', 'best-fixed (hindsight)']);
+  $('#rs-kpis').innerHTML = [[run.n_tasks, 'tasks in 10 categories'], [R.models.length, 'open models'], [R.matrix.reduce((a, x) => a + x[3], 0), 'graded runs'], [M.orders, 'random task orders for adaptive'], [String(run.timestamp).slice(0,10), 'run date (UTC)']].map(([b, t]) => `<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join('');
+  const st = S.strategies, mx = Math.max(...st.map(x => x.kwh_per_success || 0));
+  const fq = st.find(x => x.strategy === 'adaptive') || {};
+  const fr = st.find(x => x.strategy === 'frontier') || {};
+  const rng = x => x.range ? ` <span class="note">(across orders ${pct(x.range.ok.lo / x.n)}–${pct(x.range.ok.hi / x.n)})</span>` : '';
+  const cats = [...new Set(R.matrix.map(x => x[1]))];
+  const mods = R.models.map(m => m.id).filter(id => R.matrix.some(x => x[0] === id));
+  const cell = (m, c) => R.matrix.find(x => x[0] === m && x[1] === c);
+  const F = R.files, base = 'research/';
+  $('#rs-body').innerHTML = `
+  <h2 style="margin-top:28px">Four ways to pick a model, on the same ${run.n_tasks} tasks</h2>
+  <p class="note">${tag('measured')} success, time, tokens and calls. ${tag('modeled')} electricity (CodeCarbon CPU estimate; this computer has no power meter). Shapes mark each strategy so color is never needed. Gray rows are reference points that cannot be used in practice.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Strategy</th><th>Fully correct (95% range)</th><th>Electricity per correct answer</th><th>Time, all tasks</th><th>Model calls</th><th>Retries on a bigger model</th></tr></thead><tbody>
+  ${st.map(x => `<tr${REF.has(x.strategy) ? ' style="opacity:.7"' : ''}><td><b>${SHAPE[x.strategy] || ''} ${esc(NAME[x.strategy] || x.strategy)}</b></td>
+    <td><b>${pct(x.success_rate)}</b> <span class="note">(${pct(x.success_ci95[0])}–${pct(x.success_ci95[1])})</span>${rng(x)}<span class="mbar"><i style="width:${x.success_rate*100}%"></i></span></td>
+    <td>${x.kwh_per_success ? fmtWh(x.kwh_per_success) : '—'}<span class="mbar"><i style="width:${(x.kwh_per_success||0)/mx*100}%"></i></span></td>
+    <td>${Math.round(x.seconds)} s</td><td>${Math.round(x.calls)}</td><td>${Math.round(x.escalations || 0)}</td></tr>`).join('')}
+  </tbody></table></div>
+  <div class="cols" style="margin-top:18px">
+   <div class="panel"><h3>What this shows</h3><p class="note">The adaptive router got <b>${pct(fq.success_rate||0)}</b> fully correct versus <b>${pct(fr.success_rate||0)}</b> for always using the largest model, using ${fr.kwh && fq.kwh ? `<b>${pct(Math.abs(1 - fq.kwh / fr.kwh))} ${fq.kwh < fr.kwh ? 'less' : 'more'}</b>` : 'a different amount of'} electricity in total. ${fq.first_quarter_success !== undefined ? `It learns as it goes: ${pct(fq.first_quarter_success)} correct in the first quarter of tasks, ${pct(fq.last_quarter_success)} in the last quarter.` : ''} When two 95% ranges overlap, we do not claim one strategy is better. Simple complexity rules did worst: they rated ${M.complexity_counts.low} of ${run.n_tasks} tasks as easy and sent them to the smallest model, which got most of them wrong. Learning from real results beat guessing from the wording.</p></div>
+   <div class="panel"><h3>Honest limits</h3><p class="note">These are small open models (0.36B to 3B parameters) on a CPU, so the results show how routing behaves, not how GPT, Claude or Gemini would score. The automatic answer checker only catches badly formatted answers (it caught <b>${pct(M.verifier_detection_rate)}</b> of wrong answers), which is why the adaptive router mainly learns from graded results. Cost is not compared: local models have no API fee. Commercial-model runs need API keys and cost money, so they have not been run.</p></div>
+  </div>
+  <h2 style="margin-top:36px">Fully correct by model and task category</h2>
+  <p class="note">Each cell shows the share of tasks answered fully correctly and how many were run. The bar repeats the number.</p>
+  <div class="scroll"><table class="mat"><thead><tr><th>Model</th>${cats.map(c => `<th>${esc(CATS[c] || c)}</th>`).join('')}</tr></thead><tbody>
+  ${mods.map(m => `<tr><td><b>${esc(mLabel(m))}</b></td>${cats.map(c => { const x = cell(m, c); if (!x) return '<td class="note">not run</td>'; const p = x[2] / x[3]; return `<td><b>${pct(p)}</b> <span class="note">of ${x[3]}</span><span class="mbar"><i style="width:${p*100}%"></i></span></td>`; }).join('')}</tr>`).join('')}
+  </tbody></table></div>
+  <h2 style="margin-top:36px">Download the data</h2>
+  <ul class="note" style="padding-left:18px">
+   <li><a href="${base}tasks_200.jsonl" download>tasks_200.jsonl</a>: the 200 tasks with answers and graders (${(F['tasks_200.jsonl']||{}).bytes||'?'} bytes, sha256 ${esc((F['tasks_200.jsonl']||{}).sha256||'')}…)</li>
+   <li><a href="${base}runs_200.csv" download>runs_200.csv</a>: one row per graded run (${(F['runs_200.csv']||{}).bytes||'?'} bytes)</li>
+   <li><a href="${base}results_200.json" download>results_200.json</a>: full results including answers</li>
+   <li><a href="${base}strategy_results.json" download>strategy_results.json</a>: the strategy comparison above</li></ul>
+  <div class="cols" style="margin-top:18px">
+   <div><h3>Models and versions</h3><ul class="note" style="padding-left:18px">${R.models.map(m => `<li><b>${esc(m.label)}</b>, ${m.params_b}B, ${esc(m.quant)}, ${esc(m.license)} · sha256 ${esc(m.sha256.slice(0,12))}…</li>`).join('')}</ul>
+   <p class="note">Run ${esc(run.timestamp)} on ${esc(run.environment.cpu)} (4 CPU cores, no GPU), Python ${esc(run.environment.python)}, llama-cpp-python ${esc(run.environment.llama_cpp_python||'')}. Temperature ${run.temperature}, ${run.max_tokens} tokens max, ${run.max_retries} format retry.</p></div>
+   <div><h3>How the strategies work</h3><p class="note">Complexity is scored from the task text (multi-step, code, calculation, JSON, length) into low, medium or high: ${Object.entries(M.complexity_counts).map(([k, v]) => `${v} ${k}`).join(', ')}. Fixed rules send low to the smallest model, medium to the middle one and high to the largest. The adaptive router keeps a success estimate for each model, category and complexity, tries the cheapest model likely to reach ${pct(M.target)} success, and checks the answer's format before accepting it. It is replayed over ${M.orders} random task orders.</p></div>
+   <div><h3>Reproduce it</h3><p class="note"><code>python benchmarks/generate_tasks.py</code> (seed 2026) → <code>python benchmarks/run_benchmark.py --backend llamacpp --tasks benchmarks/tasks_200.jsonl --gguf name=path …</code> → <code>python benchmarks/strategy_experiment.py</code>. Code is in the <a href="https://github.com/willbreeden935-droid/computecarbon-ai/tree/main/benchmarks" target="_blank" rel="noopener">repository</a>; the same tasks also load in Inspect AI (<code>benchmarks/inspect_task.py</code>).</p></div>
+  </div>`;
+})();
 
 function show(){
   const id = (location.hash || '#home').slice(1);

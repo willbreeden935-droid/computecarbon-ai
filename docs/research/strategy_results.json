@@ -1,0 +1,213 @@
+{
+ "meta": {
+  "tasks": 200,
+  "models": [
+   "smollm2-360m",
+   "gemma3-1b",
+   "qwen3-1.7b",
+   "llama3.2-3b"
+  ],
+  "sizes_b": {
+   "smollm2-360m": 0.36,
+   "gemma3-1b": 1.0,
+   "qwen3-1.7b": 1.7,
+   "llama3.2-3b": 3.2
+  },
+  "complexity_counts": {
+   "low": 160,
+   "medium": 14,
+   "high": 26
+  },
+  "fixed_map": {
+   "low": "smollm2-360m",
+   "medium": "qwen3-1.7b",
+   "high": "llama3.2-3b"
+  },
+  "verifier_detection_rate": 0.09397590361445783,
+  "orders": 50,
+  "target": 0.8,
+  "energy_label": "modeled (CodeCarbon CPU estimate)",
+  "measured": [
+   "success",
+   "tokens",
+   "seconds",
+   "retries"
+  ],
+  "source_rows": "results_200.json"
+ },
+ "strategies": [
+  {
+   "strategy": "frontier",
+   "n": 200,
+   "success_rate": 0.64,
+   "success_ci95": [
+    0.5714139956562682,
+    0.7033091226866021
+   ],
+   "kwh": 0.004097062749474936,
+   "kwh_per_success": 3.200830273027294e-05,
+   "seconds": 600.6159999999998,
+   "tokens": 25777,
+   "calls": 200,
+   "escalations": 0
+  },
+  {
+   "strategy": "cheapest",
+   "n": 200,
+   "success_rate": 0.26,
+   "success_ci95": [
+    0.20413736892786316,
+    0.32490871391293097
+   ],
+   "kwh": 0.001217385374658174,
+   "kwh_per_success": 2.3411257204964883e-05,
+   "seconds": 173.37400000000008,
+   "tokens": 25229,
+   "calls": 200,
+   "escalations": 0
+  },
+  {
+   "strategy": "complexity",
+   "n": 200,
+   "success_rate": 0.285,
+   "success_ci95": [
+    0.22694905173277297,
+    0.3511547308121051
+   ],
+   "kwh": 0.002344493681477139,
+   "kwh_per_success": 4.113146809609016e-05,
+   "seconds": 330.53099999999984,
+   "tokens": 26339,
+   "calls": 200,
+   "escalations": 0
+  },
+  {
+   "strategy": "complexity+esc",
+   "n": 200,
+   "success_rate": 0.435,
+   "success_ci95": [
+    0.368156071588974,
+    0.5042939091804078
+   ],
+   "kwh": 0.0027924846876880016,
+   "kwh_per_success": 3.20975251458391e-05,
+   "seconds": 392.80199999999957,
+   "tokens": 29710,
+   "calls": 230,
+   "escalations": 30
+  },
+  {
+   "strategy": "best-fixed (hindsight)",
+   "n": 200,
+   "success_rate": 0.64,
+   "success_ci95": [
+    0.5714139956562682,
+    0.7033091226866021
+   ],
+   "kwh": 0.004097062749474936,
+   "kwh_per_success": 3.200830273027294e-05,
+   "seconds": 600.6159999999998,
+   "tokens": 25777,
+   "calls": 200,
+   "escalations": 0
+  },
+  {
+   "strategy": "adaptive",
+   "n": 200,
+   "success_rate": 0.5878,
+   "success_ci95": [
+    0.5207633107255152,
+    0.655844408209187
+   ],
+   "kwh": 0.0028791425063939037,
+   "kwh_per_success": 2.4490834521894382e-05,
+   "seconds": 421.2746800000001,
+   "tokens": 23603.34,
+   "calls": 200.14,
+   "escalations": 0.14,
+   "range": {
+    "ok": {
+     "mean": 117.56,
+     "lo": 102,
+     "hi": 126
+    },
+    "kwh": {
+     "mean": 0.0028791425063939037,
+     "lo": 0.0022131374271982243,
+     "hi": 0.0036983037211646506
+    },
+    "seconds": {
+     "mean": 421.2746800000001,
+     "lo": 326.4420000000001,
+     "hi": 531.1689999999998
+    },
+    "tokens": {
+     "mean": 23603.34,
+     "lo": 22069,
+     "hi": 25134
+    },
+    "calls": {
+     "mean": 200.14,
+     "lo": 200,
+     "hi": 201
+    },
+    "escalations": {
+     "mean": 0.14,
+     "lo": 0,
+     "hi": 1
+    }
+   },
+   "first_quarter_success": 0.5588,
+   "last_quarter_success": 0.6068
+  },
+  {
+   "strategy": "adaptive-oracle",
+   "n": 200,
+   "success_rate": 0.6118,
+   "success_ci95": [
+    0.5409361758928832,
+    0.6749177028050861
+   ],
+   "kwh": 0.0027647697992588855,
+   "kwh_per_success": 2.2595372664750617e-05,
+   "seconds": 406.81350000000003,
+   "tokens": 28226.36,
+   "calls": 242.04,
+   "escalations": 42.04,
+   "range": {
+    "ok": {
+     "mean": 122.36,
+     "lo": 113,
+     "hi": 133
+    },
+    "kwh": {
+     "mean": 0.0027647697992588855,
+     "lo": 0.002278501765849266,
+     "hi": 0.0031669485816684098
+    },
+    "seconds": {
+     "mean": 406.81350000000003,
+     "lo": 335.9089999999999,
+     "hi": 458.76900000000035
+    },
+    "tokens": {
+     "mean": 28226.36,
+     "lo": 25039,
+     "hi": 30778
+    },
+    "calls": {
+     "mean": 242.04,
+     "lo": 222,
+     "hi": 254
+    },
+    "escalations": {
+     "mean": 42.04,
+     "lo": 22,
+     "hi": 54
+    }
+   },
+   "first_quarter_success": 0.6076,
+   "last_quarter_success": 0.612
+  }
+ ]
+}

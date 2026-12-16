@@ -50,3 +50,23 @@ The public website runs the whole Milestone 1 calculator in your browser with **
 | A backend host (Render or Railway) | Serves `/api/v1` publicly so the website or other apps can call it | render.com → New Web Service → `uvicorn computecarbon.api:app --host 0.0.0.0 --port $PORT` | Render free instance $0 (sleeps when idle) or $7/month smallest paid ([pricing](https://render.com/pricing)) | Run locally: `uvicorn computecarbon.api:app --reload`, docs at http://localhost:8000/docs |
 
 Nothing in this list has been created or charged. Copy `.env.example` to `.env` (never commit it) and fill in only what you need.
+
+## Routing platform, live grid signals and enterprise logs (added 2026-12-16, phase 3)
+Everything below is built and tested with mocks or simulated calls. **None of it has been run against a paid service**, and no account was created.
+
+| Credential (server env only) | Unlocks | Cost | Without it |
+|---|---|---|---|
+| Any provider key above (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY`, `MISTRAL_API_KEY`, `DEEPSEEK_API_KEY`) **plus** `COMPUTECARBON_ALLOW_CHARGES=1` | `POST /api/v1/route/run`: classify → pick start model → run through LiteLLM → format check → escalate → record metadata. Each request also has its own spending limit (`spend_limit_usd`, default $0.05) | Pay per token at the provider's price | `/route/plan` still works (no model call); `/route/run` returns 403, or 503 if no key; `simulate: true` walks the whole path with mock replies |
+| Same keys, for the benchmark | `python benchmarks/run_benchmark.py --backend litellm --tasks benchmarks/tasks_200.jsonl --models …` gives real API results for the 200 tasks | Estimated from the local run's token counts (84 input tokens per task on average, answers capped at 384 tokens): about **$9.50 for one pass over all 15 catalog models**, from $0.04 (Claude Haiku 5.5, GPT-6 Luna) to $3.21 (GPT-6.2 Astra). Reasoning models can use several times more output tokens, so budget **$30–100 for three repeats**. Set a provider spending cap first | Only the four local open models have results |
+| `SUPABASE_URL`, `SUPABASE_SERVICE_KEY` | Every routed run is also posted to the `runs` table (`db/migrations/002_runs.sql`, RLS on) | Free plan $0; Pro $25/month | Local SQLite file `computecarbon_runs.db` (set `COMPUTECARBON_RUNS_DB` to move it) |
+| `ELECTRICITYMAPS_API_KEY` | `GET /api/v1/grid/signal?zone=US-CAL-CISO`: **average** live carbon intensity (gCO2e/kWh) | Free tier for individuals/non-commercial; commercial use is a paid plan ([free tier](https://electricitymaps.com/free-tier)) | 503; annual averages are used for reporting |
+| `WATTTIME_USERNAME`, `WATTTIME_PASSWORD` | `GET /api/v1/grid/signal?watttime_region=CAISO_NORTH&controllable=true`: **marginal** signal and shift advice | Free Basic plan: full marginal rate (MOER) for CAISO_NORTH only and a 0–100 percentile everywhere else ([data plans](https://watttime.org/docs-dev/data-plans/)); other regions' full MOER need a paid plan | 503 |
+| none | `POST /api/v1/enterprise/analyze` with a usage CSV: department totals, model-swap opportunities and savings ranges | $0 | — |
+
+Shifting advice is only given when `controllable=true` (batch jobs, self-hosted models, a cloud region you choose). For a provider API whose processing site you cannot choose, the endpoint says shifting would not change anything.
+
+### Hardware for measured (not modeled) energy
+The sandbox that produced the published runs has 4 CPU cores, no GPU and no readable power counters, so local-model energy is CodeCarbon's **modeled** CPU estimate. To get **measured** energy you need either an NVIDIA GPU (NVML via CodeCarbon or Zeus reads board power), a Linux machine with Intel/AMD RAPL counters readable (`/sys/class/powercap`), or an external wall-plug power meter. Proprietary APIs can never be metered by us; their energy stays modeled.
+
+### Daily monitor
+`.github/workflows/monitor.yml` runs every day (free on a public repository), checks PyPI releases, LiteLLM's public price list, EcoLogits model releases and scheduled price changes, and commits new findings to `docs/update_log.json` on `main`, which the site's Updates page reads. Because the bot commits to `main`, run `git merge origin/main` into `dev` before fast-forwarding `main`.

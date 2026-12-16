@@ -327,15 +327,30 @@ def pareto(summary: list[dict], keys=("cost_per_success_usd", "kwh_per_success",
     return front
 
 
-def run(backend: Backend, models: list[str], trials: int, temperature: float = 0.7, tasks=None, progress=print) -> dict:
+def run(backend: Backend, models: list[str], trials: int, temperature: float = 0.7, tasks=None, progress=print,
+        checkpoint: Path | None = None) -> dict:
+    """Run every model x trial x task. With a checkpoint file, each finished row is appended
+    as one JSON line and rows already in the file are reused, so a stopped run can resume."""
     tasks = tasks or load_tasks()
     meter = Meter()
+    done = {}
+    if checkpoint and Path(checkpoint).exists():
+        for line in Path(checkpoint).read_text().splitlines():
+            if line.strip():
+                r = json.loads(line)
+                done[(r["model"], r["trial"], r["task"])] = r
     rows = []
     try:
         for m in models:
             for k in range(trials):
                 for t in tasks:
-                    rows.append(run_one(backend, meter, m, t, k, temperature))
+                    r = done.get((m, k, t["id"]))
+                    if r is None:
+                        r = run_one(backend, meter, m, t, k, temperature)
+                        if checkpoint:
+                            with open(checkpoint, "a") as f:
+                                f.write(json.dumps(r) + "\n")
+                    rows.append(r)
                 progress(f"{m}: trial {k + 1}/{trials} done")
     finally:
         meter.close()
@@ -380,7 +395,10 @@ if __name__ == "__main__":
     ap.add_argument("--trials", type=int, default=3)
     ap.add_argument("--temperature", type=float, default=0.7)
     ap.add_argument("--out", default=str(HERE / "results.json"))
+    ap.add_argument("--tasks", default=str(HERE / "tasks.jsonl"), help="JSONL task file (tasks_200.jsonl for the full benchmark)")
+    ap.add_argument("--checkpoint", default=None, help="append finished rows here and resume from it")
     a = ap.parse_args()
+    task_list = [json.loads(line) for line in Path(a.tasks).read_text().splitlines() if line.strip()]
     if a.backend == "llamacpp":
         files = dict(x.split("=", 1) for x in a.gguf)
         be, models = LlamaCpp(files), list(files)
@@ -389,7 +407,8 @@ if __name__ == "__main__":
     else:
         sys.path.insert(0, str(HERE.parent))
         be, models = LiteLLMBackend(), a.models
-    res = run(be, models, a.trials, a.temperature)
+    res = run(be, models, a.trials, a.temperature, tasks=task_list, checkpoint=Path(a.checkpoint) if a.checkpoint else None)
+    res["task_file"] = Path(a.tasks).name
     Path(a.out).write_text(json.dumps(res, indent=1))
     write_report(res, HERE.parent / "BENCHMARK_RESULTS_RUN.md")
     print(f"Wrote {a.out}")

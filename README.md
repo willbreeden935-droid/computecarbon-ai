@@ -13,6 +13,10 @@ Type what you are using AI for on the homepage. You get electricity, carbon, dat
 ● L1 verified region (Amazon Bedrock + CloudTrail) · ◆ L2 region-constrained · ▲ L3 candidate regions · ? L4 unknown.
 Official PUE/WUE from AWS, Google and Microsoft are applied once, missing water is shown as unknown (never zero), and every card explains its math. See METHODOLOGY.md, LIMITATIONS.md and VALIDATION_RESULTS.md. API: `uvicorn computecarbon.api:app` then `/docs` (endpoints under `/api/v1`).
 
+## Experimentally validated routing (new, phase 3)
+- **Research page**: 200 tasks × 4 open models, graded, and four ways of picking a model compared on those real results (adaptive routing: 30% less electricity than always using the largest model, 5 points fewer correct answers, overlapping confidence ranges). Data downloads included. Details: BENCHMARK_RESULTS.md.
+- **Routing API**: `/api/v1/route/plan`, `/route/run`, `/route/feedback`; **grid signals** `/api/v1/grid/signal`; **company usage logs** `/api/v1/enterprise/analyze`. Keys stay on the server; see API_SETUP.md for what each needs and costs.
+
 ## Install (Mac or Linux, no GPU needed)
 ```bash
 python3 -m venv .venv && source .venv/bin/activate

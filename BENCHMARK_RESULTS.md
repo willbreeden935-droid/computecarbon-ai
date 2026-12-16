@@ -1,5 +1,36 @@
 # Benchmark results
 
+## 200-task run and routing-strategy experiment (2026-12-16)
+**4 open models × 200 tasks (10 categories × 20) × 1 repeat at temperature 0 = 800 graded runs.** Tasks: `benchmarks/tasks_200.jsonl` (30 hand-written + 170 generated with seed 2026 by `benchmarks/generate_tasks.py`; every reference answer passes its grader, see `tests/test_benchmark_tasks.py`). Raw data: `benchmarks/results_200.json`; downloads on the website's Research page.
+
+| Model (4-bit GGUF) | Fully correct (95% CI) | Electricity per success (modeled) | Time per success |
+|---|---|---|---|
+| Llama 3.2 3B Instruct | 64% (57–70%) | 0.032 Wh | 4.69 s |
+| Qwen3 1.7B (thinking off) | 60% (53–66%) | 0.019 Wh | 2.82 s |
+| Gemma 3 1B Instruct | 43% (36–50%) | 0.027 Wh | 3.97 s |
+| SmolLM2 360M Instruct | 26% (20–32%) | 0.023 Wh | 3.33 s |
+
+Strategies replayed on those observed outcomes (`benchmarks/strategy_experiment.py` → `strategy_results.json`; adaptive strategies over 50 random task orders):
+
+| Strategy | Fully correct (95% CI) | Total electricity | Electricity per correct answer | Calls |
+|---|---|---|---|---|
+| Always the largest model (frontier) | 64.0% (57–70%) | 4.10 Wh | 0.032 Wh | 200 |
+| Always the smallest model | 26.0% (20–32%) | 1.22 Wh | 0.023 Wh | 200 |
+| Complexity rules, no retry | 28.5% (23–35%) | 2.34 Wh | 0.041 Wh | 200 |
+| Complexity rules + retry on largest when the format check fails | 43.5% (37–50%) | 2.79 Wh | 0.032 Wh | 230 |
+| **Adaptive (learns from graded outcomes)** | **58.8% (52–66%)**; 51–63% across orders | **2.88 Wh** | **0.024 Wh** | 200 |
+| Adaptive with a perfect checker (upper bound) | 61.2% (54–67%) | 2.76 Wh | 0.023 Wh | 242 |
+| Best single model in hindsight (reference) | 64.0% | 4.10 Wh | 0.032 Wh | 200 |
+
+What it shows, and what it does not:
+- The adaptive router used **30% less electricity** than always using the largest model, and 23% less per correct answer, for **5 percentage points fewer correct answers**; the 95% intervals overlap, so the quality difference is not established either way.
+- It learned during the run: 56% correct over the first quarter of tasks, 61% over the last quarter.
+- Rule-based complexity routing did worst: 160 of 200 tasks scored "low" and went to the smallest model. Wording-based complexity is a weak signal for these tasks.
+- The format verifier caught only 9% of wrong answers, so escalation without a real grader (or user feedback) recovers little. That is why `/api/v1/route/feedback` exists.
+- Measured: success, tokens, latency, retries. Modeled: energy (CodeCarbon CPU estimate; no power counters on the machine). Cost is not compared because local models have no API fee.
+- Small open models on a CPU are not evidence about GPT, Claude or Gemini. Running the same 200 tasks on API models needs keys and money; see API_SETUP.md for the estimate.
+
+## Earlier run (2026-12-13)
 **Published run: 2026-12-13, 4 open models × 30 tasks × 3 repeats = 360 graded runs.** Raw data: `benchmarks/results_local.json`. Interactive view: the Lab page on the website.
 
 | Model (4-bit GGUF) | Fully correct (95% CI) | Electricity per success | Time per success | Pareto frontier |

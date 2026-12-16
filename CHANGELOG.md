@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.4.0 (2026-12-16) Experimentally validated routing (phase 3)
+### Added
+- 200-task reproducible dataset (10 categories × 20, seed 2026) and an 800-run graded benchmark on four local open models; resumable harness (`--tasks`, `--checkpoint`).
+- Strategy experiment on observed outcomes: frontier, cheapest, complexity rules (with and without escalation), adaptive Thompson-sampling router, oracle and hindsight references. Results in BENCHMARK_RESULTS.md and the new Research page (downloads, model hashes, dates, reproduction commands).
+- Adaptive routing service: `/api/v1/route/plan` (no model call), `/route/run` (LiteLLM, per-request spending limit, format check, escalation; 403 unless `COMPUTECARBON_ALLOW_CHARGES=1`), `/route/feedback`, `/runs`. Run metadata in SQLite with optional Supabase mirror (`db/migrations/002_runs.sql`); prompt text is never stored.
+- Live grid signals: Electricity Maps (average) and WattTime (marginal, or percentile on the free plan) at `/api/v1/grid/signal`; shift advice only when the workload is controllable.
+- Enterprise usage-log analysis (`/api/v1/enterprise/analyze`): text columns dropped, users hashed, department cost and emissions, model-swap opportunities with savings ranges from observed or assumed success rates. The website's usage-export upload now shows a department breakdown. Example log in `data_sources/samples/`.
+- Daily monitor workflow: PyPI releases, LiteLLM price cross-check (flagged, never auto-applied), EcoLogits model releases, scheduled price changes; public log in `docs/update_log.json`, shown on the Updates page.
+- Inspect AI task file for the 200 tasks (`benchmarks/inspect_task.py`).
+### Changed
+- Assumed success-rate priors are centred on the catalog rate and worth four observations, so a few real outcomes override them.
+
 ## 0.3.1 (2026-12-16) Your own usage + light redesign
 ### Added
 - Homepage tab "Calculate what I already used": pick your model or enter your own (name, size in billions of parameters, optional prices); give usage as tokens, money spent, credits (credits × $ per credit), pasted text, or an uploaded file. CSV usage exports (columns like model, input/prompt tokens, output/completion tokens, requests, cost) are read row by row on your device, matched to known models, with unknown models counted against a stand-in you choose (labeled assumed). PDFs are sized by page count; other files are counted as input text. Spend and credits are converted to tokens with list prices and a typical input:output mix (0.5x–2x range, labeled).

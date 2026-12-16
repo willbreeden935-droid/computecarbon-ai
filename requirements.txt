@@ -11,3 +11,5 @@ pydantic>=2
 pint>=0.24
 boto3>=1.34
 tiktoken>=0.7
+# optional: run the 200-task set in Inspect AI (needs network access to download tiktoken encodings)
+# inspect-ai>=0.3

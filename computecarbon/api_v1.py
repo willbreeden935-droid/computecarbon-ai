@@ -205,3 +205,119 @@ def freshness():
             "efficiency_latest_periods": sorted({f"{o['provider']}:{o['period']}" for o in obs["observations"]}),
             "prices_checked": c.get("prices_checked"), "registry_version": c.get("registry_version"),
             "grid": "eGRID 2023 (US states), EcoLogits 0.12 country mixes"}
+
+
+# ---------------------------------------------------------------- adaptive routing (phase 3)
+from . import route_service  # noqa: E402
+from .runs import RunStore  # noqa: E402
+
+_STORE: RunStore | None = None
+
+
+def _store() -> RunStore:
+    global _STORE
+    if _STORE is None:
+        _STORE = RunStore(os.environ.get("COMPUTECARBON_RUNS_DB", "computecarbon_runs.db"))
+    return _STORE
+
+
+class RouteIn(BaseModel):
+    task: str = Field(..., max_length=4000, description="What the AI should do")
+    prompt: str | None = Field(None, max_length=100_000, description="Used in memory only; stored as a hash")
+    quality: Literal["draft", "standard", "high", "critical"] = "standard"
+    priority: Literal["balanced", "cost", "carbon", "electricity", "water", "speed"] = "balanced"
+    spend_limit_usd: float = Field(0.05, gt=0, le=5)
+    simulate: bool = Field(False, description="Walk the full routing path with mock replies; no model is called")
+
+
+class FeedbackIn(BaseModel):
+    run_id: str
+    ok: bool
+
+
+@router.post("/route/plan")
+def route_plan(r: RouteIn):
+    """Which model to start with, when to escalate, and why. Makes no model call."""
+    return route_service.plan(r.task, quality=r.quality, priority=r.priority, store=_store(), prompt_text=r.prompt)
+
+
+@router.post("/route/run")
+def route_run(r: RouteIn):
+    """Run the task: start model -> format check -> escalate if needed. Records metadata only."""
+    if not r.prompt:
+        raise HTTPException(422, "Give the prompt to run.")
+    try:
+        out = route_service.execute(r.task, r.prompt, quality=r.quality, priority=r.priority,
+                                    spend_limit_usd=r.spend_limit_usd, store=_store(), simulate=r.simulate)
+    except PermissionError as e:
+        raise HTTPException(403, str(e)) from e
+    if "error" in out:
+        raise HTTPException(503, out["error"])
+    return out
+
+
+@router.post("/route/feedback")
+def route_feedback(f: FeedbackIn):
+    rec = _store().feedback(f.run_id, f.ok)
+    if not rec:
+        raise HTTPException(404, "Unknown run id")
+    return {"ok": True, "run": rec}
+
+
+@router.get("/runs")
+def runs(limit: int = 200):
+    """Recorded run metadata (no prompt text is ever stored)."""
+    return {"runs": _store().all()[-limit:], "keys_configured": [m["key_env"] for m in route_service.available() if m["runnable"]]}
+
+
+# ---------------------------------------------------------------- live grid signals (phase 3)
+from . import carbon_signals  # noqa: E402
+
+
+@router.get("/grid/signal")
+def grid_signal(zone: str | None = None, watttime_region: str | None = None, controllable: bool = False,
+                kind_of_work: str = "api-request"):
+    """Average (Electricity Maps) and marginal (WattTime) signals, plus whether shifting can help.
+
+    503 when neither key is configured; values are never invented."""
+    avg = marg = None
+    errors = []
+    if zone:
+        try:
+            avg = carbon_signals.electricity_maps_latest(zone)
+        except carbon_signals.SignalUnavailable as e:
+            errors.append(str(e))
+    if watttime_region:
+        try:
+            marg = carbon_signals.watttime_marginal(watttime_region)
+        except carbon_signals.SignalUnavailable as e:
+            errors.append(str(e))
+    if not (avg or marg):
+        raise HTTPException(503, "; ".join(errors) or "Give zone and/or watttime_region.")
+    return {"average": avg, "marginal": marg, "errors": errors,
+            "advice": carbon_signals.advise(controllable=controllable, kind_of_work=kind_of_work, average=avg, marginal=marg)}
+
+
+# ---------------------------------------------------------------- enterprise usage logs (phase 3)
+from . import enterprise  # noqa: E402
+
+
+class UsageLogIn(BaseModel):
+    csv_text: str = Field(..., max_length=20_000_000)
+    quality: Literal["draft", "standard", "high", "critical"] = "standard"
+    months_in_log: float | None = Field(None, gt=0, le=36)
+
+
+@router.post("/enterprise/analyze")
+def enterprise_analyze(u: UsageLogIn):
+    """Department cost/emissions and substitution opportunities from an anonymized usage export.
+
+    Text columns are dropped and users hashed before analysis; the upload is not stored."""
+    obs: dict = {}
+    for o in _store().outcomes():
+        s, n = obs.get((o["model"], o["category"]), (0, 0))
+        obs[(o["model"], o["category"])] = (s + int(o["ok"]), n + 1)
+    out = enterprise.analyze(u.csv_text, quality=u.quality, observed=obs, months_in_log=u.months_in_log)
+    if "error" in out:
+        raise HTTPException(422, out["error"])
+    return out
