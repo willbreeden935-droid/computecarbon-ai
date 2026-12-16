@@ -175,3 +175,42 @@ def test_home_ask_estimate_is_local_labeled_and_never_zero_water(browser):
     assert not [u for u in requests if "CONFIDENTIAL" in u or "customer" in u]
     assert not errors, errors
     ctx.close()
+
+
+def test_home_calculate_what_i_used(browser, tmp_path):
+    ctx, page, errors = _open(browser, 1280, "home")
+    page.click("#tab-used")
+    page.fill("#u-in", "120000")
+    page.fill("#u-out", "40000")
+    page.fill("#u-req", "200")
+    page.click("#u-go")
+    page.wait_for_timeout(300)
+    assert "Your actual usage" in page.locator("#a-out-wrap").inner_text()
+    assert page.locator(".ecard .src").count() == 6
+    page.check("input[name=u-how][value=credits]")
+    page.fill("#u-cred", "5000")
+    page.fill("#u-cpc", "0.01")
+    page.click("#u-go")
+    page.wait_for_timeout(300)
+    assert "worked back from $50" in page.locator("#a-out-wrap").inner_text()
+    page.select_option("#u-model", "__custom")
+    page.click("#u-go")
+    page.wait_for_timeout(200)
+    assert "size of your model" in page.locator("#a-out-wrap").inner_text()
+    page.fill("#u-csize", "70")
+    page.check("input[name=u-how][value=tokens]")
+    page.click("#u-go")
+    page.wait_for_timeout(300)
+    assert "70 B, size you entered" in page.locator("#a-out-wrap").inner_text()
+    f = tmp_path / "usage.csv"
+    f.write_text("model,input_tokens,output_tokens,num_requests,cost_usd\nclaude-haiku-5-5,120000,40000,200,0.032\nunknown-x,1000,500,1,0\n")
+    page.check("input[name=u-how][value=file]")
+    page.set_input_files("#u-file", str(f))
+    page.wait_for_timeout(300)
+    assert "2 model(s)" in page.locator("#u-finfo").inner_text()
+    page.click("#u-go")
+    page.wait_for_timeout(300)
+    assert page.locator("#a-out-wrap tbody tr").count() == 2
+    assert "stand-in" in page.locator("#a-out-wrap").inner_text()
+    assert not errors, errors
+    ctx.close()

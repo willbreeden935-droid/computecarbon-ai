@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.1 (2026-12-16) Your own usage + light redesign
+### Added
+- Homepage tab "Calculate what I already used": pick your model or enter your own (name, size in billions of parameters, optional prices); give usage as tokens, money spent, credits (credits × $ per credit), pasted text, or an uploaded file. CSV usage exports (columns like model, input/prompt tokens, output/completion tokens, requests, cost) are read row by row on your device, matched to known models, with unknown models counted against a stand-in you choose (labeled assumed). PDFs are sized by page count; other files are counted as input text. Spend and credits are converted to tokens with list prices and a typical input:output mix (0.5x–2x range, labeled).
+### Changed
+- New always-light design: frosted-glass cards, teal-to-blue accents (Okabe-Ito blue), soft grid background, pill navigation. Dark mode removed at the owner's request; meaning still carried by shapes and words, not color.
+
 ## 0.3.0 (2026-12-16) Location-aware engine, Milestone 1
 ### Added
 - New homepage: "What are you using AI to accomplish?" with example tasks, advanced options (model, access path, region, number of tasks, token sizes, quality, priority, retries) and three actions: Estimate my AI task, Find the best model, Run and track my task. Every result card has "How was this calculated?". Receipt download as CSV, print to PDF, and a local log (metadata only).

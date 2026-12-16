@@ -6,7 +6,7 @@
 <title>ComputeCarbon AI</title>
 <meta name="claude:search" content="ComputeCarbon AI is an interactive tool that picks the AI model that can do a job well for the least money, electricity and carbon. You choose a task such as writing an email or analyzing a spreadsheet, set how good the result must be, and compare models, grid regions and yearly savings. It has a dark animated energy-network landing page, a live model-picker preview, and clean white tool pages with bars, ranges and plain-language explanations; also known as an AI carbon calculator or model router.">
 <meta name="description" content="Find the AI model that does the job for the least money, electricity and carbon. Compare models, meter AI credits, and estimate savings.">
-<meta name="theme-color" content="#06100d">
+<meta name="theme-color" content="#f4f7fb">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -246,6 +246,57 @@ tr.sel td{background:var(--emsoft)}
 .src ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.src li{display:grid;gap:3px;font-size:14px;line-height:1.35}.src .sw{color:var(--ink2)}.src .sw b{color:var(--ink)}
 .sk{display:inline-flex;gap:5px;align-items:center;font-size:12px;font-weight:800;border:1.5px solid var(--ink3);border-radius:999px;padding:1px 8px;width:max-content}
 .sk-official{border-style:solid}.sk-estimate{border-style:dashed}.sk-unknown{border-style:dotted}.sk-input{border-style:double;border-width:3px}
+/* ===== Light futuristic theme (2026-12-16): always light, glass cards, teal-to-blue accents, colorblind-safe (shapes + words carry meaning) */
+:root,:root[data-theme=dark]{color-scheme:light;
+--bg:#ffffff;--bg2:#f4f7fb;--card:rgba(255,255,255,.82);--card2:#f1f5fa;--ink:#0b1424;--ink2:#46536a;--ink3:#6b778c;--line:#e1e7f0;
+--em:#047a6a;--em2:#0d9488;--emsoft:#e2f6f2;--emline:#b9e6dd;--blue:#0072B2;--amber:#a85a00;--ambersoft:#fdf1e3;
+--grad:linear-gradient(100deg,#0d9488 0%,#0072B2 100%);
+--shadow:0 1px 2px rgba(15,30,60,.05),0 18px 40px -24px rgba(15,40,80,.28)}
+body{background:radial-gradient(900px 500px at 0% -10%,#dff7f1 0%,transparent 60%),radial-gradient(900px 600px at 100% 0%,#e3efff 0%,transparent 55%),#f4f7fb;background-attachment:fixed}
+header{background:rgba(255,255,255,.72);border-bottom:1px solid rgba(15,40,80,.08)}
+nav{background:rgba(241,245,250,.8);border:1px solid var(--line);border-radius:999px;padding:4px}
+nav a{padding:7px 12px}
+nav a[aria-current=page]{background:var(--grad);color:#fff;box-shadow:0 6px 16px -8px rgba(0,114,178,.7)}
+.hero{background:radial-gradient(800px 420px at 15% 10%,rgba(13,148,136,.16),transparent 65%),radial-gradient(700px 420px at 90% 20%,rgba(0,114,178,.14),transparent 65%),linear-gradient(180deg,#f8fbff 0%,#eef4fb 100%);color:var(--ink);border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(0,114,178,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(0,114,178,.07) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 75%);pointer-events:none}
+.hero::after{background:radial-gradient(70% 60% at 30% 40%,rgba(248,251,255,0),rgba(248,251,255,.55))}
+.hero h1{color:var(--ink)}
+.hero h1 em{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lede{color:var(--ink2)}
+.hero .eyebrow{background:rgba(255,255,255,.75);border-color:var(--emline);color:var(--em)}.hero .eyebrow i{background:var(--grad)}
+.hero .stats b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}.hero .stats span{color:var(--ink2)}
+.askbox{background:rgba(255,255,255,.86);border:1px solid rgba(0,114,178,.16);box-shadow:0 30px 70px -36px rgba(0,60,120,.45),0 0 0 6px rgba(13,148,136,.05)}
+.askbox textarea,.lt{width:100%;font:inherit;color:var(--ink);background:#fff;border:1.5px solid #cfdbe8;border-radius:14px;padding:14px 16px;resize:vertical}
+.askbox textarea{font-size:clamp(17px,1.8vw,20px);min-height:84px}
+.askbox textarea:focus,.askbox input:focus,.askbox select:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(0,114,178,.14);outline:none}
+.askbox textarea::placeholder{color:#8a96a8}
+.askbox label,.askbox summary{color:var(--ink)}.askbox .note{color:var(--ink3)}
+.askbox select,.askbox input{background:#fff;color:var(--ink);border-color:#cfdbe8}
+.chip{color:var(--ink);background:#fff;border:1px solid #cfdbe8;box-shadow:0 2px 6px -4px rgba(0,40,90,.3)}
+.chip:hover{border-color:var(--blue);background:#f2f8ff}
+.btn-em{background:var(--grad);color:#fff;box-shadow:0 10px 24px -12px rgba(0,114,178,.8)}
+.btn-em:hover{box-shadow:0 14px 30px -12px rgba(0,114,178,.9);filter:brightness(1.05)}
+.btn-line,.hero .btn-line,#a-out-wrap .btn-line{background:#fff;color:var(--ink);border-color:#cfdbe8}
+.btn-line:hover{border-color:var(--blue)}
+.modes{display:inline-flex;gap:4px;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:14px;flex-wrap:wrap}
+.modes button{font:inherit;font-weight:700;font-size:14.5px;border:0;background:transparent;color:var(--ink2);padding:9px 16px;border-radius:999px;cursor:pointer;min-height:40px}
+.modes button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 4px 12px -6px rgba(0,40,90,.4)}
+.modes button[aria-selected=true]::before{content:"● ";color:var(--blue)}
+.seg{border:0;padding:0;margin:14px 0 4px;display:flex;flex-wrap:wrap;gap:8px}.seg legend{font-weight:700;font-size:14.5px;margin-bottom:8px;padding:0}
+.seg label{display:inline-flex;align-items:center;gap:6px;margin:0;font-size:14px;font-weight:600;background:#fff;border:1px solid #cfdbe8;border-radius:999px;padding:6px 12px;min-height:40px;cursor:pointer}
+.seg label:has(input:checked){border:2px solid var(--blue);background:#f2f8ff}
+.seg input{accent-color:var(--blue);width:16px;min-height:16px}
+.ecard,.panel,table,.feat,.node,.cols>div:not(.panel):not(.plain){background:rgba(255,255,255,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.ecard{border:1px solid rgba(0,114,178,.12);position:relative;overflow:hidden}
+.ecard::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--grad)}
+.ei{background:linear-gradient(135deg,#e2f6f2,#e3efff);color:var(--blue)}
+.src{background:#f5f8fc;border:1px solid var(--line)}
+.lvl-L1{background:#e2f6f2}
+.hl{background:radial-gradient(120% 140% at 100% 0%,#dff1ff 0%,#ffffff 65%);color:var(--ink);border:1px solid var(--line)}
+.hl .kpi{color:var(--blue)}.hl .note{color:var(--ink2)}
+footer{background:#eef3f9;color:var(--ink2);border-top:1px solid var(--line)}footer a{color:var(--blue)}footer b{color:var(--ink)!important}
+.band{background:transparent}
+.fill,.tl .used{background:var(--grad)}
 </style>
 
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -274,6 +325,8 @@ tr.sel td{background:var(--emsoft)}
 <h1>What are you using AI to <em>accomplish?</em></h1>
 <p class="lede">Describe the job in plain words. We estimate the electricity, carbon, water and cost of getting it done, say how sure we are about where it runs, and suggest a leaner model. Your text stays in your browser.</p>
 <div class="askbox">
+<div class="modes" role="tablist" aria-label="What do you want to do"><button type="button" role="tab" id="tab-plan" aria-selected="true">Plan a task</button><button type="button" role="tab" id="tab-used" aria-selected="false">Calculate what I already used</button></div>
+<div id="m-plan">
 <label for="a-task" class="sr">Your task</label>
 <textarea id="a-task" rows="3" maxlength="4000" placeholder="e.g. Summarize a 40-page sustainability report"></textarea>
 <div class="chips" id="a-ex" aria-label="Example tasks"></div>
@@ -295,6 +348,51 @@ tr.sel td{background:var(--emsoft)}
 <button class="btn btn-em" id="a-go" type="button">Estimate my AI task</button>
 <button class="btn btn-line" id="a-best" type="button">Find the best model</button>
 <button class="btn btn-line" id="a-run" type="button">Run and track my task</button>
+</div>
+</div>
+<div id="m-used" hidden>
+<p class="note" style="margin-top:0">Tell us which AI you used and how much. We work out the electricity, carbon, water and cost for that work. Everything is calculated in your browser; files are read on your device and never uploaded.</p>
+<div class="adv-grid">
+<div><label for="u-model">Model you used</label><select id="u-model"></select></div>
+<div id="u-cw" hidden><label for="u-cname">Model name</label><input id="u-cname" type="text" maxlength="80" placeholder="e.g. our fine-tuned Llama"></div>
+<div id="u-cs" hidden><label for="u-csize">Size (billions of parameters)</label><input id="u-csize" type="number" min="0.1" max="5000" step="0.1" placeholder="e.g. 70"></div>
+<div id="u-cpi" hidden><label for="u-cpin">Price per 1M input tokens ($)</label><input id="u-cpin" type="number" min="0" step="0.01" placeholder="optional"></div>
+<div id="u-cpo" hidden><label for="u-cpout">Price per 1M output tokens ($)</label><input id="u-cpout" type="number" min="0" step="0.01" placeholder="optional"></div>
+<div><label for="u-path">How you reached it</label><select id="u-path"></select></div>
+<div id="u-regwrap"><label for="u-reg">Region</label><select id="u-reg"></select></div>
+<div><label for="u-task">Kind of work</label><select id="u-task"></select></div>
+</div>
+<fieldset class="seg" id="u-how"><legend>What do you know about your usage?</legend>
+<label><input type="radio" name="u-how" value="tokens" checked> Tokens</label>
+<label><input type="radio" name="u-how" value="spend"> Money spent</label>
+<label><input type="radio" name="u-how" value="credits"> Credits</label>
+<label><input type="radio" name="u-how" value="text"> Text I sent</label>
+<label><input type="radio" name="u-how" value="file"> Upload a file</label>
+</fieldset>
+<div class="uhow adv-grid" data-how="tokens">
+<div><label for="u-in">Input tokens (total)</label><input id="u-in" type="number" min="0" step="1" placeholder="e.g. 120000"></div>
+<div><label for="u-out">Output tokens (total)</label><input id="u-out" type="number" min="0" step="1" placeholder="e.g. 40000"></div>
+<div><label for="u-req">Number of requests</label><input id="u-req" type="number" min="1" step="1" value="1"></div>
+</div>
+<div class="uhow adv-grid" data-how="spend" hidden>
+<div><label for="u-usd">Amount spent ($)</label><input id="u-usd" type="number" min="0" step="0.01" placeholder="e.g. 250"></div>
+<div><label for="u-req2">Number of requests (if known)</label><input id="u-req2" type="number" min="1" step="1" placeholder="optional"></div>
+</div>
+<div class="uhow adv-grid" data-how="credits" hidden>
+<div><label for="u-cred">Credits used</label><input id="u-cred" type="number" min="0" step="1" placeholder="e.g. 5000"></div>
+<div><label for="u-cpc">Dollars per credit</label><input id="u-cpc" type="number" min="0" step="0.0001" placeholder="e.g. 0.01"></div>
+<div><label for="u-req3">Number of requests (if known)</label><input id="u-req3" type="number" min="1" step="1" placeholder="optional"></div>
+</div>
+<div class="uhow" data-how="text" hidden>
+<label for="u-ptext">What you sent to the AI</label><textarea id="u-ptext" rows="3" class="lt" placeholder="Paste your prompt (never stored)"></textarea>
+<label for="u-rtext">What it answered (optional)</label><textarea id="u-rtext" rows="2" class="lt" placeholder="Paste the answer to count its length"></textarea>
+</div>
+<div class="uhow" data-how="file" hidden>
+<label for="u-file">Usage export (CSV) or the document you gave the AI (.txt, .md, .csv, .json, .html, .pdf)</label>
+<input id="u-file" type="file" accept=".csv,.txt,.md,.json,.html,.htm,.pdf,text/*,application/pdf">
+<p class="note" id="u-finfo">A usage export with columns such as model, input/prompt tokens and output/completion tokens is read row by row. Any other file is counted as input text.</p>
+</div>
+<div class="ctas a-acts"><button class="btn btn-em" id="u-go" type="button">Calculate my footprint</button></div>
 </div>
 </div></div>
 </div>
@@ -525,7 +623,7 @@ tr.sel td{background:var(--emsoft)}
 </div></div></section>
 </main>
 
-<footer class="band"><div class="wrap"><p><b style="color:#f3faf6">ComputeCarbon AI</b> · a Duke Master of Environmental Management project prototype. Prices checked <span id="ft-date"></span>. Energy figures are ▲ modeled estimates for decision support, not audited reporting. Data: EcoLogits, CodeCarbon, Google Cloud, official provider pricing pages.</p><p style="font-size:13px;color:#7f918a">The animated network is a stylized illustration: green dots represent cleaner grids, amber dots higher-carbon grids.</p></div></footer>
+<footer class="band"><div class="wrap"><p><b style="color:#f3faf6">ComputeCarbon AI</b> · a Duke Master of Environmental Management project prototype. Prices checked <span id="ft-date"></span>. Energy figures are ▲ modeled estimates for decision support, not audited reporting. Data: EcoLogits, CodeCarbon, Google Cloud, official provider pricing pages.</p><p style="font-size:13px;color:#7f918a">The animated network is a stylized illustration: teal and blue dots are decorative.</p></div></footer>
 
 <script id="data" type="application/json">__DATA__</script>
 <script>
@@ -742,11 +840,11 @@ function build(){
   N.forEach((a,i) => { N.map((b,j) => [j, Math.hypot(a.x-b.x, a.y-b.y)]).filter(([j]) => j !== i).sort((p,q) => p[1]-q[1]).slice(0,2).forEach(([j]) => { if (i < j || !E.some(e => e[0]===j && e[1]===i)) E.push([i,j]); }); });
   P = Array.from({length: Math.round(E.length*1.2)}, (_,k) => ({e: k % E.length, t: rnd(), s: .0015 + rnd()*.004}));
 }
-function col(c, a){ return c < .6 ? `rgba(52,211,153,${a})` : `rgba(251,191,36,${a})`; }
+function col(c, a){ return c < .6 ? `rgba(13,148,136,${a*.8})` : `rgba(0,114,178,${a*.8})`; }
 function frame(ts){
   cx.clearRect(0,0,W,H);
   cx.lineWidth = 1;
-  for (const [i,j] of E){ const a = N[i], b = N[j]; cx.strokeStyle = 'rgba(110,231,183,.12)'; cx.beginPath(); cx.moveTo(a.x,a.y); cx.lineTo(b.x,b.y); cx.stroke(); }
+  for (const [i,j] of E){ const a = N[i], b = N[j]; cx.strokeStyle = 'rgba(0,114,178,.12)'; cx.beginPath(); cx.moveTo(a.x,a.y); cx.lineTo(b.x,b.y); cx.stroke(); }
   for (const p of P){ const [i,j] = E[p.e], a = N[i], b = N[j]; if (!reduce) p.t = (p.t + p.s) % 1; const x = a.x + (b.x-a.x)*p.t, y = a.y + (b.y-a.y)*p.t; cx.fillStyle = col(a.c, .9); cx.beginPath(); cx.arc(x, y, 1.6, 0, 6.28); cx.fill(); }
   for (const a of N){ const pulse = reduce ? 0 : (Math.sin(ts/900 + a.ph)+1)/2; cx.fillStyle = col(a.c, .10 + .12*pulse); cx.beginPath(); cx.arc(a.x, a.y, a.r*4 + pulse*4, 0, 6.28); cx.fill(); cx.fillStyle = col(a.c, .95); cx.beginPath(); cx.arc(a.x, a.y, a.r, 0, 6.28); cx.fill(); }
   if (!reduce && !document.hidden) raf = requestAnimationFrame(frame);
@@ -860,8 +958,8 @@ function compute(spec, mid, path, reg, retry){
   const w = P.wue; let ow = null;
   if (w && w.status === 'reported'){ const r = w.range || [w.value, w.value]; ow = [it[0]*r[0], it[1]*(r[0]+r[1])/2, it[2]*r[1]]; }
   const gw = P.gen != null ? fac.map(x => x*P.gen) : null;
-  const price = (i, o) => m.hosting === 'local' ? null : (i*m.price_in + o*m.price_out)/1e6;
-  const cost = m.hosting === 'local' ? [fac[0]*ELEC, fac[1]*ELEC, fac[2]*ELEC] : [price(spec.inp.l, spec.out.l)*k, price(spec.inp.c, spec.out.c)*k, price(spec.inp.h, spec.out.h)*k];
+  const price = (i, o) => m.hosting === 'local' || m.price_in == null || m.price_out == null ? null : (i*m.price_in + o*m.price_out)/1e6;
+  const cost = m.hosting === 'local' ? [fac[0]*ELEC, fac[1]*ELEC, fac[2]*ELEC] : [[spec.inp.l, spec.inp.c, spec.inp.h].map((x, j) => { const v = price(x, [spec.out.l, spec.out.c, spec.out.h][j]); return v == null ? null : v*k; })].flat();
   return {m, a, d, P, it, fac, co2, ow, gw, cost, emb:[L.emb*k, C.emb*k, H.emb*k], k, per:[L, C, H], path, reg};
 }
 const LV = {L1:['●','Verified region'], L2:['◆','Region-constrained'], L3:['▲','Candidate regions'], L4:['?','Unknown location']};
@@ -914,7 +1012,7 @@ function renderEstimate(spec, R){
   const perReq = `${spec.n.toLocaleString()} task${spec.n>1?'s':''}${R.k !== spec.n ? ` × ${(R.k/spec.n).toFixed(2)} attempts` : ''}`;
   const h = [];
   h.push(`<div class="a-head"><div><span class="eyebrow"><i></i>Your estimate</span><h2>${esc(spec.typ.label)} with ${esc(m.label)}</h2>
-  <p class="note">Read as <b>${esc(spec.cat)}</b> (${esc(spec.why)}). ${esc(perReq)} (${esc(spec.nwhy)}). Answer ${spec.out.l.toLocaleString()}–${spec.out.h.toLocaleString()} tokens, input ${spec.inp.l.toLocaleString()}–${spec.inp.h.toLocaleString()} tokens. Analysis ran in your browser with simple rules: no AI model was called to read your task.</p></div>
+  <p class="note">Read as <b>${esc(spec.cat)}</b> (${esc(spec.why)}). ${esc(perReq)} (${esc(spec.nwhy)}). Answer ${spec.out.l.toLocaleString()}–${spec.out.h.toLocaleString()} tokens, input ${spec.inp.l.toLocaleString()}–${spec.inp.h.toLocaleString()} tokens per task (${esc(spec.out.basis)}). Analysis ran in your browser with simple rules: no AI model was called to read your task.</p></div>
   <div class="a-loc">${loc}<p>${esc(d.label)}${P.status ? `<br><b>${esc(P.status)}</b>` : ''}</p></div></div>`);
   const SRC = LL.sources, path = R.path;
   const pueSrc = path.startsWith('bedrock') ? [SRC.aws.publisher + ' sustainability report', SRC.aws.url, 'official']
@@ -938,7 +1036,7 @@ function renderEstimate(spec, R){
   h.push(card('🌊', 'Water from making the electricity', R.gw ? r3(R.gw, L_) : 'Unknown', R.gw ? 'modeled' : 'unavailable',
     `<p>Facility electricity × ${P.gen != null ? P.gen.toFixed(2) : '?'} L/kWh, the water used by power plants on this grid (EcoLogits electricity-mix factor). Kept separate from data-center water and not added to it.</p>`, null, [['Water per kWh at power plants', 'EcoLogits country electricity mix', 'https://ecologits.ai/', 'estimate'], ['Electricity', 'The Electricity card', null, 'estimate']]));
   h.push(card('$', 'Cost', r3(R.cost, usd), m.hosting === 'local' ? 'assumed' : (m.price_status || 'provider-reported'),
-    m.hosting === 'local' ? `<p>Your electricity at an assumed $${ELEC}/kWh.</p>` : `<p>(input tokens × $${m.price_in} + output tokens × $${m.price_out}) per million, × ${esc(perReq)}. Prices from the official page, checked ${esc(D.prices_checked)}.</p>`, null, m.hosting === 'local' ? [['Electricity price', 'Assumed $' + ELEC + '/kWh', null, 'estimate']] : [['Price per token', m.provider + ' pricing page, checked ' + D.prices_checked, m.price_source, m.price_status === 'assumed' ? 'estimate' : 'official'], taskSrc]));
+    m.hosting === 'local' ? `<p>Your electricity at an assumed $${ELEC}/kWh.</p>` : `<p>(input tokens × $${m.price_in} + output tokens × $${m.price_out}) per million, × ${esc(perReq)}. Prices from the official page, checked ${esc(D.prices_checked)}.</p>`, null, m.hosting === 'local' ? [['Electricity price', 'Assumed $' + ELEC + '/kWh', null, 'estimate']] : m.custom ? [['Price per token', m.price_in == null ? 'Not entered' : 'Prices you entered', null, m.price_in == null ? 'unknown' : 'input'], taskSrc] : [['Price per token', m.provider + ' pricing page, checked ' + D.prices_checked, m.price_source, m.price_status === 'assumed' ? 'estimate' : 'official'], taskSrc]));
   h.push(card(lv[0], 'Where it runs', esc(P.level) + ' · ' + esc(lv[1]), null,
     `<p>${esc(d.text)}.</p><p>${esc(d.note)}</p><p>Grids considered: ${esc(regs)}.</p>${d.doc ? `<p><a href="${esc(d.doc)}" target="_blank" rel="noopener">Provider documentation</a></p>` : ''}<p>We never guess a location from your own location, IP address, DNS, response time or traceroute, and we never name a specific building.</p>`, null, [locSrc, ...(P.pending ? [['Region proof', 'AWS CloudTrail record (after the task runs)', 'https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.html', 'unknown']] : [])]));
   h.push('</div>');
@@ -1014,6 +1112,159 @@ $('#a-out-wrap').addEventListener('click', e => {
   else if (id === 'a-logcsv'){ const log = LS.get('alog', []); if (log.length) dl('computecarbon-log.csv', toCSV(log), 'text/csv'); }
   else if (id === 'a-logclr'){ LS.set('alog', []); go('run'); }
 });
+// ---- "Calculate what I already used": your model, your usage (tokens, spend, credits, text or a file)
+const modeSet = used => { $('#tab-plan').setAttribute('aria-selected', !used); $('#tab-used').setAttribute('aria-selected', used); $('#m-plan').hidden = used; $('#m-used').hidden = !used; LS.set('mode', used ? 'used' : 'plan'); };
+$('#tab-plan').addEventListener('click', () => modeSet(false));
+$('#tab-used').addEventListener('click', () => modeSet(true));
+const US = Object.assign({model: AS.model, path: 'default-global', reg: 'us-east-1', task: 'research', how: 'tokens'}, LS.get('used', {}));
+$('#u-model').innerHTML = opt(M, US.model) + `<option value="__custom"${US.model==='__custom'?' selected':''}>Another model (enter its size)</option>`;
+$('#u-task').innerHTML = opt(T, US.task);
+function uPaths(){
+  const custom = US.model === '__custom';
+  ['#u-cw','#u-cs','#u-cpi','#u-cpo'].forEach(id => $(id).hidden = !custom);
+  const ps = custom ? Object.keys(LL.deployments) : pathsFor(M.find(x => x.id === US.model));
+  if (!ps.includes(US.path)) US.path = ps[0];
+  $('#u-path').innerHTML = ps.map(p => `<option value="${esc(p)}"${p===US.path?' selected':''}>${esc(LL.deployments[p].label)}</option>`).join('');
+  const d = LL.deployments[US.path];
+  $('#u-regwrap').style.display = d.needs ? '' : 'none';
+  if (d.needs){
+    const list = d.needs === 'region' ? LL.aws.map(([c, n]) => [c, `${c} · ${n}`]) : LL.zones.map(([z]) => [z, z]);
+    if (!list.some(([v]) => v === US.reg)) US.reg = list[0][0];
+    $('#u-reg').innerHTML = list.map(([v, l]) => `<option value="${esc(v)}"${v===US.reg?' selected':''}>${esc(l)}</option>`).join('');
+  }
+}
+const uSave = () => LS.set('used', {model: US.model, path: US.path, reg: US.reg, task: US.task, how: US.how});
+$('#u-model').addEventListener('change', e => { US.model = e.target.value; uPaths(); uSave(); });
+$('#u-path').addEventListener('change', e => { US.path = e.target.value; uPaths(); uSave(); });
+$('#u-reg').addEventListener('change', e => { US.reg = e.target.value; uSave(); });
+$('#u-task').addEventListener('change', e => { US.task = e.target.value; uSave(); });
+function uHow(v){ US.how = v; document.querySelectorAll('.uhow').forEach(el => el.hidden = el.dataset.how !== v); const r = document.querySelector(`input[name=u-how][value=${v}]`); if (r) r.checked = true; uSave(); }
+$('#u-how').addEventListener('change', e => { if (e.target.name === 'u-how') uHow(e.target.value); });
+uPaths(); uHow(US.how); if (LS.get('mode', 'plan') === 'used') modeSet(true);
+
+function customModel(){
+  const size = +$('#u-csize').value;
+  if (!size) return null;
+  const pin = $('#u-cpin').value === '' ? null : +$('#u-cpin').value, pout = $('#u-cpout').value === '' ? null : +$('#u-cpout').value;
+  return {m: {id: 'custom', label: ($('#u-cname').value.trim() || 'Your model') + ` (${size} B, size you entered)`, provider: 'Your model', hosting: 'api', price_in: pin, price_out: pout, price_status: 'assumed', price_source: null, custom: true},
+          a: {active: [size, size], total: [size, size], tps: null, ttft: null}};
+}
+const modelFor = () => US.model === '__custom' ? customModel() : {m: M.find(x => x.id === US.model), a: D.arch[US.model]};
+const tri = v => ({l: v, c: v, h: v});
+function usageSpec(task, inTot, outTot, n, basis, unc){
+  const typ = T.find(t => t.id === task); n = Math.max(1, Math.round(n || 1));
+  const per = x => ({l: Math.round(x.l / n), c: Math.round(x.c / n), h: Math.round(x.h / n)});
+  return {cat: task, why: 'you chose this kind of work', typ, inp: {...per(inTot), basis}, out: {...per(outTot), basis}, n, nwhy: n > 1 ? 'you entered it' : 'one request (enter more if you know it)', unc: unc || []};
+}
+function fromSpend(usd, mm, task, n){
+  const typ = T.find(t => t.id === task), r = typ.in_tokens / typ.out_tokens, pin = mm.m.price_in, pout = mm.m.price_out;
+  if (pin == null || pout == null) return {err: 'This model has no price, so money spent cannot be turned into tokens. Enter tokens, or add prices for your model.'};
+  const out = k => usd * 1e6 / (k*r*pin + pout);
+  const o = {l: out(2), c: out(1), h: out(.5)}, i = {l: o.l*2*r, c: o.c*r, h: o.h*.5*r};
+  return {spec: usageSpec(task, i, o, n, `worked back from $${usd} at list price, assuming the input:output mix typical of “${typ.label}” (0.5x–2x)`,
+    ['Spend was converted to tokens with list prices and a typical input:output mix (assumed). Discounts, cached input or batch pricing would mean more tokens than shown.'])};
+}
+function pdfPages(text){ const m = text.match(/\/Type\s*\/Page(?!s)/g); return m ? m.length : 0; }
+function parseCSV(t){
+  const rows = []; let row = [], f = '', q = false;
+  for (let i = 0; i < t.length; i++){ const c = t[i];
+    if (q){ if (c === '"'){ if (t[i+1] === '"'){ f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true; else if (c === ','){ row.push(f); f = ''; } else if (c === '\n' || c === '\r'){ if (c === '\r' && t[i+1] === '\n') i++; row.push(f); rows.push(row); row = []; f = ''; } else f += c; }
+  if (f || row.length){ row.push(f); rows.push(row); }
+  return rows.filter(r => r.some(x => x.trim()));
+}
+function usageExport(rows){
+  const h = rows[0].map(x => x.trim().toLowerCase());
+  const find = re => h.findIndex(x => re.test(x));
+  const ci = {model: find(/model/), inp: find(/(input|prompt|context).*tok|n_context/), out: find(/(output|completion|generated).*tok|n_generated/), req: find(/request|^count$|num_/), cost: find(/cost|spend|amount|usd/)};
+  if (ci.inp < 0 && ci.out < 0) return null;
+  const agg = {};
+  for (const r of rows.slice(1)){
+    const name = ci.model >= 0 ? (r[ci.model] || '').trim() : '(all)';
+    const g = agg[name] || (agg[name] = {inp: 0, out: 0, req: 0, cost: 0, rows: 0});
+    const num = i => i >= 0 ? (+String(r[i]).replace(/[$,]/g, '') || 0) : 0;
+    g.inp += num(ci.inp); g.out += num(ci.out); g.req += ci.req >= 0 ? num(ci.req) : 1; g.cost += num(ci.cost); g.rows++;
+  }
+  return agg;
+}
+const norm = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+function matchModel(name){ const n = norm(name); return M.find(m => n.includes(norm(m.id)) || norm(m.label).split('-').filter(Boolean).every(p => n.includes(p))); }
+let FILE = null;
+$('#u-file').addEventListener('change', async e => {
+  const f = e.target.files[0]; FILE = null; if (!f) return;
+  if (f.size > 25e6){ $('#u-finfo').textContent = 'That file is over 25 MB; please use a smaller export.'; return; }
+  const isPdf = /\.pdf$/i.test(f.name) || f.type === 'application/pdf';
+  const text = isPdf ? new TextDecoder('latin1').decode(await f.arrayBuffer()) : await f.text();
+  if (isPdf){ const p = pdfPages(text); FILE = {kind: 'pdf', pages: p, name: f.name}; $('#u-finfo').textContent = p ? `${f.name}: ${p} pages found. Input estimated at ${RU.tokens_per_page} tokens per page (assumed).` : `${f.name}: could not count pages. Paste the text instead.`; return; }
+  if (/\.csv$/i.test(f.name)){ const agg = usageExport(parseCSV(text)); if (agg){ FILE = {kind: 'export', agg, name: f.name}; $('#u-finfo').textContent = `${f.name}: usage export with ${Object.keys(agg).length} model(s) read. Press Calculate.`; return; } }
+  FILE = {kind: 'text', tokens: tok(text), name: f.name};
+  $('#u-finfo').textContent = `${f.name}: about ${FILE.tokens.toLocaleString()} tokens of input text (characters ÷ 4 or words × 1.3).`;
+});
+function uFail(msg){ const out = $('#a-out-wrap'); out.innerHTML = `<span class="eyebrow"><i></i>Your usage</span><h2>We need a little more</h2><p>${esc(msg)}</p>`; $('#a-outband').style.display = ''; out.closest('.band').scrollIntoView({behavior: 'auto'}); }
+function computeWith(spec, mm, path, reg){
+  const saveM = mm.m, id = '__u';
+  D.arch[id] = mm.a; M.push({...saveM, id});
+  try { const R = compute(spec, id, path, reg, 0); R.m = saveM; return R; } finally { M.pop(); delete D.arch[id]; }
+}
+function uGo(){
+  const mm = modelFor();
+  if (!mm) return uFail('Enter the size of your model in billions of parameters (check its model card). If you do not know it, pick the closest model from the list instead.');
+  const task = US.task, how = US.how, typ = T.find(t => t.id === task);
+  let spec = null;
+  if (how === 'tokens'){
+    const i = +$('#u-in').value || 0, o = +$('#u-out').value || 0;
+    if (!o) return uFail('Enter the output tokens (the answer length). It is the main driver of energy.');
+    spec = usageSpec(task, tri(i), tri(o), +$('#u-req').value || 1, 'you entered it');
+  } else if (how === 'spend' || how === 'credits'){
+    const usd = how === 'spend' ? +$('#u-usd').value : (+$('#u-cred').value) * (+$('#u-cpc').value);
+    if (!usd) return uFail(how === 'spend' ? 'Enter how much you spent.' : 'Enter the credits used and what one credit costs in dollars (check your plan or invoice).');
+    const r = fromSpend(usd, mm, task, +$(how === 'spend' ? '#u-req2' : '#u-req3').value || 1);
+    if (r.err) return uFail(r.err);
+    spec = r.spec;
+  } else if (how === 'text'){
+    const p = $('#u-ptext').value, a = $('#u-rtext').value;
+    if (!p.trim()) return uFail('Paste what you sent to the AI.');
+    const o = a.trim() ? tok(a) : typ.out_tokens;
+    spec = usageSpec(task, tri(tok(p)), a.trim() ? tri(o) : {l: o*.5, c: o, h: o*2}, 1, a.trim() ? 'counted from the text you pasted' : 'input counted; answer length typical for this work (assumed)');
+  } else {
+    if (!FILE) return uFail('Choose a file first.');
+    if (FILE.kind === 'export') return renderExport(FILE, mm);
+    const i = FILE.kind === 'pdf' ? FILE.pages * RU.tokens_per_page : FILE.tokens, o = typ.out_tokens;
+    if (!i) return uFail('We could not read any text from that file. Paste the text instead.');
+    spec = usageSpec(task, FILE.kind === 'pdf' ? {l: i*.6, c: i, h: i*1.5} : tri(i), {l: o*.5, c: o, h: o*2}, 1, FILE.kind === 'pdf' ? `${FILE.pages} pages × ${RU.tokens_per_page} tokens (assumed)` : 'counted from your file', ['Answer length is typical for this kind of work (assumed).']);
+  }
+  spec.inp.basis = spec.inp.basis || spec.out.basis;
+  const R = computeWith(spec, mm, US.path, US.reg);
+  LAST = {spec, R};
+  const out = $('#a-out-wrap');
+  out.innerHTML = renderEstimate(spec, R).replace('Your estimate', 'Your actual usage');
+  $('#a-outband').style.display = '';
+  out.closest('.band').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+}
+function renderExport(F, fallback){
+  const rows = [], tot = {fac: [0,0,0], co2: [0,0,0], gw: [0,0,0], cost: [0,0,0]};
+  for (const [name, g] of Object.entries(F.agg)){
+    if (!g.out && !g.inp) continue;
+    const hit = matchModel(name), mm = hit ? {m: hit, a: D.arch[hit.id]} : fallback;
+    const path = hit ? pathsFor(hit)[0] : US.path;
+    const spec = usageSpec(US.task, tri(g.inp), tri(g.out), g.req || 1, 'from your usage export');
+    const R = computeWith(spec, mm, path, US.reg);
+    for (const k of ['fac','co2']) R[k].forEach((v, i) => tot[k][i] += v || 0);
+    R.cost.forEach((v, i) => tot.cost[i] += g.cost ? g.cost : (v || 0));
+    (R.gw || [0,0,0]).forEach((v, i) => tot.gw[i] += v);
+    rows.push({name, hit, mm, g, R});
+  }
+  if (!rows.length) return uFail('The export had no token counts we could read.');
+  const out = $('#a-out-wrap');
+  out.innerHTML = `<span class="eyebrow"><i></i>Your usage export</span><h2>${esc(F.name)}</h2>
+  <div class="ecards">${[['⚡','Electricity', r3(tot.fac, wh)],['☁','Carbon (location-based)', r3(tot.co2, gC) + ' CO2e'],['🌊','Water from making the electricity', r3(tot.gw, L_)],['$','Cost', r3(tot.cost, usd)]].map(([i,t,v]) => `<article class="ecard"><div class="eh"><span class="ei" aria-hidden="true">${i}</span><h3>${esc(t)}</h3>${i === '$' ? '' : tag('modeled')}</div><div class="ev mono">${v}</div></article>`).join('')}</div>
+  <div class="scroll" style="margin-top:16px"><table class="stack"><thead><tr><th>Model in your file</th><th>Counted as</th><th class="num">Requests</th><th class="num">Input / output tokens</th><th class="num">Electricity</th><th class="num">CO2e</th><th class="num">Cost (yours)</th><th>Location</th></tr></thead><tbody>${rows.map(({name, hit, mm, g, R}) => `<tr><td><b>${esc(name)}</b></td><td>${hit ? esc(hit.label) : `<span class="st">■ ${esc(mm.m.label)} (stand-in: not in our list)</span>`}</td><td class="num">${g.req.toLocaleString()}</td><td class="num">${g.inp.toLocaleString()} / ${g.out.toLocaleString()}</td><td class="num">${r3(R.fac, wh)}</td><td class="num">${r3(R.co2, gC)}</td><td class="num">${g.cost ? usd(g.cost) : r3(R.cost, usd)}</td><td>${LV[R.P.level][0]} ${esc(R.P.level)}</td></tr>`).join('')}</tbody></table></div>
+  ${srcList([['Token counts', 'Your usage export (read on your device)', null, 'input'], ['Energy per word', 'EcoLogits open method (model size estimated)', 'https://ecologits.ai/', 'estimate'], ['Grid carbon and data-center overhead', 'EPA eGRID, EcoLogits country mixes, AWS/Google/Microsoft reports', 'https://www.epa.gov/egrid', 'official']])}
+  <p class="note">Models not in our list are counted with the model you picked above as a stand-in (■ assumed). Cost uses the amounts in your file when present, otherwise list prices. Data-center water is unknown for most provider defaults and is not counted as zero.</p>`;
+  $('#a-outband').style.display = '';
+  out.closest('.band').scrollIntoView({behavior: 'auto'});
+}
+$('#u-go').addEventListener('click', uGo);
 }
 
 // ---------- Request tracer
