@@ -11,6 +11,7 @@
 - `computecarbon/bedrock.py`: Bedrock Converse run, CloudTrail lookup and `inferenceRegion` parsing; "Processing region pending verification" until confirmed. Refuses to run without explicit charge authorization.
 - `/api/v1` endpoints: tasks/analyze, impact/estimate, models/recommend, inference/run, inference/{id}/receipt (JSON/CSV), inference/{id}/location-evidence, models, infrastructure/regions, infrastructure/efficiency, infrastructure/deployments, carbon-intensity, sources, data/freshness.
 - 34 new tests (formulas, boundaries, evidence levels, CloudTrail fixtures, interpreter, API, homepage end-to-end).
+- Every result card shows an always-visible "Where this comes from" list: each input, its source (linked) and a plain tag (◆ Official data, ▲ Estimate, ✎ From your task, ? Not published).
 - Docs: LIMITATIONS.md, VALIDATION_RESULTS.md (`scripts/validate_engine.py`), STATUS_2026-12-16.md, `.env.example`; API_SETUP, METHODOLOGY, DATA_SOURCES updated.
 
 ## 0.2.0 (2026-12-13, branch `dev`)

@@ -145,6 +145,8 @@ def test_home_ask_estimate_is_local_labeled_and_never_zero_water(browser):
     assert "50 tasks" in out and "L4" in out and "Unknown" in out
     assert page.locator(".ecard").count() == 6
     assert page.locator(".ecard details.how").count() == 6
+    assert page.locator(".ecard .src").count() == 6  # "Where this comes from" always visible
+    assert page.locator(".ecard .src").first.is_visible()
     # water: unknown is never shown as zero
     water = page.locator(".ecard").nth(2).inner_text()
     assert "Unknown" in water and "0 mL" not in water

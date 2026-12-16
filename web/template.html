@@ -242,6 +242,10 @@ table.mat td{min-width:7.5em}.mbar{display:block;height:8px;border-radius:4px;ma
 .how ol{padding-left:20px;margin:8px 0}.how li,.how p{font-size:14px;color:var(--ink2);margin:6px 0}
 tr.sel td{background:var(--emsoft)}
 @media print{nav,header,.hero,.band:not(#a-outband),footer,.ctas{display:none!important}#a-outband{display:block!important}.ecard{break-inside:avoid;box-shadow:none}}
+.src{margin-top:12px;background:var(--card2);border-radius:12px;padding:10px 12px}.src h4{margin:0 0 6px;font-size:13px;color:var(--ink3);text-transform:uppercase;letter-spacing:.04em}
+.src ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.src li{display:grid;gap:3px;font-size:14px;line-height:1.35}.src .sw{color:var(--ink2)}.src .sw b{color:var(--ink)}
+.sk{display:inline-flex;gap:5px;align-items:center;font-size:12px;font-weight:800;border:1.5px solid var(--ink3);border-radius:999px;padding:1px 8px;width:max-content}
+.sk-official{border-style:solid}.sk-estimate{border-style:dashed}.sk-unknown{border-style:dotted}.sk-input{border-style:double;border-width:3px}
 </style>
 
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -894,8 +898,11 @@ function specNow(){
   const text = $('#a-task').value.trim() || 'Research a topic';
   return interpret(text, {n: +AS.n || null, outTok: +AS.out || null, inTok: AS.inn === '' ? null : +AS.inn});
 }
-function card(icon, title, val, label, how, extra){
-  return `<article class="ecard"><div class="eh"><span class="ei" aria-hidden="true">${icon}</span><h3>${esc(title)}</h3>${label ? tag(label) : ''}</div><div class="ev mono">${val}</div>${extra||''}<details class="how"><summary>How was this calculated?</summary><div>${how}</div></details></article>`;
+const KIND = {official:['◆','Official data'], estimate:['▲','Estimate'], input:['✎','From your task'], unknown:['?','Not published'], measured:['●','Measured']};
+const lnk = (t, u) => u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(t);
+function srcList(items){ return `<div class="src"><h4>Where this comes from</h4><ul>${items.map(([what, from, url, kind]) => `<li><span class="sk sk-${kind}"><b aria-hidden="true">${KIND[kind][0]}</b> ${KIND[kind][1]}</span><span class="sw"><b>${esc(what)}:</b> ${lnk(from, url)}</span></li>`).join('')}</ul></div>`; }
+function card(icon, title, val, label, how, extra, srcs){
+  return `<article class="ecard"><div class="eh"><span class="ei" aria-hidden="true">${icon}</span><h3>${esc(title)}</h3>${label ? tag(label) : ''}</div><div class="ev mono">${val}</div>${extra||''}${srcs ? srcList(srcs) : ''}<details class="how"><summary>How was this calculated?</summary><div>${how}</div></details></article>`;
 }
 let LAST = null;
 function renderEstimate(spec, R){
@@ -909,22 +916,31 @@ function renderEstimate(spec, R){
   h.push(`<div class="a-head"><div><span class="eyebrow"><i></i>Your estimate</span><h2>${esc(spec.typ.label)} with ${esc(m.label)}</h2>
   <p class="note">Read as <b>${esc(spec.cat)}</b> (${esc(spec.why)}). ${esc(perReq)} (${esc(spec.nwhy)}). Answer ${spec.out.l.toLocaleString()}–${spec.out.h.toLocaleString()} tokens, input ${spec.inp.l.toLocaleString()}–${spec.inp.h.toLocaleString()} tokens. Analysis ran in your browser with simple rules: no AI model was called to read your task.</p></div>
   <div class="a-loc">${loc}<p>${esc(d.label)}${P.status ? `<br><b>${esc(P.status)}</b>` : ''}</p></div></div>`);
+  const SRC = LL.sources, path = R.path;
+  const pueSrc = path.startsWith('bedrock') ? [SRC.aws.publisher + ' sustainability report', SRC.aws.url, 'official']
+    : path === 'vertex-regional' ? ['Google data center efficiency page', SRC.google.url, 'official']
+    : path === 'azure-regional' ? ['Microsoft data center efficiency page', SRC.microsoft.url, 'official']
+    : ['Range of the AWS, Google and Microsoft published figures (host does not publish its own)', null, 'estimate'];
+  const gridSrc = P.grid_src.length > 1 ? ['Range across US EPA eGRID 2023 states and EcoLogits country mixes', 'https://www.epa.gov/egrid', 'official'] : P.grid_src.some(x => /eGRID/.test(x)) ? ['US EPA eGRID 2023 (state average)', 'https://www.epa.gov/egrid', 'official'] : ['Country electricity mix in EcoLogits (ADEME data)', 'https://ecologits.ai/', 'official'];
+  const taskSrc = ['How long the answer is', spec.out.basis === 'you entered it' ? 'You entered it' : 'Typical length for this kind of task', null, spec.out.basis === 'you entered it' ? 'input' : 'estimate'];
+  const ecoSrc = ['Energy per word the model writes', 'EcoLogits open method (model size estimated)', 'https://ecologits.ai/', 'estimate'];
+  const locSrc = P.level === 'L4' ? ['Where it ran', 'Not disclosed by the provider', null, 'unknown'] : ['Where it ran', d.label + ' (provider documentation)', d.doc, 'official'];
   h.push('<div class="ecards">');
   h.push(card('⚡', 'Electricity', r3(R.fac, wh), 'modeled',
     `<ol><li>IT energy per task = GPU energy + server energy for writing the answer (EcoLogits 0.12 method, ${R.a.active[0]}–${R.a.active[1]} B active parameters, estimated) = ${r3(R.it.map(x=>x/R.k), wh)}.</li><li>Prefill (reading your input) is outside the EcoLogits 0.12 boundary and is <b>not added</b>, so long-input tasks are underestimated.</li><li>× data-center overhead PUE ${r3(P.pue, v=>v.toFixed(2))}, applied once. ${esc(P.pue_note||'')}</li><li>× ${esc(perReq)} = <b>${r3(R.fac, wh)}</b>.</li></ol>`,
-    `<p class="note">Central ${wh(R.fac[1])}</p>`));
+    `<p class="note">Central ${wh(R.fac[1])}</p>`, [ecoSrc, taskSrc, ['Data-center overhead (PUE)', ...pueSrc]]));
   h.push(card('☁', 'Carbon (location-based)', r3(R.co2, gC) + ' CO2e', 'modeled',
     `<ol><li>Facility electricity ${r3(R.fac, wh)} × grid ${r3(P.grid, v=>(v*1000).toFixed(0))} g CO2e/kWh.</li><li>Grid source: ${esc(P.grid_src.join('; '))}. Annual averages, not live.</li><li>Market-based figures need your supplier's factor; renewable certificates are not counted as zero.</li><li>Hardware manufacturing (embodied) is separate: ${r3(R.emb, gC)} CO2e.</li></ol>`,
-    `<p class="note">Central ${gC(R.co2[1])} · embodied, separate: ${gC(R.emb[1])}</p>`));
+    `<p class="note">Central ${gC(R.co2[1])} · embodied, separate: ${gC(R.emb[1])}</p>`, [['Electricity', 'The Electricity card', null, 'estimate'], ['Carbon per kWh on the grid', ...gridSrc], locSrc]));
   h.push(card('💧', 'Water at the data center', owTxt, owLbl,
     R.ow ? `<ol><li>IT energy ${r3(R.it, wh)} × WUE ${P.wue.range ? P.wue.range.join('–') : P.wue.value} L per IT kWh.</li><li>${esc(P.wue.note || '')}</li><li>This is water <b>${esc((P.wue.water_type||'').replace(/_/g,' '))}</b>, as the operator defines it.</li></ol>`
-         : `<p>${P.wue && P.wue.status === 'not_applicable' ? 'The operator reports no water used for cooling in this region (N/A). We show “not applicable”, not a measured zero.' : 'The operator publishes no water-use figure (WUE) we can apply here, so onsite water is unknown. It is not counted as zero.'}</p>`));
+         : `<p>${P.wue && P.wue.status === 'not_applicable' ? 'The operator reports no water used for cooling in this region (N/A). We show “not applicable”, not a measured zero.' : 'The operator publishes no water-use figure (WUE) we can apply here, so onsite water is unknown. It is not counted as zero.'}</p>`, null, R.ow ? [['Water used per kWh (WUE)', ...pueSrc.slice(0,1).map(x => x.replace(' sustainability report', ' water report')), pueSrc[1], 'official'], ['Electricity used by the servers', 'EcoLogits open method', 'https://ecologits.ai/', 'estimate']] : [['Water used per kWh (WUE)', P.wue && P.wue.status === 'not_applicable' ? 'Operator says no cooling water used here' : 'Not published for this provider or region', P.wue && P.wue.status === 'not_applicable' ? pueSrc[1] : null, P.wue && P.wue.status === 'not_applicable' ? 'official' : 'unknown']]));
   h.push(card('🌊', 'Water from making the electricity', R.gw ? r3(R.gw, L_) : 'Unknown', R.gw ? 'modeled' : 'unavailable',
-    `<p>Facility electricity × ${P.gen != null ? P.gen.toFixed(2) : '?'} L/kWh, the water used by power plants on this grid (EcoLogits electricity-mix factor). Kept separate from data-center water and not added to it.</p>`));
+    `<p>Facility electricity × ${P.gen != null ? P.gen.toFixed(2) : '?'} L/kWh, the water used by power plants on this grid (EcoLogits electricity-mix factor). Kept separate from data-center water and not added to it.</p>`, null, [['Water per kWh at power plants', 'EcoLogits country electricity mix', 'https://ecologits.ai/', 'estimate'], ['Electricity', 'The Electricity card', null, 'estimate']]));
   h.push(card('$', 'Cost', r3(R.cost, usd), m.hosting === 'local' ? 'assumed' : (m.price_status || 'provider-reported'),
-    m.hosting === 'local' ? `<p>Your electricity at an assumed $${ELEC}/kWh.</p>` : `<p>(input tokens × $${m.price_in} + output tokens × $${m.price_out}) per million, × ${esc(perReq)}. Prices from the official page, checked ${esc(D.prices_checked)}.</p>`));
+    m.hosting === 'local' ? `<p>Your electricity at an assumed $${ELEC}/kWh.</p>` : `<p>(input tokens × $${m.price_in} + output tokens × $${m.price_out}) per million, × ${esc(perReq)}. Prices from the official page, checked ${esc(D.prices_checked)}.</p>`, null, m.hosting === 'local' ? [['Electricity price', 'Assumed $' + ELEC + '/kWh', null, 'estimate']] : [['Price per token', m.provider + ' pricing page, checked ' + D.prices_checked, m.price_source, m.price_status === 'assumed' ? 'estimate' : 'official'], taskSrc]));
   h.push(card(lv[0], 'Where it runs', esc(P.level) + ' · ' + esc(lv[1]), null,
-    `<p>${esc(d.text)}.</p><p>${esc(d.note)}</p><p>Grids considered: ${esc(regs)}.</p>${d.doc ? `<p><a href="${esc(d.doc)}" target="_blank" rel="noopener">Provider documentation</a></p>` : ''}<p>We never guess a location from your own location, IP address, DNS, response time or traceroute, and we never name a specific building.</p>`));
+    `<p>${esc(d.text)}.</p><p>${esc(d.note)}</p><p>Grids considered: ${esc(regs)}.</p>${d.doc ? `<p><a href="${esc(d.doc)}" target="_blank" rel="noopener">Provider documentation</a></p>` : ''}<p>We never guess a location from your own location, IP address, DNS, response time or traceroute, and we never name a specific building.</p>`, null, [locSrc, ...(P.pending ? [['Region proof', 'AWS CloudTrail record (after the task runs)', 'https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.html', 'unknown']] : [])]));
   h.push('</div>');
   if (spec.unc.length) h.push(`<p class="note"><b>What would change this:</b> ${spec.unc.map(esc).join(' ')}</p>`);
   h.push(`<p class="note">Central values use the middle of each input range; they are not probability-weighted. PUE/WUE from ${srcs()} (data version ${esc(LL.obs_version)}). <a href="#method">Method</a></p>`);
