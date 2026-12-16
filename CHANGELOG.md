@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.3.0 (2026-12-16) Location-aware engine, Milestone 1
+### Added
+- New homepage: "What are you using AI to accomplish?" with example tasks, advanced options (model, access path, region, number of tasks, token sizes, quality, priority, retries) and three actions: Estimate my AI task, Find the best model, Run and track my task. Every result card has "How was this calculated?". Receipt download as CSV, print to PDF, and a local log (metadata only).
+- `computecarbon/task_interpreter.py`: Pydantic TaskSpec, rule-based local analyzer shared with the website (`data/task_rules.json`), tiktoken counts when text is supplied, prompt text never stored.
+- `computecarbon/calc.py`: Pint-checked formulas; PUE applied once (double application refused); onsite water only with an IT-kWh WUE; N/A and missing water never zero; generation water and embodied kept separate; market-based needs a documented factor.
+- `computecarbon/attribution.py`: evidence levels L1–L4 for 11 access paths, including Bedrock in-Region and US/EU/Global profiles, Vertex, Azure, Claude `inference_geo=us`, Mistral EU, DeepSeek.
+- `computecarbon/infra.py` + `data/infra/efficiency_observations.json`: 250 PUE/WUE observations from AWS (20 Regions, 7 geographies, 2022–2025), Google (35 campuses, 2026 Q2) and Microsoft (FY24–FY25), with value, original text, status, period, definition, source and extraction method. `scripts/import_efficiency.py` rebuilds it (and accepts AWS's official CSV).
+- `computecarbon/infra_db.py` (local SQLite, append-only triggers) and `db/migrations/001_infrastructure.sql` (Supabase Postgres + PostGIS schema with the full table set).
+- `computecarbon/bedrock.py`: Bedrock Converse run, CloudTrail lookup and `inferenceRegion` parsing; "Processing region pending verification" until confirmed. Refuses to run without explicit charge authorization.
+- `/api/v1` endpoints: tasks/analyze, impact/estimate, models/recommend, inference/run, inference/{id}/receipt (JSON/CSV), inference/{id}/location-evidence, models, infrastructure/regions, infrastructure/efficiency, infrastructure/deployments, carbon-intensity, sources, data/freshness.
+- 34 new tests (formulas, boundaries, evidence levels, CloudTrail fixtures, interpreter, API, homepage end-to-end).
+- Docs: LIMITATIONS.md, VALIDATION_RESULTS.md (`scripts/validate_engine.py`), STATUS_2026-12-16.md, `.env.example`; API_SETUP, METHODOLOGY, DATA_SOURCES updated.
+
 ## 0.2.0 (2026-12-13, branch `dev`)
 ### Added
 - Benchmark Laboratory page (`#lab`): published run of 4 open models × 30 tasks × 3 repeats, Pareto frontier, 95% confidence intervals, category matrix, run explorer, CSV/JSON download, bring-your-own-key live runner (Anthropic, OpenAI, Gemini, Mistral, DeepSeek) with spending stop and simulation mode.

@@ -39,5 +39,47 @@ data = {"bench": bench, "btasks": btasks, "arch": arch, "loc": locations(), "lan
         "monitor": monitor.run_all(write=False),
         "strategies": compare_strategies({t["id"]: 100 for t in cat["task_types"]}),
         "versions": {"ecologits": ecologits.__version__, "codecarbon": codecarbon.__version__}}
+# ---- location-aware layer (attribution + PUE/WUE evidence), precomputed so the static site needs no server
+from computecarbon import attribution, infra  # noqa: E402
+
+
+def _att(dep, region=None, zone=None):
+    a = attribution.attribute(dep, region=region, zone=zone)
+    w = a.get("wue") or {}
+    return {"level": a["level"], "status": a.get("status_text"), "pending": a["verification_pending"],
+            "pue": [a["pue"].low, a["pue"].central, a["pue"].high],
+            "pue_note": (a.get("pue_evidence") or {}).get("note"),
+            "pue_src": (a.get("pue_evidence") or {}).get("source_id"),
+            "grid": [a["grid"].low, a["grid"].central, a["grid"].high],
+            "grid_src": sorted({g["source"] for g in a["grid_evidence"] if g.get("source")}),
+            "wue": {k: w.get(k) for k in ("status", "value", "range", "water_type", "period", "scope_used", "note", "unit")} if w else None,
+            "gen": a.get("gen_water"),
+            "regions": [r.get("region_code") or r.get("grid_zone") for r in a["regions"]]}
+
+
+ZONES = ["US-VA", "US-OH", "US-OR", "US-CA", "CAN", "BRA", "DEU", "IRL", "GBR", "FRA", "SWE", "NLD", "FIN", "BEL",
+         "IND", "SGP", "AUS", "JPN", "KOR", "IDN", "ZAF", "CHN", "USA", "WOR"]
+pre = {}
+for k, d in attribution.DEPLOYMENTS.items():
+    if d["region_from"] == "user":
+        for r in infra.AWS_REGIONS:
+            pre[f"{k}|{r}"] = _att(k, region=r)
+    elif d["region_from"] == "user_zone":
+        for z in ZONES:
+            pre[f"{k}|{z}"] = _att(k, zone=z)
+    else:
+        pre[k] = _att(k)
+ll = {"rules": json.loads((ROOT / "computecarbon" / "data" / "task_rules.json").read_text()),
+      "deployments": {k: {"label": d["label"], "level": d["level"], "text": attribution.LEVELS[d["level"]], "note": d["note"],
+                          "doc": d["doc"], "verifiable": d["verifiable"],
+                          "needs": "region" if d["region_from"] == "user" else "zone" if d["region_from"] == "user_zone" else None}
+                      for k, d in attribution.DEPLOYMENTS.items()},
+      "paths": attribution.PROVIDER_PATHS, "pre": pre,
+      "aws": [[r, v[0]] for r, v in infra.AWS_REGIONS.items()],
+      "zones": [[z, infra.grid_factor(z)["kg_per_kwh"]] for z in ZONES],
+      "obs_version": infra.observations()["version"],
+      "sources": {k: {"publisher": v["publisher"], "url": v["url"]} for k, v in infra.observations()["sources"].items()}}
+data["ll"] = ll
+data["generated"] = "2026-12-16"
 (ROOT / "web" / "data.json").write_text(json.dumps(data, separators=(",", ":")))
 print("wrote web/data.json", len(json.dumps(data)) // 1024, "KB")

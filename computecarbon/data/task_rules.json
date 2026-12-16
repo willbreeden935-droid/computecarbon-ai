@@ -1,0 +1,82 @@
+{
+ "_about": "Rule-based task interpreter, shared by the Python backend and the website. Token figures per category come from catalog.json task_types (ASSUMED typical values). Ranges: low = typical x low_mult, high = typical x high_mult (assumed spread, labeled as such).",
+ "categories": [
+  [
+   "coding",
+   "```|\\b(code|function|python|javascript|typescript|java|sql|bug|debug|stack trace|regex|script|compile|unit tests?|api|refactor)\\b",
+   "mentions code"
+  ],
+  [
+   "email",
+   "\\b(e-?mails?|reply to|draft (a|an) (message|note|letter)|letters? to|write to (my|the|our)|newsletter)\\b",
+   "asks for an email or message"
+  ],
+  [
+   "summarize",
+   "\\b(summari[sz]e|summary|summaries|tl;?dr|key points|condense|shorten|meeting notes|transcripts?)\\b",
+   "asks for a summary"
+  ],
+  [
+   "spreadsheet",
+   "\\b(spreadsheets?|excel|csv|pivot|columns?|rows?|google sheets?)\\b",
+   "mentions a spreadsheet or table"
+  ],
+  [
+   "finance",
+   "\\b(revenue|profit|margin|npv|irr|cash ?flow|valuation|ebitda|invoices?|financial|forecast|budget)\\b",
+   "mentions financial terms"
+  ],
+  [
+   "environment",
+   "\\b(emissions?|carbon|co2|scope [123]|esg|sustainab\\w*|climate|energy use)\\b",
+   "mentions emissions or sustainability"
+  ],
+  [
+   "rag",
+   "\\b(according to|based on (the|this|these|our) (documents?|text|context|polic(y|ies)|files?)|in the (attached|document|policy)|knowledge base|company docs?)\\b",
+   "asks about supplied documents"
+  ],
+  [
+   "math",
+   "\\b(calculate|solve|equation|probability|prove|integral|derivative)\\b|\\d\\s*[+\\-*/x^]\\s*\\d",
+   "asks for a calculation"
+  ],
+  [
+   "research",
+   "\\b(research|compare|analy[sz]e|explain|overview|pros and cons|what are|why does|how does|report)\\b",
+   "asks for research or explanation"
+  ]
+ ],
+ "reasoning_high": "\\b(prove|step by step|plan|strategy|multi-step|reason|derive|optimi[sz]e|legal|diagnos\\w*)\\b",
+ "count": "\\b(\\d{1,6})\\s+(?:[a-z-]+\\s+){0,2}?(emails?|documents?|docs|files|tickets|reviews|contracts|invoices|pages|reports|questions|messages|rows|records|products|descriptions)\\b",
+ "pages": "\\b(\\d{1,4})[- ]?(page|pg)s?\\b",
+ "tokens_per_page": 500,
+ "image": "\\b(images?|photos?|pictures?|screenshots?|diagrams?|charts?)\\b",
+ "video": "\\b(videos?|clips?|footage)\\b",
+ "audio": "\\b(audio|podcast|recording|voice)\\b",
+ "per_item_units": [
+  "emails",
+  "documents",
+  "docs",
+  "files",
+  "tickets",
+  "reviews",
+  "contracts",
+  "invoices",
+  "reports",
+  "questions",
+  "messages",
+  "products",
+  "descriptions"
+ ],
+ "low_mult": 0.5,
+ "high_mult": 2.0,
+ "examples": [
+  "Summarize a 40-page sustainability report",
+  "Draft replies to 50 customer emails",
+  "Write and debug a Python script that cleans a CSV",
+  "Answer employee questions from our HR policy documents",
+  "Compare three suppliers' carbon disclosures",
+  "Solve a probability homework problem step by step"
+ ]
+}

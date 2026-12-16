@@ -1,0 +1,207 @@
+"""Location-aware API, version 1 (mounted at /api/v1 by computecarbon.api).
+
+Privacy: prompt and document text sent to /tasks/analyze or /inference/run are
+used in memory only.  Nothing here stores prompt text; inference records keep
+IDs, token counts, latency and region evidence.
+"""
+from __future__ import annotations
+
+import os
+from typing import Literal
+
+from fastapi import APIRouter, HTTPException, Response
+from pydantic import BaseModel, Field
+
+from . import attribution, bedrock, engine, infra
+from .estimator import catalog
+from .router import Constraints, recommend
+from .task_interpreter import TaskSpec, interpret
+
+router = APIRouter(prefix="/api/v1", tags=["v1"])
+_INFERENCES: dict[str, dict] = {}  # in-memory; Supabase inference_requests table in production
+
+
+class AnalyzeIn(BaseModel):
+    task: str = Field(..., max_length=4000, description="What are you using AI to accomplish?")
+    prompt_text: str | None = Field(None, description="Optional; counted locally, never stored")
+    document_text: str | None = None
+    requests: int | None = Field(None, ge=1, le=10_000_000)
+    output_tokens: int | None = Field(None, ge=1, le=2_000_000)
+    quality: Literal["draft", "standard", "high", "critical"] = "standard"
+    latency: Literal["batch", "normal", "interactive"] = "normal"
+
+
+class EstimateIn(BaseModel):
+    task: AnalyzeIn | None = None
+    spec: TaskSpec | None = None
+    model_id: str
+    deployment: str = "default-global"
+    region: str | None = None
+    zone: str | None = None
+    retry_rate: float = Field(0.0, ge=0, le=5)
+
+
+class RecommendIn(BaseModel):
+    task: AnalyzeIn
+    priority: Literal["balanced", "cost", "carbon", "electricity", "water", "speed"] = "balanced"
+    max_cost_usd: float | None = None
+    max_seconds: float | None = None
+    approved_providers: list[str] | None = None
+    local_only: bool = False
+
+
+class RunIn(BaseModel):
+    model: str = Field(..., description="Bedrock model ID or inference profile ID")
+    prompt: str = Field(..., max_length=100_000)
+    source_region: str = "us-east-1"
+    max_tokens: int = Field(512, ge=1, le=8192)
+    task: AnalyzeIn | None = None
+    catalog_model_id: str = Field("claude-sonnet-5-5", description="Catalog model used for the energy estimate")
+
+
+def _spec(a: AnalyzeIn) -> TaskSpec:
+    return interpret(a.task, prompt_text=a.prompt_text, document_text=a.document_text, requests=a.requests,
+                     quality=a.quality, latency=a.latency, output_tokens=a.output_tokens)
+
+
+@router.post("/tasks/analyze", response_model=TaskSpec)
+def analyze(a: AnalyzeIn):
+    return _spec(a)
+
+
+@router.post("/impact/estimate")
+def impact(e: EstimateIn):
+    if not (e.task or e.spec):
+        raise HTTPException(422, "Give either task or spec.")
+    spec = e.spec or _spec(e.task)
+    if e.deployment not in attribution.DEPLOYMENTS:
+        raise HTTPException(422, f"Unknown deployment; choose one of {sorted(attribution.DEPLOYMENTS)}")
+    try:
+        r = engine.estimate(spec, e.model_id, e.deployment, region=e.region, zone=e.zone, retry_rate=e.retry_rate)
+    except (KeyError, StopIteration, ValueError) as err:
+        raise HTTPException(422, str(err)) from err
+    return r
+
+
+# electricity and water priorities use the carbon ranking for API models because, for a
+# fixed location, energy, CO2e and water all scale with the same modeled energy.
+_PRI = {"electricity": "carbon", "water": "carbon"}
+
+
+@router.post("/models/recommend")
+def recommend_models(r: RecommendIn):
+    spec = _spec(r.task)
+    c = Constraints(quality=r.task.quality, max_cost_usd=r.max_cost_usd, max_seconds=r.max_seconds,
+                    approved_providers=r.approved_providers, local_only=r.local_only,
+                    priority=_PRI.get(r.priority, r.priority))
+    out = recommend(spec.category, c, input_tokens=spec.input_tokens.central, output_tokens=spec.output_tokens.central)
+    out["task_spec"] = spec.model_dump()
+    out["priority_note"] = ("Electricity and water rankings follow modeled energy, which for one location also orders CO2e."
+                            if r.priority in _PRI else None)
+    out["per_successful_task"] = "Expected values include escalation to a fallback model on failure."
+    out["overlap_rule"] = "When two models' ranges overlap, neither is claimed to be better on that metric."
+    return out
+
+
+@router.post("/inference/run")
+def inference_run(r: RunIn):
+    if os.environ.get("COMPUTECARBON_ALLOW_CHARGES") != "1":
+        raise HTTPException(403, "Running models costs money. The server owner must set COMPUTECARBON_ALLOW_CHARGES=1.")
+    try:
+        rec = bedrock.run(r.model, r.prompt, r.source_region, max_tokens=r.max_tokens, allow_charges=True)
+    except bedrock.NotConfigured as e:
+        raise HTTPException(503, f"Amazon Bedrock is not configured: {e}") from e
+    answer = rec.pop("output_text", "")  # returned to the caller, not stored
+    rec["catalog_model_id"] = r.catalog_model_id
+    rec["deployment"] = "bedrock-in-region" if not rec["is_profile"] else (
+        "bedrock-global-profile" if r.model.startswith("global.") else
+        "bedrock-eu-profile" if r.model.startswith("eu.") else "bedrock-us-profile")
+    _INFERENCES[rec["inference_id"]] = rec
+    return {**rec, "output_text": answer}
+
+
+def _record(inference_id: str) -> dict:
+    rec = _INFERENCES.get(inference_id)
+    if not rec:
+        raise HTTPException(404, "Unknown inference id")
+    return rec
+
+
+@router.get("/inference/{inference_id}/location-evidence")
+def location_evidence(inference_id: str):
+    rec = _record(inference_id)
+    if rec["status"] != "verified":
+        try:
+            rec = bedrock.verify(rec)
+        except bedrock.NotConfigured as e:
+            raise HTTPException(503, str(e)) from e
+        _INFERENCES[inference_id] = rec
+    return {k: rec.get(k) for k in ("inference_id", "request_id", "status", "source_region", "inference_region",
+                                    "evidence_level", "evidence_text", "cloudtrail")}
+
+
+@router.get("/inference/{inference_id}/receipt")
+def inference_receipt(inference_id: str, format: Literal["json", "csv"] = "json"):
+    rec = _record(inference_id)
+    spec = interpret("one request", requests=1, output_tokens=rec.get("output_tokens") or 1)
+    verified = rec.get("inference_region") if rec["status"] == "verified" else None
+    region = rec["source_region"] if rec["deployment"] == "bedrock-in-region" else None
+    res = engine.estimate(spec, rec["catalog_model_id"], rec["deployment"], region=region, cloudtrail_region=verified)
+    row = engine.receipt(res, rec)
+    if format == "csv":
+        return Response(engine.receipt_csv([row]), media_type="text/csv",
+                        headers={"Content-Disposition": f"attachment; filename=receipt-{inference_id}.csv"})
+    return {"receipt": row, "how_calculated": res["how_calculated"]}
+
+
+@router.get("/models")
+def models():
+    return [{k: m.get(k) for k in ("id", "label", "provider", "hosting", "price_in", "price_out", "price_status",
+                                   "last_verified", "pricing_basis")} for m in catalog()["models"]]
+
+
+@router.get("/infrastructure/regions")
+def regions():
+    return infra.regions()
+
+
+@router.get("/infrastructure/efficiency")
+def efficiency(provider: str | None = None, metric: Literal["pue", "wue"] | None = None):
+    obs = infra.observations()["observations"]
+    return [o for o in obs if (provider is None or o["provider"] == provider) and (metric is None or o["metric"] == metric)]
+
+
+@router.get("/infrastructure/deployments")
+def deployments():
+    return attribution.DEPLOYMENTS
+
+
+@router.get("/carbon-intensity")
+def carbon_intensity(zone: str):
+    g = infra.grid_factor(zone)
+    if g.get("kg_per_kwh") is None:
+        raise HTTPException(404, "No grid factor for this zone")
+    g["live"] = None
+    g["live_note"] = ("Live/hourly data needs an Electricity Maps key (ELECTRICITYMAPS_API_KEY); annual averages shown."
+                      if not os.environ.get("ELECTRICITYMAPS_API_KEY") else "Live lookup not implemented yet.")
+    return g
+
+
+@router.get("/sources")
+def sources():
+    return {"efficiency": infra.observations()["sources"],
+            "energy": {"id": "ecologits-0.12", "url": "https://ecologits.ai/", "note": "LLM inference energy method (modeled)"},
+            "grid": [{"id": "egrid2023", "url": "https://www.epa.gov/egrid"},
+                     {"id": "ecologits-mixes", "url": "https://github.com/genai-impact/ecologits"}],
+            "cloudtrail": {"url": "https://aws.amazon.com/blogs/machine-learning/unlocking-ai-flexibility-in-europe-a-guide-to-cross-region-inference-for-eu-data-processing-and-model-access/",
+                           "note": "additionalEventData.inferenceRegion shows where a cross-Region request was processed"}}
+
+
+@router.get("/data/freshness")
+def freshness():
+    obs = infra.observations()
+    c = catalog()
+    return {"efficiency_version": obs["version"],
+            "efficiency_latest_periods": sorted({f"{o['provider']}:{o['period']}" for o in obs["observations"]}),
+            "prices_checked": c.get("prices_checked"), "registry_version": c.get("registry_version"),
+            "grid": "eGRID 2023 (US states), EcoLogits 0.12 country mixes"}

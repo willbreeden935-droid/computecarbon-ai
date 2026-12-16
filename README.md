@@ -8,6 +8,11 @@ Estimate, compare and optimize the money, electricity and carbon behind **succes
 
 Project docs: AUDIT · ROADMAP · COMPETITIVE_ANALYSIS · DATA_CATALOG · MODEL_CARD · METHODOLOGY · RESEARCH_METHODOLOGY · BENCHMARK_RESULTS · API_SETUP · DEPLOYMENT · TEST_RESULTS · CHANGELOG.
 
+## Location-aware estimates (new)
+Type what you are using AI for on the homepage. You get electricity, carbon, data-center water, power-plant water and cost as low–high ranges, plus **how sure we are about where it ran**:
+● L1 verified region (Amazon Bedrock + CloudTrail) · ◆ L2 region-constrained · ▲ L3 candidate regions · ? L4 unknown.
+Official PUE/WUE from AWS, Google and Microsoft are applied once, missing water is shown as unknown (never zero), and every card explains its math. See METHODOLOGY.md, LIMITATIONS.md and VALIDATION_RESULTS.md. API: `uvicorn computecarbon.api:app` then `/docs` (endpoints under `/api/v1`).
+
 ## Install (Mac or Linux, no GPU needed)
 ```bash
 python3 -m venv .venv && source .venv/bin/activate

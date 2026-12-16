@@ -1,0 +1,28 @@
+level,name,aws_region_code,pue_2022,pue_2023,pue_2024,pue_2025,wue_2024,wue_2025
+geography,Global,,1.15,1.15,1.15,1.14,0.15,0.12
+geography,Europe,,1.11,1.11,1.11,1.11,0.04,0.05
+geography,Middle East,,1.38,1.33,1.31,1.29,—,N/A
+geography,Africa,,1.36,1.24,1.24,1.19,—,N/A
+geography,North America,,1.14,1.14,1.14,1.14,0.13,0.08
+geography,Central/South America,,—,1.18,1.17,1.14,0.23,0.09
+geography,Asia Pacific,,1.26,1.28,1.27,1.25,0.98,1.1
+region,US East (N. Virginia),us-east-1,1.16,1.15,1.15,1.15,0.12,0.06
+region,US East (Ohio),us-east-2,1.12,1.12,1.13,1.12,0.10,0.06
+region,US West (N. California),us-west-1,1.17,1.17,1.18,1.18,0.51,0.39
+region,US West (Oregon),us-west-2,1.13,1.13,1.12,1.12,0.16,0.12
+region,Africa (Cape Town),af-south-1,1.36,1.24,1.24,1.19,N/A,N/A
+region,Asia Pacific (Hyderabad),ap-south-2,—,1.50,1.46,1.43,N/A,N/A
+region,Asia Pacific (Jakarta),ap-southeast-3,1.39,1.35,1.40,1.29,2.75,2.85
+region,Asia Pacific (Melbourne),ap-southeast-4,—,—,1.07,1.07,0.02,0.06
+region,Asia Pacific (Mumbai),ap-south-1,1.43,1.44,1.42,1.40,N/A,N/A
+region,Asia Pacific (Osaka),ap-northeast-3,—,—,—,1.46,—,N/A
+region,Asia Pacific (Ningxia),cn-northwest-1,1.28,1.26,1.25,1.25,N/A,N/A
+region,Asia Pacific (Singapore),ap-southeast-1,1.33,1.30,1.32,1.30,1.68,1.57
+region,Asia Pacific (Sydney),ap-southeast-2,—,—,1.16,1.14,0.12,0.10
+region,Asia Pacific (Thailand),ap-southeast-7,—,—,—,1.38,—,N/A
+region,Asia Pacific (Tokyo),ap-northeast-1,1.30,1.32,1.27,1.25,0.91,1.22
+region,Canada (Central),ca-central-1,1.26,1.22,1.19,1.19,0.04,0.06
+region,Canada West (Calgary),ca-west-1,—,—,1.17,1.13,0.08,0.04
+region,Europe (Frankfurt),eu-central-1,1.32,1.33,1.35,1.24,0.01,0.17
+region,Europe (Ireland),eu-west-1,1.10,1.10,1.11,1.10,0.03,0.02
+region,Europe (London),eu-west-2,—,—,—,1.23,—,0.14

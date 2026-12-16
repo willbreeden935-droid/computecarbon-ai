@@ -5,6 +5,7 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
 from . import carbon, monitor
+from .api_v1 import router as v1_router
 from .estimator import catalog, estimate_call
 from .router import recommend, Constraints, compare_strategies
 from .savings import annual_savings
@@ -12,6 +13,7 @@ from .tracking import Tracker
 
 app = FastAPI(title="ComputeCarbon AI", version="0.1.0",
               description="Estimate, compare and optimize the cost, energy and emissions of completed AI tasks.")
+app.include_router(v1_router)
 tracker = Tracker("computecarbon.db")
 
 

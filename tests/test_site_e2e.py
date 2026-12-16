@@ -132,3 +132,44 @@ def test_trace_paste_prompt_sizes_request_locally(browser):
     assert page.locator("#t-pinfo").inner_text() == ""
     assert not errors, errors
     ctx.close()
+
+
+def test_home_ask_estimate_is_local_labeled_and_never_zero_water(browser):
+    ctx, page, errors = _open(browser, 1280, "home")
+    requests = []
+    page.on("request", lambda r: requests.append(r.url))
+    page.fill("#a-task", "CONFIDENTIAL: draft replies to 50 customer emails")
+    page.click("#a-go")
+    page.wait_for_timeout(400)
+    out = page.locator("#a-out-wrap").inner_text()
+    assert "50 tasks" in out and "L4" in out and "Unknown" in out
+    assert page.locator(".ecard").count() == 6
+    assert page.locator(".ecard details.how").count() == 6
+    # water: unknown is never shown as zero
+    water = page.locator(".ecard").nth(2).inner_text()
+    assert "Unknown" in water and "0 mL" not in water
+    # Bedrock in-Region with N/A water region
+    page.click("#a-adv summary")
+    page.select_option("#a-path", "bedrock-in-region")
+    page.select_option("#a-reg", "ap-south-1")
+    page.click("#a-go")
+    page.wait_for_timeout(300)
+    assert "Not applicable" in page.locator(".ecard").nth(2).inner_text()
+    assert "L2" in page.locator(".a-loc").inner_text()
+    # cross-Region profile is pending until CloudTrail
+    page.select_option("#a-path", "bedrock-us-profile")
+    page.click("#a-go")
+    page.wait_for_timeout(300)
+    assert "pending verification" in page.locator(".a-loc").inner_text()
+    with page.expect_download() as d:
+        page.click("#a-csv")
+    csv = Path(d.value.path()).read_text()
+    assert csv.startswith("created_at,") and "CONFIDENTIAL" not in csv
+    page.click("#a-best")
+    page.wait_for_timeout(300)
+    assert page.locator("#a-out-wrap table tbody tr").count() >= 2
+    assert "CONFIDENTIAL" not in (page.evaluate("JSON.stringify(localStorage)") or "")
+    assert not [u for u in requests if not u.startswith(("file:", "data:", "blob:", "https://fonts.gstatic.com/"))], requests
+    assert not [u for u in requests if "CONFIDENTIAL" in u or "customer" in u]
+    assert not errors, errors
+    ctx.close()

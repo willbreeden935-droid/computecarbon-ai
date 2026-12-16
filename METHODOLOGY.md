@@ -53,3 +53,25 @@ Compare largest-model, cheapest-model, rule-based, quality-constrained (and late
 8. embodied = latency × (GPUs/8 × 5,700 + GPUs × 273 kg) / (3 years × 64)
 
 Cross-check: Google's disclosed median Gemini Apps text prompt (May 2025): 0.24 Wh, 0.03 g CO2e, 0.26 mL, full boundary with PUE 1.09.
+
+## Location-aware engine (v1, 2026-12-16)
+Code: `computecarbon/engine.py`, `calc.py` (Pint units), `attribution.py`, `infra.py`, `task_interpreter.py`; the website runs the same formulas in the browser from precomputed data.
+
+1. **Task → TaskSpec** (Pydantic). Rule-based categories, counts ("50 emails" → 50 requests), pages × 500 tokens, typical tokens with an assumed 0.5x–2x range. No AI model reads your task; prompt text is never stored.
+2. **IT energy per request** = GPU energy (output tokens × Wh/token from the EcoLogits 0.12 regression) + server energy (latency × 1.2 kW × GPU share ÷ batch 64). This is the EcoLogits method *before* PUE. Prefill is excluded (outside the EcoLogits boundary).
+3. **Facility energy = IT energy × PUE.** PUE is applied exactly once; `calc.facility_energy` refuses energy that already includes PUE.
+4. **CO2e (location-based) = facility kWh × grid kg CO2e/kWh.** Market-based needs a documented factor; certificates are not netted to zero.
+5. **Onsite water = IT kWh × WUE**, only when the WUE is per IT kWh (both AWS and Microsoft define it that way); water type (withdrawal vs cooling/humidification) is kept. N/A → "not applicable"; missing → "unknown"; never zero.
+6. **Generation water = facility kWh × electricity-mix water factor** (EcoLogits), separate from onsite water.
+7. **Embodied CO2e** separate, never added to operational.
+8. **Uncertainty**: every value is low / central / high. Low uses the small end of the parameter range, low tokens and low PUE/grid; high the opposite; central uses the middle of each input. No probability weights are invented.
+
+### Evidence levels
+| Level | Meaning | Example | Inputs used |
+|---|---|---|---|
+| L1 verified | Region recorded for this request | Bedrock + CloudTrail `inferenceRegion` | That Region's AWS PUE/WUE (CY2025) and grid |
+| L2 region-constrained | Pinned by configuration or contract | Bedrock in-Region, Vertex/Azure regional, Claude `inference_geo=us`, Mistral EU, DeepSeek (China per privacy policy) | Region or country grid; operator PUE |
+| L3 documented candidates | One of several Regions | Bedrock us./eu./global. profiles before CloudTrail | Min–max across candidates |
+| L4 unknown | Not disclosed | Default provider APIs | Min–max across all grids in our table, world average central; hyperscaler PUE range (assumed) |
+
+PUE/WUE lookup order: exact Region → provider geography → provider global, and the scope used is printed.

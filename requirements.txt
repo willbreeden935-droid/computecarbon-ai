@@ -7,3 +7,7 @@ httpx
 litellm>=1.80
 # optional: local benchmark backend (CPU build from source takes a few minutes)
 # llama-cpp-python==0.3.16
+pydantic>=2
+pint>=0.24
+boto3>=1.34
+tiktoken>=0.7

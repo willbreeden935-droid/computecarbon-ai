@@ -26,6 +26,8 @@ Answer: *What is the least resource-intensive way to successfully complete a par
 ## Layout
 - `computecarbon/estimator.py` energy/cost per call · `carbon.py` grid + regions · `router.py` routing + explanations + strategy comparison · `savings.py` · `credits.py` credit pools, usage meters, carbon budget, chargeback · `tracking.py` task-level telemetry (SQLite, privacy-first) · `monitor.py` · `api.py` FastAPI · `__main__.py` CLI
 - `gateway.py` LiteLLM gateway (spend limit, fallbacks, retries, simulation) · `registry_sources.py` OpenRouter/Hugging Face normalizers (never mixed with official prices)
+- Location-aware engine: `task_interpreter.py` (TaskSpec) · `calc.py` (Pint formulas, PUE once, water rules) · `attribution.py` (evidence levels L1–L4) · `infra.py` + `data/infra/` (PUE/WUE observations) · `infra_db.py` + `db/migrations/` · `bedrock.py` (CloudTrail inferenceRegion) · `engine.py` (pipeline + receipts) · `api_v1.py`
+- Never turn missing or N/A water into zero; never infer location from IP/DNS/latency; CloudTrail gives a Region, not a building.
 - `benchmarks/` 30 ground-truth tasks, harness (llama.cpp/Ollama/LiteLLM backends), `results_local.json` (published run), `routing_experiment.py`
 - Work on the `dev` branch; merging to `main` deploys the live site, so ask the owner first.
 - `scripts/export_web_data.py` + `scripts/build_web.py` → `docs/index.html` (GitHub Pages site, PWA) and `web/index.html`
