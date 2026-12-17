@@ -175,13 +175,33 @@ class Ollama(Backend):
 
     def chat(self, model, prompt, seed, temperature):
         req = urllib.request.Request(f"{self.host}/api/chat", method="POST", headers={"Content-Type": "application/json"},
-                                     data=json.dumps({"model": model, "stream": False, "options": {"temperature": temperature, "seed": seed},
+                                     data=json.dumps({"model": model, "stream": False, "keep_alive": "10m",
+                                                      "options": {"temperature": temperature, "seed": seed, "num_predict": MAX_TOKENS},
+                                                      **({"think": False} if model.startswith("qwen3") else {}),
                                                       "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}]}).encode())
         with urllib.request.urlopen(req, timeout=600) as r:
             d = json.loads(r.read())
         text, think = _strip_think(d.get("message", {}).get("content", ""))
+        ns = 1e-9
         return {"text": text, "input_tokens": d.get("prompt_eval_count", 0), "output_tokens": d.get("eval_count", 0),
-                "reasoning_tokens": None, "api_cost_usd": 0.0}
+                "reasoning_tokens": None, "api_cost_usd": 0.0, "token_source": "provider-reported (Ollama counts)",
+                "load_s": (d.get("load_duration") or 0) * ns, "prefill_s": (d.get("prompt_eval_duration") or 0) * ns,
+                "decode_s": (d.get("eval_duration") or 0) * ns}
+
+    def warm(self, model):
+        """Load the model before timing so load time is not charged to the first task."""
+        self.chat(model, "Reply with OK.", seed=0, temperature=0)
+
+    def version(self, model):
+        try:
+            req = urllib.request.Request(f"{self.host}/api/show", method="POST", headers={"Content-Type": "application/json"},
+                                         data=json.dumps({"model": model}).encode())
+            with urllib.request.urlopen(req, timeout=30) as r:
+                d = json.loads(r.read())
+            det = d.get("details", {})
+            return f"{model} {det.get('parameter_size', '')} {det.get('quantization_level', '')} digest {str(d.get('digest', ''))[:12]}".strip()
+        except Exception:
+            return model
 
 
 class LiteLLMBackend(Backend):
@@ -239,6 +259,8 @@ class Meter:
 def run_one(backend: Backend, meter: Meter, model: str, task: dict, trial: int, temperature: float) -> dict:
     steps = task.get("steps") or [task["prompt"]]
     tot = {"input_tokens": 0, "output_tokens": 0, "reasoning_tokens": 0, "seconds": 0.0, "kwh": 0.0, "api_cost_usd": 0.0}
+    extra = {"kwh_gross": 0.0, "kwh_prefill": 0.0, "kwh_decode": 0.0, "prefill_s": 0.0, "decode_s": 0.0, "load_s": 0.0}
+    has = set()
     attempts, text, kwh_known = 0, "", True
     prev = ""
     for si, step in enumerate(steps):
@@ -250,6 +272,14 @@ def run_one(backend: Backend, meter: Meter, model: str, task: dict, trial: int, 
             for k in ("input_tokens", "output_tokens", "api_cost_usd"):
                 tot[k] += out.get(k) or 0
             tot["reasoning_tokens"] += out.get("reasoning_tokens") or 0
+            for k in ("prefill_s", "decode_s", "load_s"):
+                if out.get(k) is not None:
+                    extra[k] += out[k]
+                    has.add(k)
+            for k, v in (out.get("_energy") or {}).items():
+                if k in extra and v is not None:
+                    extra[k] += v
+                    has.add(k)
             tot["seconds"] += sec
             kwh = out.get("kwh_api", kwh)
             if kwh is None:
@@ -269,7 +299,8 @@ def run_one(backend: Backend, meter: Meter, model: str, task: dict, trial: int, 
             "quality": q, "ok": q >= 1.0, "retries": attempts - len(steps), "attempts": attempts,
             "input_tokens": tot["input_tokens"], "output_tokens": tot["output_tokens"], "reasoning_tokens": tot["reasoning_tokens"],
             "seconds": round(tot["seconds"], 3), "kwh": kwh, "kg_co2e": None if kwh is None else kwh * US_GRID_KG_PER_KWH,
-            "api_cost_usd": tot["api_cost_usd"],
+            "api_cost_usd": tot["api_cost_usd"], **{k: round(v, 9) for k, v in extra.items() if k in has},
+            "token_source": out.get("token_source", "provider-reported" if backend.name == "litellm" else "counted by the model's own tokenizer"),
             "electricity_cost_usd": None if kwh is None or backend.name == "litellm" else kwh * ELECTRICITY_USD_PER_KWH,
             "answer": text[:400], "timestamp": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}
 
@@ -328,11 +359,11 @@ def pareto(summary: list[dict], keys=("cost_per_success_usd", "kwh_per_success",
 
 
 def run(backend: Backend, models: list[str], trials: int, temperature: float = 0.7, tasks=None, progress=print,
-        checkpoint: Path | None = None) -> dict:
+        checkpoint: Path | None = None, meter=None) -> dict:
     """Run every model x trial x task. With a checkpoint file, each finished row is appended
     as one JSON line and rows already in the file are reused, so a stopped run can resume."""
     tasks = tasks or load_tasks()
-    meter = Meter()
+    meter = meter or Meter()
     done = {}
     if checkpoint and Path(checkpoint).exists():
         for line in Path(checkpoint).read_text().splitlines():
@@ -342,6 +373,8 @@ def run(backend: Backend, models: list[str], trials: int, temperature: float = 0
     rows = []
     try:
         for m in models:
+            if hasattr(backend, "warm"):
+                backend.warm(m)
             for k in range(trials):
                 for t in tasks:
                     r = done.get((m, k, t["id"]))
@@ -364,6 +397,7 @@ def run(backend: Backend, models: list[str], trials: int, temperature: float = 0
             "n_tasks": len(tasks), "backend": backend.name, "energy_method": meter.method,
             "grid_kg_per_kwh": US_GRID_KG_PER_KWH, "electricity_usd_per_kwh": ELECTRICITY_USD_PER_KWH,
             "max_retries": MAX_RETRIES, "max_tokens": MAX_TOKENS,
+            "meter": meter.describe() if hasattr(meter, "describe") else {"method": meter.method},
             "environment": {"cpu": platform.processor() or platform.machine(), "python": platform.python_version(),
                             "os": platform.platform(), "llama_cpp_python": llv},
             "timestamp": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}
@@ -397,6 +431,9 @@ if __name__ == "__main__":
     ap.add_argument("--out", default=str(HERE / "results.json"))
     ap.add_argument("--tasks", default=str(HERE / "tasks.jsonl"), help="JSONL task file (tasks_200.jsonl for the full benchmark)")
     ap.add_argument("--checkpoint", default=None, help="append finished rows here and resume from it")
+    ap.add_argument("--power", action="store_true", help="measure Apple Silicon power with macmon/powermetrics (see power.py)")
+    ap.add_argument("--baseline-s", type=float, default=60.0, help="idle baseline length for --power")
+    ap.add_argument("--hardware", default=None, help="JSON from scripts/hardware_profile.py to store with the results")
     a = ap.parse_args()
     task_list = [json.loads(line) for line in Path(a.tasks).read_text().splitlines() if line.strip()]
     if a.backend == "llamacpp":
@@ -407,8 +444,17 @@ if __name__ == "__main__":
     else:
         sys.path.insert(0, str(HERE.parent))
         be, models = LiteLLMBackend(), a.models
-    res = run(be, models, a.trials, a.temperature, tasks=task_list, checkpoint=Path(a.checkpoint) if a.checkpoint else None)
+    meter = None
+    if a.power:
+        sys.path.insert(0, str(HERE))
+        from power import PowerMeter
+        print(f"Measuring idle baseline for {a.baseline_s:.0f} s; keep the computer idle...")
+        meter = PowerMeter(baseline_s=a.baseline_s)
+        print(meter.method)
+    res = run(be, models, a.trials, a.temperature, tasks=task_list, checkpoint=Path(a.checkpoint) if a.checkpoint else None, meter=meter)
     res["task_file"] = Path(a.tasks).name
+    if a.hardware:
+        res["hardware"] = json.loads(Path(a.hardware).read_text())
     Path(a.out).write_text(json.dumps(res, indent=1))
     write_report(res, HERE.parent / "BENCHMARK_RESULTS_RUN.md")
     print(f"Wrote {a.out}")
