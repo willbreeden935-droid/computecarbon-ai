@@ -19,6 +19,10 @@ export interface Adapter {
   isStreaming(el: Element, root: Document): boolean;
   thinkingShown(el: Element): boolean;
   stopButtonSelector: string;
+  /** Text currently typed in the message box (read locally for the pre-send tip; never stored or sent). */
+  draftText?(doc: Document): string;
+  /** Model selected in the picker before sending. */
+  selectedModel?(doc: Document): string | null;
   /** Token usage the site itself shows for an answer, when it does (Open WebUI). */
   reportedUsage?(el: Element): { input: number; output: number } | null;
 }
@@ -48,6 +52,11 @@ export const chatgpt: Adapter = {
     return !!turn.querySelector('[data-testid*="reasoning"], [data-testid*="thinking"]') || /\bThought for\b/.test(turn.textContent || '');
   },
   stopButtonSelector: '[data-testid="stop-button"]',
+  draftText: doc => visibleText(first(doc, ['#prompt-textarea', 'form textarea']) || doc.createElement('i')) || ((first(doc, ['#prompt-textarea', 'form textarea']) as HTMLTextAreaElement | null)?.value || ''),
+  selectedModel: doc => {
+    const b = first(doc, ['[data-testid="model-switcher-dropdown-button"]']);
+    return b ? (b.getAttribute('data-model-slug') || visibleText(b).split('\n')[0].slice(0, 60) || null) : null;
+  },
 };
 
 export const claude: Adapter = {
@@ -67,6 +76,11 @@ export const claude: Adapter = {
     return !!box.querySelector('[data-testid*="thinking"]') || /\bThought (for|process)\b/i.test(box.textContent || '');
   },
   stopButtonSelector: 'button[aria-label*="Stop" i]',
+  draftText: doc => visibleText(first(doc, ['[data-testid="chat-input"]', 'div[contenteditable="true"].ProseMirror', 'fieldset div[contenteditable="true"]']) || doc.createElement('i')),
+  selectedModel: doc => {
+    const b = first(doc, ['[data-testid="model-selector-dropdown"]', 'button[aria-label*="model" i]']);
+    return b ? visibleText(b).split('\n')[0].slice(0, 60) || null : null;
+  },
 };
 
 // DukeGPT runs Open WebUI. Structure observed in a real Open WebUI 0.14 instance (run locally, not Duke's):
@@ -90,6 +104,11 @@ export const dukegpt: Adapter = {
   isStreaming: (el, doc) => !!(el.querySelector('.fade-in-token') || doc.querySelector('#message-input-container button[aria-label="Stop"]')),
   thinkingShown: el => !!el.querySelector('details[type="reasoning"], .reasoning') || /\bThought for\b/.test(el.textContent || ''),
   stopButtonSelector: '#message-input-container button[aria-label="Stop"]',
+  draftText: doc => visibleText(doc.getElementById('chat-input') || doc.createElement('i')),
+  selectedModel: doc => {
+    const b = doc.querySelector('button[aria-label^="Selected model:"]');
+    return b ? (b.getAttribute('aria-label') || '').replace(/^Selected model:\s*/, '').trim() || null : null;
+  },
   reportedUsage: el => {
     const id = el.id.replace(/^message-/, '');
     const u = el.ownerDocument.getElementById(`usage-${id}`);

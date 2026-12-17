@@ -403,3 +403,32 @@ def processing():
     """How each AI service or deployment option constrains where inference runs, as location-evidence levels."""
     d = infra.datacenters()
     return {"levels": d["levels"], "modes": d["processing"]}
+
+
+# ---------------------------------------------------------------- 2.0 phase 3: Clean Energy AI
+from . import clean_energy  # noqa: E402
+
+
+@router.get("/clean/hours")
+def clean_hours(ba: str = "DUK"):
+    """Average estimated grid intensity by local hour (last 7 days, EIA-930-based). A pattern, not a forecast."""
+    out = clean_energy.hourly_pattern(ba)
+    if out.get("status") == "unavailable":
+        raise HTTPException(404, f"No hourly data for balancing authority {ba}")
+    return out
+
+
+class SimIn(BaseModel):
+    wh_per_answer: dict
+    answers_per_day: float = Field(..., ge=0, le=1e7)
+    people: int = Field(1, ge=1, le=10_000_000)
+    days_per_year: int = Field(250, ge=1, le=366)
+    years: float = Field(1, gt=0, le=50)
+    kg_per_kwh: dict | None = None
+    ml_per_answer: dict | None = None
+
+
+@router.post("/clean/simulate")
+def clean_simulate(s: SimIn):
+    """Cumulative modeled impact with EPA equivalencies (size comparison only)."""
+    return clean_energy.simulate(**s.model_dump())

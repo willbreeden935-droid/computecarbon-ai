@@ -42,8 +42,8 @@ export async function hash(s: string): Promise<string> {
   return Array.from(new Uint8Array(d)).slice(0, 8).map(b => b.toString(16).padStart(2, '0')).join('');
 }
 
-export interface Settings { enabled: boolean; paused: boolean; minimized: boolean; disabledSites: string[]; bundleUpdates: boolean }
-export const DEFAULTS: Settings = { enabled: true, paused: false, minimized: false, disabledSites: [], bundleUpdates: true };
+export interface Settings { enabled: boolean; paused: boolean; minimized: boolean; disabledSites: string[]; bundleUpdates: boolean; tips: boolean }
+export const DEFAULTS: Settings = { enabled: true, paused: false, minimized: false, disabledSites: [], bundleUpdates: true, tips: true };
 export async function getSettings(): Promise<Settings> {
   const s = await chrome.storage.local.get('settings');
   return { ...DEFAULTS, ...(s.settings || {}) };

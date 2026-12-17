@@ -146,6 +146,10 @@ bundle["platform_location"]["dukegpt"] = {"level": 5, "note": "Duke has not publ
 bundle["token_note"]["Duke"] = "Provider-reported by DukeGPT when it shows usage for the answer; otherwise estimated from visible text."
 bundle["token_family"]["Duke"] = "o200k_base"
 
+from computecarbon import clean_energy  # noqa: E402
+
+bundle["equiv"] = clean_energy.EQUIV
+bundle["equiv_source"] = clean_energy.EPA_SOURCE
 text = json.dumps(bundle, indent=1)
 for p in (ROOT / "extension" / "src" / "data" / "bundle.json", ROOT / "docs" / "bundle" / "v1.json"):
     p.parent.mkdir(parents=True, exist_ok=True)

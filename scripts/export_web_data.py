@@ -166,8 +166,22 @@ if _mac.exists():
 _ext = ROOT / "extension" / "src" / "data" / "bundle.json"
 if _ext.exists():
     data["ext"] = json.loads(_ext.read_text())
-    _zip = ROOT / "docs" / "extension" / "computecarbon-extension-0.2.0.zip"
+    _zip = ROOT / "docs" / "extension" / "computecarbon-extension-0.3.0.zip"
     data["ext_zip"] = f"{_zip.stat().st_size / 1e6:.1f} MB" if _zip.exists() else None
+from computecarbon import clean_energy  # noqa: E402
+_e930 = ROOT / "computecarbon" / "data" / "grid" / "eia930.json"
+if _e930.exists():
+    _ec = json.loads(_e930.read_text())
+    data["clean"] = {"patterns": {ba: clean_energy.hourly_pattern(ba, _ec) for ba in _ec["hourly_last_7_days"]["operational"]},
+                     "equiv": clean_energy.EQUIV, "epa": clean_energy.EPA_SOURCE}
+    _r2 = ROOT / "benchmarks" / "results_200.json"
+    if _r2.exists():
+        _bc: dict = {}
+        for _x in json.loads(_r2.read_text())["rows"]:
+            _k = _bc.setdefault(_x["category"], {}).setdefault(_x["model"], [0, 0])
+            _k[0] += bool(_x["ok"])
+            _k[1] += 1
+        data["clean"]["bench_by_cat"] = _bc
 _dc = ROOT / "computecarbon" / "data" / "infra" / "datacenters.json"
 if _dc.exists():
     _d = json.loads(_dc.read_text())

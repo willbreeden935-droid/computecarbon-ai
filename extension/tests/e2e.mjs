@@ -58,6 +58,18 @@ check(rows.length === 1 && rows[0].model_id === 'gpt-6-2-astra' && rows[0].categ
 check(!JSON.stringify(rows).includes('PROMPT-SECRET') && !JSON.stringify(rows).includes('word word'), 'no prompt or answer text is stored');
 if (shots) { await g.evaluate(() => window.scrollTo(0, 0)); await g.screenshot({ path: `${shots}/ext-chatgpt-meter.png` }); }
 
+// pre-send tip: typed draft, read locally
+await g.click('#prompt-textarea'); await g.keyboard.type('Please draft an email to my landlord about the broken heating');
+await g.waitForTimeout(1200);
+t = await meterText(g);
+check(/Before you send/.test(t) && /GPT-6 Luna/.test(t) && /less electricity/.test(t) && /never changes your model/.test(t), 'pre-send tip suggests a lighter model for a short email');
+check(!JSON.stringify(await records()).includes('landlord about the broken'), 'draft text is not stored');
+await g.evaluate(() => { document.querySelector('computecarbon-meter').shadowRoot.getElementById('tipx').click(); });
+await g.waitForTimeout(300);
+check(!/Before you send/.test(await meterText(g)), 'tip can be dismissed');
+if (shots) await g.screenshot({ path: `${shots}/ext-tip.png` });
+await g.fill('#prompt-textarea', '');
+
 // model not shown -> assumed
 await g.evaluate(() => window.__send('summarize this', 'short answer here', { ms: 20 }));
 await g.waitForTimeout(2600);

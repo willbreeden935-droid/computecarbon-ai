@@ -1,5 +1,5 @@
 import { adapterFor, type Adapter } from '../src/adapters';
-import { addRange, classify, estimateTurn, setBundle, tokensFromText, zero, type Footprint, type Range } from '../src/engine';
+import { addRange, classify, estimateTurn, setBundle, suggest, tokensFromText, zero, type Footprint, type Range } from '../src/engine';
 import { Meter } from '../src/ui/meter';
 import type { Settings, UsageRecord } from '../src/store/db';
 
@@ -39,6 +39,20 @@ class Tracker {
     this.meter.onPause = () => this.send({ type: 'settings:set', patch: { paused: !this.settings.paused } });
     this.meter.onHideSite = () => this.send({ type: 'settings:set', patch: { disabledSites: [...this.settings.disabledSites, this.A.platform] } });
     this.meter.onOpenDashboard = () => this.send({ type: 'open:dashboard' });
+    this.meter.onDismissTip = () => { this.tipDismissed = this.convo; this.meter.update({ tip: null }); };
+  }
+
+  // ---- pre-send tip: the draft is read in this page only, classified locally, never stored or sent ----
+  private tipDismissed = '';
+  private tipTimer: number | undefined;
+  private checkDraft() {
+    clearTimeout(this.tipTimer);
+    this.tipTimer = window.setTimeout(() => {
+      if (!this.settings.tips || this.settings.paused || this.tipDismissed === this.convo || !this.A.draftText) { this.meter.update({ tip: null }); return; }
+      const msgs = this.A.assistantMessages(document);
+      const model = this.A.selectedModel?.(document) || (msgs.length ? this.A.modelShown(msgs[msgs.length - 1], document) : null);
+      this.meter.update({ tip: suggest(this.A.platform, model, this.A.draftText(document)) });
+    }, 600);
   }
 
   applySettings(s: Settings) {
@@ -59,6 +73,8 @@ class Tracker {
       if (t?.closest?.(this.A.stopButtonSelector)) for (const s of this.seen.values()) if (s.state === 'tracking') s.interrupted = true;
     }, true);
     this.interval = window.setInterval(() => this.scan(), 1000);
+    document.addEventListener('input', () => this.checkDraft(), true);
+    document.addEventListener('keyup', () => this.checkDraft(), true);
     this.refreshToday();
   }
   private stopObs = () => {};
@@ -88,7 +104,7 @@ class Tracker {
     msgs.forEach((el, i) => {
       const key = this.A.messageKey(el, i), text = this.A.answerText(el);
       let s = this.seen.get(key);
-      if (!s) { s = { state: 'tracking', text: '', lastChange: now, attempt: 1, interrupted: false }; this.seen.set(key, s); }
+      if (!s) { s = { state: 'tracking', text: '', lastChange: now, attempt: 1, interrupted: false }; this.seen.set(key, s); this.meter.update({ tip: null }); }
       if (text !== s.text) {
         if (s.state === 'preexisting' || s.state === 'done') {
           // Same slot, new text: a regenerated or edited answer (counted as a new attempt).

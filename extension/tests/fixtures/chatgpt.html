@@ -4,7 +4,7 @@
  <article data-testid="conversation-turn-1"><div data-message-author-role="user" data-message-id="u-old"><div>Old question that was already here</div></div></article>
  <article data-testid="conversation-turn-2"><div data-message-author-role="assistant" data-message-id="a-old" data-message-model-slug="gpt-6-2-sol"><div class="markdown">An old answer that must not be counted as new usage.</div></div></article>
 </main>
-<form><button type="button" id="send">Send</button></form>
+<form><button type="button" data-testid="model-switcher-dropdown-button">GPT-6.2 Astra</button><textarea id="prompt-textarea"></textarea><button type="button" id="send">Send</button></form>
 <script>
 let n = 0;
 window.__send = (prompt, answer, opts = {}) => new Promise(done => {

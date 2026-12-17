@@ -219,3 +219,35 @@ export function fmt(v: number, unit: 'Wh' | 'g' | 'mL' | 'tok'): string {
   return v >= 10000 ? `${(v / 1000).toFixed(1)}k` : `${Math.round(v)}`;
 }
 export const fmtRange = (x: Range, unit: 'Wh' | 'g' | 'mL' | 'tok') => `${fmt(x.low, unit)} – ${fmt(x.high, unit)}`;
+
+// ---------- Pre-send suggestion (Clean Energy AI) ----------
+// Shown only for simple, short requests (emails, summaries) when a clearly lighter model from the same service
+// exists. ComputeCarbon never changes the model; the person decides.
+const SIMPLE = new Set(['email', 'summarize']);
+export interface Suggestion { category: string; reason: string; current: string; alternative: string; ratio: number; note: string }
+export function suggest(platform: Platform, modelShown: string | null | undefined, draft: string): Suggestion | null {
+  const text = (draft || '').trim();
+  if (text.length < 20 || text.length > 2000) return null;
+  const c = classify(text);
+  if (!SIMPLE.has(c.category)) return null;
+  const bMid = (e: Coef) => (e.b_low + e.b_high) / 2;
+  let cur: { label: string; e: Coef } | null = null, alts: { label: string; e: Coef }[] = [];
+  if (platform === 'dukegpt') {
+    const r = resolveDuke(modelShown);
+    if (r.source !== 'page') return null;
+    cur = { label: r.model.label, e: r.model.energy_kwh };
+    alts = (BUNDLE as unknown as { duke: DukeBlock }).duke.models.map(m => ({ label: m.label, e: m.energy_kwh }));
+  } else {
+    const r = resolveModel(platform, modelShown);
+    if (r.source !== 'page') return null;  // never nudge on an assumed model
+    cur = { label: r.model.label, e: r.model.energy_kwh };
+    alts = BUNDLE.models.filter(m => m.provider === r.model.provider).map(m => ({ label: m.label, e: m.energy_kwh }));
+  }
+  const best = alts.reduce((a, m) => (bMid(m.e) < bMid(a.e) ? m : a), cur);
+  const ratio = bMid(cur.e) / bMid(best.e);
+  if (best.label === cur.label || ratio < 3) return null;
+  return {
+    category: c.category, reason: c.reason, current: cur.label, alternative: best.label, ratio,
+    note: platform === 'dukegpt' ? 'if DukeGPT offers it to you' : 'in the same app',
+  };
+}

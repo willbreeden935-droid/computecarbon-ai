@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.0 (2026-12-17) ComputeCarbon 2.0, phase 3: Clean Energy AI
+### Added
+- Extension: "Before you send" tip when a draft looks like a short email or summary and the same app has a model with at least 3x lower modeled energy per token. Read locally, never stored, never switches the model; can be dismissed or turned off. Dashboard shows an EPA equivalency next to carbon.
+- `computecarbon/clean_energy.py`: hour-of-day carbon pattern per US balancing authority (last 7 days of EIA-930-based estimates; not a forecast), EPA equivalencies, cumulative simulator. API `/api/v1/clean/hours`, `/api/v1/clean/simulate`.
+- Website Clean Energy AI page: benchmark evidence by task type, cleaner-hours chart, impact simulator with EPA comparisons.
+
 ## 0.8.0 (2026-12-17) ComputeCarbon 2.0, phase 2: data center intelligence
 ### Added
 - `computecarbon/data/infra/datacenters.json` (built by `scripts/build_datacenter_db.py`): 30 Google campuses, 24 AWS regions and 4 Microsoft geographies with latest published PUE/WUE, location-based grid factor and a GeoNames map point (the named town, never a building).

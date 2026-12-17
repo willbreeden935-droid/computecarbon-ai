@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import B from '../src/data/bundle.json';
-import { classify, estimateTurn, fmt, resolveModel, tokensFromText, type Range } from '../src/engine';
+import { classify, estimateTurn, fmt, resolveModel, suggest, tokensFromText, type Range } from '../src/engine';
 import { adapterFor } from '../src/adapters';
 
 const R = (x: number): Range => ({ low: x, central: x, high: x });
@@ -135,5 +135,30 @@ describe('DukeGPT', () => {
   });
   it('location stays level 5 (unknown)', () => {
     expect(estimateTurn({ ...base, platform: 'dukegpt', modelShown: 'gpt-4o' }).location.level).toBe(5);
+  });
+});
+
+describe('pre-send suggestion', () => {
+  it('suggests a lighter model for a short email on a large model', () => {
+    const s = suggest('chatgpt', 'gpt-6-2-astra', 'Please draft an email to my landlord about the broken heating');
+    expect(s).not.toBeNull();
+    expect(s!.category).toBe('email');
+    expect(s!.ratio).toBeGreaterThanOrEqual(3);
+    expect(s!.alternative).not.toBe(s!.current);
+  });
+  it('stays quiet for hard tasks, assumed models, and very short or long drafts', () => {
+    expect(suggest('chatgpt', 'gpt-6-2-astra', 'Prove this theorem about prime numbers and compute the integral')).toBeNull();
+    expect(suggest('chatgpt', null, 'Please draft an email to my landlord about the heating')).toBeNull();
+    expect(suggest('chatgpt', 'gpt-6-2-astra', 'email')).toBeNull();
+    expect(suggest('chatgpt', 'gpt-6-2-astra', 'draft an email ' + 'x'.repeat(3000))).toBeNull();
+  });
+  it('stays quiet when already on the lightest model', () => {
+    const s = suggest('chatgpt', 'gpt-6-2-astra', 'Please draft an email to my landlord about the heating')!;
+    const id = B.models.find(m => m.label === s.alternative)!.id;
+    expect(suggest('chatgpt', id, 'Please draft an email to my landlord about the heating')).toBeNull();
+  });
+  it('DukeGPT: only between models DukeGPT could offer', () => {
+    const s = suggest('dukegpt', 'gpt-4o', 'Summarize this article in three bullet points for my class');
+    expect(s?.note).toMatch(/DukeGPT/);
   });
 });

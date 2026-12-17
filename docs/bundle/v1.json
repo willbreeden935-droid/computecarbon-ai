@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "version": "2026-12-17",
- "generated": "2026-12-17T15:50:10Z",
+ "generated": "2026-12-17T21:30:24Z",
  "calc_version": "cc-ext-calc-1",
  "about": "ComputeCarbon public data bundle. Energy and water coefficients follow EcoLogits 0.12 (energy per request = a + b x output tokens, facility level, provider PUE included; water = onsite cooling + electricity generation, consumption). Values are modeled estimates, not measurements.",
  "sources": {
@@ -807,5 +807,23 @@
   "nc_grid_source": "EPA eGRID 2023, North Carolina state average (used only as the assumed central value for self-hosted models)",
   "us_grid_kg_per_kwh": 0.3844,
   "facts": "Duke OIT describes DukeGPT as combining on-premises open-source models with cloud-based models through Duke's AI Gateway (LiteLLM). Which model runs where, the cloud regions, hardware and energy data are not published."
+ },
+ "equiv": {
+  "miles_driven": {
+   "t_per_unit": 0.000393,
+   "label": "miles driven by an average gasoline car"
+  },
+  "smartphones_charged": {
+   "t_per_unit": 1.24e-05,
+   "label": "smartphone charges"
+  },
+  "gallons_gasoline": {
+   "t_per_unit": 0.008887,
+   "label": "gallons of gasoline burned"
+  }
+ },
+ "equiv_source": {
+  "name": "U.S. EPA Greenhouse Gas Equivalencies Calculator, Calculations and References (updated 2026-08-04)",
+  "url": "https://www.epa.gov/energy/ghg-equivalencies-calculator-calculations-and-references"
  }
 }

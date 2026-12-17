@@ -80,6 +80,14 @@ function duke(rows: UsageRecord[]) {
   group(d, r => `${r.model_label}${r.model_source === 'assumed' ? ' (assumed)' : ''}`, '#dukeModels');
 }
 
+/** EPA equivalency for the central carbon value: a size comparison only. */
+function equiv(g: number): string {
+  const E = (bundle() as unknown as { equiv?: Record<string, { t_per_unit: number; label: string }> }).equiv;
+  if (!E || g <= 0) return '';
+  const phones = g / 1e6 / E.smartphones_charged.t_per_unit, miles = g / 1e6 / E.miles_driven.t_per_unit;
+  return miles >= 1 ? ` · about ${miles.toFixed(miles >= 10 ? 0 : 1)} ${E.miles_driven.label} (EPA)` : ` · about ${phones >= 10 ? Math.round(phones) : phones.toFixed(1)} ${E.smartphones_charged.label} (EPA)`;
+}
+
 function render() {
   const rows = filtered();
   const e = sum(rows, 'energy_wh'), c = sum(rows, 'co2e_g'), w = sum(rows, 'water_ml');
@@ -87,7 +95,7 @@ function render() {
   $('#kpis').innerHTML = [
     ['AI answers tracked', `${rows.length}`, `${rows.filter(r => r.attempt > 1).length} regenerated · ${rows.filter(r => r.status === 'interrupted').length} stopped early`],
     ['Electricity ▲', fmt(e.central, 'Wh'), `range ${fmt(e.low, 'Wh')} – ${fmt(e.high, 'Wh')}`],
-    ['Carbon (CO₂e) ▲', fmt(c.central, 'g'), `range ${fmt(c.low, 'g')} – ${fmt(c.high, 'g')}`],
+    ['Carbon (CO₂e) ▲', fmt(c.central, 'g'), `range ${fmt(c.low, 'g')} – ${fmt(c.high, 'g')}${equiv(c.central)}`],
     ['Water ▲', noWater(rows) === rows.length && rows.length ? 'n/a' : fmt(w.central, 'mL'), `range ${fmt(w.low, 'mL')} – ${fmt(w.high, 'mL')}${noWater(rows) ? ` · ${noWater(rows)} answers without water data` : ''}`],
     ['Model identified', `${rows.length - assumed} of ${rows.length}`, assumed ? `${assumed} assumed (site did not show the model)` : 'shown on the page'],
   ].map(([k, v, s]) => `<div class="kpi"><span>${k}</span><b>${v}</b><span>${s}</span></div>`).join('');
@@ -99,6 +107,7 @@ function render() {
   duke(rows);
   $('#pause').textContent = S.paused ? '▶ Resume tracking' : '⏸ Pause tracking';
   ($('#upd') as HTMLInputElement).checked = S.bundleUpdates;
+  ($('#tips') as HTMLInputElement).checked = S.tips !== false;
   $('#sites').innerHTML = Object.keys(SITE).map(p => `<label><input type="checkbox" data-site="${p}" ${S.disabledSites.includes(p) ? '' : 'checked'}> Show the meter on ${SITE[p]}</label>`).join(' ');
   document.querySelectorAll<HTMLInputElement>('[data-site]').forEach(i => i.onchange = async () => {
     const p = i.dataset.site!; S = await send<Settings>({ type: 'settings:set', patch: { disabledSites: i.checked ? S.disabledSites.filter(x => x !== p) : [...new Set([...S.disabledSites, p])] } }); render();
@@ -120,6 +129,7 @@ async function load() {
 
 $('#period').addEventListener('change', render);
 $('#pause').addEventListener('click', async () => { S = await send<Settings>({ type: 'settings:set', patch: { paused: !S.paused } }); render(); });
+$('#tips').addEventListener('change', async e => { S = await send<Settings>({ type: 'settings:set', patch: { tips: (e.target as HTMLInputElement).checked } }); });
 $('#upd').addEventListener('change', async e => { S = await send<Settings>({ type: 'settings:set', patch: { bundleUpdates: (e.target as HTMLInputElement).checked } }); });
 $('#csv').addEventListener('click', () => download('computecarbon-usage.csv', toCSV(ALL), 'text/csv'));
 $('#json').addEventListener('click', () => download('computecarbon-usage.json', JSON.stringify(ALL, null, 1), 'application/json'));

@@ -323,7 +323,7 @@ footer{background:#eef3f9;color:var(--ink2);border-top:1px solid var(--line)}foo
   <path d="M25 40l9-9" stroke="#06100d" stroke-width="2" stroke-linecap="round"/>
 </svg></span>ComputeCarbon AI</a>
 <nav aria-label="Sections">
-<a href="#home">Overview</a><a href="#extension">Extension</a><a href="#router">Best AI</a><a href="#lab">Lab</a><a href="#research">Research</a><a href="#dukegpt">DukeGPT</a><a href="#trace">Trace</a><a href="#compare">Compare</a><a href="#savings">Savings</a><a href="#credits">Credits</a><a href="#workflow">Workflows</a><a href="#regions">Regions</a><a href="#datacenters">Data centers</a><a href="#feed">Updates</a><a href="#method">Method</a>
+<a href="#home">Overview</a><a href="#extension">Extension</a><a href="#router">Best AI</a><a href="#lab">Lab</a><a href="#research">Research</a><a href="#dukegpt">DukeGPT</a><a href="#trace">Trace</a><a href="#compare">Compare</a><a href="#savings">Savings</a><a href="#credits">Credits</a><a href="#workflow">Workflows</a><a href="#regions">Regions</a><a href="#datacenters">Data centers</a><a href="#clean">Clean Energy AI</a><a href="#feed">Updates</a><a href="#method">Method</a>
 </nav></div></header>
 
 <main>
@@ -592,7 +592,7 @@ footer{background:#eef3f9;color:var(--ink2);border-top:1px solid var(--line)}foo
 <div class="cols">
 <div class="panel"><h2 style="margin-top:0">Install it (about 2 minutes)</h2>
 <ol class="xsteps">
-<li><a href="extension/computecarbon-extension-0.2.0.zip" download><b>Download the extension</b></a> (ZIP, <span id="x-size"></span>) and unzip it.</li>
+<li><a href="extension/computecarbon-extension-0.3.0.zip" download><b>Download the extension</b></a> (ZIP, <span id="x-size"></span>) and unzip it.</li>
 <li>In Chrome, Edge or Brave, open <code>chrome://extensions</code> and switch on <b>Developer mode</b> (top right).</li>
 <li>Click <b>Load unpacked</b> and choose the unzipped folder.</li>
 <li>Open <a href="https://chatgpt.com" rel="noopener">chatgpt.com</a> or <a href="https://claude.ai" rel="noopener">claude.ai</a> and ask something. The meter appears at the bottom right.</li>
@@ -740,6 +740,36 @@ python -m computecarbon.duke_gateway compare</pre>
 <p class="note">Levels: <b>1</b> verified building · <b>2</b> verified cloud region · <b>3</b> contract limits it to a region or geography · <b>4</b> provider lists the possible regions · <b>5</b> unknown. Only the provider’s documentation or logs set the level. Your location, IP address or response speed never do.</p>
 <div class="scroll"><table class="stack" id="dc-proc"></table></div>
 <p class="note" id="dc-src"></p>
+</div></section>
+<section class="view band" id="v-clean"><div class="wrap">
+<span class="eyebrow"><i></i>Clean Energy AI</span>
+<h1>Use AI with less electricity and carbon, without doing worse work</h1>
+<p class="lede">Three habits make the biggest difference: use a model sized to the task, run flexible work when the grid is cleaner, and avoid doing the same request twice. Below is the evidence for each and a simulator for what your use adds up to.</p>
+
+<h2>1 · Right-size the model</h2>
+<p class="note">Large models use far more electricity per word than small ones (▲ modeled, EcoLogits). Whether a small model is good enough depends on the task. Our own test ran 4 small open models (0.36 to 3.2 billion parameters) on 200 graded tasks (20 per task type) on an ordinary computer processor; the table shows how often each was fully correct. Small models did well on writing, summaries and simple coding, and badly on math, finance and multi-step work.</p>
+<div class="scroll"><table class="stack" id="cl-bench"></table></div>
+<p class="note">The ComputeCarbon extension shows a <b>💡 Before you send</b> tip when your draft looks like a short email or summary and a much lighter model exists in the same app. It reads the draft on the page only and never changes your model.</p>
+
+<h2 style="margin-top:32px">2 · Run flexible work when the grid is cleaner</h2>
+<p class="note">This only helps for work whose timing <b>you</b> control: models on your own computer or servers, batch jobs, scheduled reports. A ChatGPT or Claude answer runs when you ask, in a place they do not disclose. Bars show the average estimated carbon intensity by local hour over the last 7 days (▲ estimated from EIA-930 hourly generation; a pattern, not a forecast). ▼ marks the three cleanest hours.</p>
+<div class="lab-ctl"><div><label for="cl-ba">Grid area</label><select id="cl-ba"></select></div></div>
+<svg id="cl-hours" role="img" style="width:100%;height:auto;margin-top:8px"></svg>
+<p class="note" id="cl-hours-note"></p>
+
+<h2 style="margin-top:32px">3 · What does it add up to?</h2>
+<div class="panel">
+<div class="lab-ctl">
+<div><label for="cl-m">Model</label><select id="cl-m"></select></div>
+<div><label for="cl-n">Answers per day</label><input id="cl-n" type="number" min="0" max="100000" value="20"></div>
+<div><label for="cl-tok">Words per answer (about)</label><input id="cl-tok" type="number" min="1" max="20000" value="300"></div>
+<div><label for="cl-p">People</label><input id="cl-p" type="number" min="1" max="10000000" value="1"></div>
+<div><label for="cl-d">Days per year</label><input id="cl-d" type="number" min="1" max="366" value="250"></div>
+</div>
+<div id="cl-out" class="lab-kpis" aria-live="polite" style="margin-top:12px"></div>
+<p class="note" id="cl-eq"></p>
+<p class="note">▲ Modeled with the same method as the extension: EcoLogits energy per output token (provider data center overhead included), input of about 1,000 tokens including hidden instructions (■ assumed), and a grid range of 0.035–0.70 kg CO₂e/kWh because the location is not disclosed. Comparisons with cars and phones use EPA factors and show size only. ComputeCarbon does not link any weather event or local harm to anyone’s AI use.</p>
+</div>
 </div></section>
 <section class="view band" id="v-feed"><div class="wrap">
 <span class="eyebrow"><i></i>Model and price watch</span>
@@ -2068,6 +2098,53 @@ function drawDC(){
   }
   calc(); map();
 }
+
+function drawClean(){
+  const C = D.clean; if (!C) return;
+  const bc = C.bench_by_cat || {}, LM = Object.fromEntries((D.research && D.research.models || []).map(m => [m.id, m]));
+  const ms = ['smollm2-360m', 'gemma3-1b', 'qwen3-1.7b', 'llama3.2-3b'];
+  const NAME = {writing: 'Writing (emails, short text)', summarization: 'Summaries', coding: 'Simple coding', classification: 'Sorting / labeling', qa: 'Questions and answers', extraction: 'Pulling data from text', agent: 'Multi-step tasks', sustainability: 'Sustainability analysis', math: 'Math', finance: 'Finance calculations'};
+  const order = Object.keys(NAME).filter(k => bc[k]);
+  if (!$('#cl-bench').innerHTML) $('#cl-bench').innerHTML = `<thead><tr><th>Task type</th>${ms.map(m => `<th>${esc((LM[m] && LM[m].label) || m)}</th>`).join('')}</tr></thead><tbody>${order.map(k =>
+    `<tr><td>${NAME[k]}</td>${ms.map(m => { const v = bc[k][m]; if (!v) return '<td>n/a</td>'; const p = v[0] / v[1]; return `<td>${p >= 0.9 ? '✓✓' : p >= 0.5 ? '✓' : '✗'} ${v[0]}/${v[1]} correct</td>`; }).join('')}</tr>`).join('')}</tbody>`;
+  const ba = $('#cl-ba');
+  if (!ba.options.length) {
+    const P = C.patterns; ba.innerHTML = Object.keys(P).filter(k => P[k].hours).map(k => `<option value="${k}">${esc(P[k].name)}</option>`).join(''); ba.value = P.DUK ? 'DUK' : ba.options[0].value;
+    ba.onchange = hours;
+    const ms2 = (D.ext && D.ext.models) || []; $('#cl-m').innerHTML = ms2.map(m => `<option value="${m.id}">${esc(m.label)} (${esc(m.provider)})</option>`).join('');
+    $('#cl-m').value = ms2.some(m => m.id === 'gpt-6-2-sol') ? 'gpt-6-2-sol' : (ms2[0] || {}).id;
+    ['#cl-m', '#cl-n', '#cl-tok', '#cl-p', '#cl-d'].forEach(id => $(id).addEventListener('input', sim));
+  }
+  function hours(){
+    const p = C.patterns[ba.value], W = 720, H = 190, pad = 30, bw = (W - 2 * pad) / 24, mx = Math.max(...p.hours.map(h => h.g_per_kwh)), mn = Math.min(...p.hours.map(h => h.g_per_kwh));
+    const y = g => H - 30 - (H - 60) * g / mx;
+    $('#cl-hours').setAttribute('viewBox', `0 0 ${W} ${H}`);
+    $('#cl-hours').setAttribute('aria-label', `Average estimated grid carbon by hour, ${p.name}. Cleanest hours ${p.cleanest.join(', ')}.`);
+    $('#cl-hours').innerHTML = p.hours.map(h => { const x = pad + h.hour * bw, top = y(h.g_per_kwh), clean = p.cleanest.includes(h.hour);
+      return `<rect x="${x + 2}" y="${top}" width="${bw - 4}" height="${H - 30 - top}" fill="${clean ? '#0072B2' : '#9cb6c0'}"><title>${h.hour}:00 · ${h.g_per_kwh} g/kWh (${h.n} days)</title></rect>${clean ? `<text x="${x + bw / 2}" y="${top - 4}" text-anchor="middle" font-size="12">▼</text>` : ''}${h.hour % 3 === 0 ? `<text x="${x + bw / 2}" y="${H - 14}" text-anchor="middle" font-size="11">${h.hour}:00</text>` : ''}`; }).join('')
+      + `<text x="${pad}" y="14" font-size="11">g CO₂e per kWh (estimated), local time (${p.timezone})</text>`;
+    const fmtH = a => a.slice().sort((x, y) => x - y).map(h => `${h}:00`).join(', ');
+    $('#cl-hours-note').textContent = `Cleanest on average: ${fmtH(p.cleanest)}. Dirtiest: ${fmtH(p.dirtiest)}. The gap is about ${p.spread_pct}% here, so moving a flexible job would cut its carbon by up to roughly that share. Latest hour: ${String(p.latest_hour_utc).replace("T", " ").replace(":00:00Z", ":00")} UTC.`;
+  }
+  function sim(){
+    const m = ((D.ext && D.ext.models) || []).find(x => x.id === $('#cl-m').value); if (!m) return;
+    const words = +$('#cl-tok').value || 0, tok = words * 1.33, n = (+$('#cl-n').value || 0) * (+$('#cl-p').value || 1) * (+$('#cl-d').value || 0);
+    const e = m.energy_kwh, w = m.water_l, pr = D.ext.prefill_ratio, inTok = 1000;
+    const kwh = {low: (e.a_low + e.b_low * (tok + pr.low * inTok)) * n, high: (e.a_high + e.b_high * (tok + pr.high * inTok)) * n};
+    kwh.central = ((e.a_low + e.a_high) / 2 + (e.b_low + e.b_high) / 2 * (tok + pr.central * inTok)) * n;
+    const G = D.ext.grid, kg = {low: kwh.low * G.low, central: kwh.central * m.home_grid_kg_per_kwh, high: kwh.high * G.high};
+    const L = w ? {low: (w.a_low + w.b_low * (tok + pr.low * inTok)) * n, high: (w.a_high + w.b_high * (tok + pr.high * inTok)) * n} : null;
+    const f = (v, u) => u === 'kWh' ? (v >= 1000 ? `${(v / 1000).toPrecision(3)} MWh` : v >= 1 ? `${v.toPrecision(3)} kWh` : `${(v * 1000).toPrecision(3)} Wh`) : u === 'kg' ? (v >= 1000 ? `${(v / 1000).toPrecision(3)} t` : v >= 1 ? `${v.toPrecision(3)} kg` : `${(v * 1000).toPrecision(3)} g`) : (v >= 1000 ? `${(v / 1000).toPrecision(3)} m³` : `${v.toPrecision(3)} L`);
+    const k = (t, v, s2) => `<div class="kpi"><span>${t}</span><b>${v}</b><span>${s2}</span></div>`;
+    $('#cl-out').innerHTML = k('Answers per year', Math.round(n).toLocaleString(), 'from your inputs')
+      + k('Electricity ▲', f(kwh.central, 'kWh'), `range ${f(kwh.low, 'kWh')} – ${f(kwh.high, 'kWh')}`)
+      + k('Carbon (CO₂e) ▲', f(kg.central, 'kg'), `range ${f(kg.low, 'kg')} – ${f(kg.high, 'kg')}`)
+      + k('Water ▲', L ? `${f(L.low, 'L')} – ${f(L.high, 'L')}` : '○ unavailable', L ? 'on-site cooling + electricity generation' : 'not published for this model');
+    const E = C.equiv, t = kg.central / 1000;
+    $('#cl-eq').innerHTML = `Central carbon is about the same as <b>${Math.round(t / E.miles_driven.t_per_unit).toLocaleString()}</b> ${E.miles_driven.label} or <b>${Math.round(t / E.smartphones_charged.t_per_unit).toLocaleString()}</b> ${E.smartphones_charged.label} (<a href="${C.epa.url}" rel="noopener">EPA factors</a>).`;
+  }
+  hours(); sim();
+}
 function show(){
   const id = (location.hash || '#home').slice(1);
   const v = document.getElementById('v-' + id) ? id : 'home';
@@ -2077,6 +2154,7 @@ function show(){
   if (v === 'trace') requestAnimationFrame(() => drawMap(trace().sc));
   if (v === 'lab') requestAnimationFrame(drawLab);
   if (v === 'datacenters') requestAnimationFrame(drawDC);
+  if (v === 'clean') requestAnimationFrame(drawClean);
 }
 { let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (location.hash === '#trace') drawMap(trace().sc); if (location.hash === '#lab') drawLab(); }, 150); }); }
 addEventListener('hashchange', () => { show(); scrollTo(0,0); });
