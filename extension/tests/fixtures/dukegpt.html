@@ -1,0 +1,50 @@
+<!doctype html><html><head><meta charset="utf-8"><title>DukeGPT (test fixture)</title></head>
+<body><!-- Test fixture that imitates the parts of Open WebUI's page structure the DukeGPT adapter reads
+(observed in a real Open WebUI 0.14 instance run locally). Not Duke's site; no Duke data. -->
+<div id="messages-container"><div id="chat-conversation">
+ <div class="flex w-full user-message group" id="message-u-old"><div class="chat-user w-full"><p>Old question</p></div></div>
+ <div class="flex w-full message-a-old" id="message-a-old"><div class="chat-assistant w-full">
+   <span id="response-message-model-name">gpt-4o</span>
+   <div id="response-content-container"><div class="markdown-prose"><p>An old answer that must not be counted.</p></div></div>
+   <div><button aria-label="Copy">c</button><button aria-label="Regenerate">r</button></div>
+ </div></div>
+ <span hidden id="usage-a-old">
+input_tokens: 10
+output_tokens: 12
+ </span>
+</div></div>
+<div id="message-input-container"><div id="chat-input" contenteditable="true"></div></div>
+<script>
+let n = 0;
+window.__send = (prompt, answer, opts = {}) => new Promise(done => {
+  n++;
+  const c = document.getElementById('chat-conversation');
+  const u = document.createElement('div'); u.className = 'flex w-full user-message group'; u.id = `message-u${n}`;
+  u.innerHTML = '<div class="chat-user w-full"><p></p></div>'; u.querySelector('p').textContent = prompt; c.appendChild(u);
+  const a = document.createElement('div'); a.className = `flex w-full message-a${n}`; a.id = `message-a${n}`;
+  a.innerHTML = `<div class="chat-assistant w-full">${opts.model ? `<span id="response-message-model-name"></span>` : ''}
+    <div id="response-content-container"><div class="markdown-prose"><p></p></div></div><div class="actions"></div></div>`;
+  if (opts.model) a.querySelector('#response-message-model-name').textContent = opts.model;
+  c.appendChild(a);
+  const stop = document.createElement('button'); stop.setAttribute('aria-label', 'Stop'); stop.textContent = '■';
+  document.getElementById('message-input-container').appendChild(stop);
+  const p = a.querySelector('.markdown-prose p'); const words = answer.split(' '); let i = 0;
+  const finish = () => {
+    clearInterval(tick); stop.remove();
+    p.textContent = words.slice(0, i).join(' ');
+    a.querySelector('.actions').innerHTML = '<button aria-label="Copy">c</button><button aria-label="Regenerate">r</button>';
+    if (opts.usage) {
+      const s = document.createElement('span'); s.hidden = true; s.id = `usage-a${n}`;
+      s.textContent = `\ninput_tokens: ${opts.usage[0]}\noutput_tokens: ${opts.usage[1]}\ntotal_tokens: ${opts.usage[0] + opts.usage[1]}\n`;
+      c.appendChild(s);
+    }
+    done();
+  };
+  stop.addEventListener('click', finish);
+  const tick = setInterval(() => {
+    i++;
+    p.innerHTML = words.slice(0, i - 1).join(' ') + ' <span class="fade-in-token">' + words[i - 1] + '</span>';
+    if (i >= words.length) finish();
+  }, opts.ms || 30);
+});
+</script></body></html>

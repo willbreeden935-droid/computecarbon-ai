@@ -110,6 +110,42 @@ bundle = {
     "task_rules": rules["categories"],
 }
 
+# ---- DukeGPT (Open WebUI on Duke's LiteLLM gateway). Duke has not published which models it runs or
+# where; these are common model names, matched only if the page shows one of them.
+from computecarbon import model_match  # noqa: E402
+
+DUKE_CANDIDATES = ["gpt-4o", "gpt-4o-mini", "gpt-4.1", "gpt-4.1-mini", "gpt-4.1-nano", "o1", "o3-mini", "o4-mini",
+                   "mistral-small-latest", "mistral-medium-latest", "mistral-large-latest",
+                   "Meta-Llama-3.1-8B-Instruct", "Meta-Llama-3.1-70B-Instruct", "Meta-Llama-3.1-405B-Instruct"]
+duke_models = []
+for name in DUKE_CANDIDATES:
+    c = model_match.coefficients(name)
+    if c and c.get("kwh"):
+        duke_models.append({"match": model_match.norm(name), "label": c["label"], "energy_kwh": c["kwh"], "water_l": c["water_l"],
+                            "method": c["status"]})
+size_table = []
+for p in (0.5, 1, 3, 8, 14, 32, 70, 123, 405):
+    c = model_match.coefficients(f"model {p}B")
+    size_table.append({"params_b": p, "energy_kwh": c["kwh"]})
+eg = json.loads((ROOT / "computecarbon" / "data" / "grid" / "egrid_states.json").read_text())
+bundle["duke"] = {
+    "models": duke_models,
+    "size_table": size_table,
+    "size_method": "EcoLogits method from the parameter count in the model name; PUE 1.1-1.8 assumed (on-premises or unknown host).",
+    "nc_grid_kg_per_kwh": eg["states"]["NC"]["kg_co2e_per_kwh"],
+    "nc_grid_source": "EPA eGRID 2023, North Carolina state average (used only as the assumed central value for self-hosted models)",
+    "us_grid_kg_per_kwh": 0.3844,
+    "facts": "Duke OIT describes DukeGPT as combining on-premises open-source models with cloud-based models through Duke's "
+             "AI Gateway (LiteLLM). Which model runs where, the cloud regions, hardware and energy data are not published.",
+}
+bundle["platform_defaults"]["dukegpt"] = {"provider": "Duke", "model": None,
+                                          "note": "DukeGPT did not show which model answered."}
+bundle["platform_location"]["dukegpt"] = {"level": 5, "note": "Duke has not published where each DukeGPT model runs. Some "
+                                          "models run on Duke's own servers and others in the cloud; a browser cannot tell which. "
+                                          "Duke OIT could verify this (see the DukeGPT pilot proposal)."}
+bundle["token_note"]["Duke"] = "Provider-reported by DukeGPT when it shows usage for the answer; otherwise estimated from visible text."
+bundle["token_family"]["Duke"] = "o200k_base"
+
 text = json.dumps(bundle, indent=1)
 for p in (ROOT / "extension" / "src" / "data" / "bundle.json", ROOT / "docs" / "bundle" / "v1.json"):
     p.parent.mkdir(parents=True, exist_ok=True)

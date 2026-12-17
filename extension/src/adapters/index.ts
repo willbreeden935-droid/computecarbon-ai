@@ -5,7 +5,7 @@ import type { Platform } from '../engine';
 
 export interface Adapter {
   platform: Platform;
-  provider: 'OpenAI' | 'Anthropic';
+  provider: 'OpenAI' | 'Anthropic' | 'Duke';
   label: string;
   conversationId(loc: Location): string;
   /** Assistant message elements, oldest first. */
@@ -19,6 +19,8 @@ export interface Adapter {
   isStreaming(el: Element, root: Document): boolean;
   thinkingShown(el: Element): boolean;
   stopButtonSelector: string;
+  /** Token usage the site itself shows for an answer, when it does (Open WebUI). */
+  reportedUsage?(el: Element): { input: number; output: number } | null;
 }
 
 const first = (root: ParentNode, sels: string[]): Element | null => {
@@ -67,7 +69,40 @@ export const claude: Adapter = {
   stopButtonSelector: 'button[aria-label*="Stop" i]',
 };
 
+// DukeGPT runs Open WebUI. Structure observed in a real Open WebUI 0.14 instance (run locally, not Duke's):
+//   assistant message  div[id^="message-"] that contains .chat-assistant
+//   model name         #response-message-model-name inside the message
+//   usage              <span hidden id="usage-<message id>"> with "input_tokens: N" / "output_tokens: N"
+//   streaming          .fade-in-token spans while text arrives; a Stop button in the input area
+const owuiMsgs = (root: ParentNode, cls: string) =>
+  Array.from(root.querySelectorAll('div[id^="message-"]')).filter(d => d.querySelector(cls) && !d.parentElement?.closest('div[id^="message-"]'));
+export const dukegpt: Adapter = {
+  platform: 'dukegpt', provider: 'Duke', label: 'DukeGPT',
+  conversationId: loc => (loc.pathname.match(/\/c\/([\w-]+)/)?.[1]) || `new:${loc.pathname}`,
+  assistantMessages: root => owuiMsgs(root, '.chat-assistant'),
+  userMessages: root => owuiMsgs(root, '.chat-user'),
+  messageKey: (el, i) => el.id.replace(/^message-/, '') || `pos-${i}`,
+  answerText: el => visibleText(first(el, ['#response-content-container .markdown-prose', '.markdown-prose', '#response-content-container']) || el),
+  modelShown: el => {
+    const n = el.querySelector('#response-message-model-name');
+    return n ? (n.textContent || '').trim().slice(0, 80) || null : null;
+  },
+  isStreaming: (el, doc) => !!(el.querySelector('.fade-in-token') || doc.querySelector('#message-input-container button[aria-label="Stop"]')),
+  thinkingShown: el => !!el.querySelector('details[type="reasoning"], .reasoning') || /\bThought for\b/.test(el.textContent || ''),
+  stopButtonSelector: '#message-input-container button[aria-label="Stop"]',
+  reportedUsage: el => {
+    const id = el.id.replace(/^message-/, '');
+    const u = el.ownerDocument.getElementById(`usage-${id}`);
+    if (!u) return null;
+    const t = u.textContent || '';
+    const num = (k: string) => { const m = t.match(new RegExp(`(?:^|\\n)\\s*${k}:\\s*(\\d+)`)); return m ? parseInt(m[1], 10) : null; };
+    const input = num('input_tokens') ?? num('prompt_tokens'), output = num('output_tokens') ?? num('completion_tokens');
+    return input != null && output != null && output > 0 ? { input, output } : null;
+  },
+};
+
 export function adapterFor(host: string): Adapter | null {
+  if (host === 'chat.ai.duke.edu') return dukegpt;
   if (/(^|\.)chatgpt\.com$/.test(host) || /(^|\.)chat\.openai\.com$/.test(host)) return chatgpt;
   if (/(^|\.)claude\.ai$/.test(host)) return claude;
   return null;

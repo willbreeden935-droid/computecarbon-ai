@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.7.0 (2026-12-17) DukeGPT integration
+### Added
+- Extension v0.2: DukeGPT (chat.ai.duke.edu, Open WebUI) adapter. Reads the model name and the token usage Open WebUI reports per answer (labeled provider-reported). Duke models matched by name (EcoLogits), by parameter count (PUE 1.1-1.8 assumed, water unavailable), or a wide assumed range. Water can now be "not available" (never zero) across meter, history and dashboard. Dashboard DukeGPT section.
+- `computecarbon/duke_gateway.py`: Duke AI Gateway (LiteLLM) connector: list models, model config and key budget (if permitted), compare footprints without requests, receipts from reported usage. Billed chat refused unless charges are explicitly allowed. API: `/api/v1/duke/gateway/models`, `/duke/gateway/compare`, `/duke/receipt`.
+- `computecarbon/model_match.py`: gateway model names to an energy method; version suffixes match, look-alikes (gpt-4.1-nano vs gpt-4.1) do not.
+- `integrations/openwebui/computecarbon_filter.py`: Open WebUI filter that adds an environmental receipt after each answer; tested on a separate local Open WebUI 0.14.
+- Website DukeGPT page: the three pathways. `DUKE_OIT_PILOT_PROPOSAL.md` (data needed, validation, 8-week pilot, draft outreach not sent).
+- Tests: 19 vitest, 28 extension browser checks (fixture) + 5 against a real local Open WebUI, 15 new pytest.
+
 ## 0.6.0 (2026-12-17) ComputeCarbon 2.0, phase 1: browser extension
 ### Added
 - Chrome extension v0.1 (`extension/`, WXT + TypeScript, Manifest V3): on-page meter for chatgpt.com and claude.ai with tokens, electricity, carbon, water, model, processing-location level and limitations; live estimate while streaming; handles regenerate, stopped answers, refresh, model switching, multiple tabs.

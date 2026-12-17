@@ -13,7 +13,7 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt ruff pytest playwright
       - run: python -m playwright install --with-deps chromium
-      - run: ruff check computecarbon benchmarks scripts tests
+      - run: ruff check computecarbon benchmarks scripts tests integrations
       - run: python -m pytest -q tests
   extension:
     runs-on: ubuntu-latest

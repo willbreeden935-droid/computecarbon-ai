@@ -10,7 +10,7 @@ export interface MeterState {
   generating: boolean;
   last: Footprint | null;
   lastStatus: string;
-  convo: { n: number; energy: Range; co2e: Range; water: Range };
+  convo: { n: number; energy: Range; co2e: Range; water: Range; waterMissing: number };
   today: { n: number; energy_wh: number; co2e_g: number } | null;
 }
 
@@ -63,6 +63,7 @@ export class Meter {
   private render() {
     const s = this.state, f = s.last;
     const h = (strings: TemplateStringsArray, ...v: unknown[]) => strings.reduce((a, x, i) => a + x + (i < v.length ? String(v[i] ?? '') : ''), '');
+    const tag = (l: string) => l === 'unavailable' ? '<span class="tag">○ unavailable</span>' : l === 'assumed' ? '<span class="tag">■ assumed</span>' : '<span class="tag">▲ modeled</span>';
     const esc = (x: string) => x.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
     let body: string;
     if (s.minimized) {
@@ -74,17 +75,17 @@ export class Meter {
       const last = f ? h`
         <div class="sec"><h4>Last answer ${s.generating ? '<span class="live">● generating, updating…</span>' : esc(s.lastStatus)}</h4>
           <div class="row"><span class="k">Model</span><span class="v">${esc(f.model.label)}<span class="tag">${f.model.source === 'page' ? '◆ shown on page' : '■ assumed'}</span></span></div>
-          <div class="row"><span class="k">Input tokens</span><span class="v">${fmt(f.tokens.input.low, 'tok')}–${fmt(f.tokens.input.high, 'tok')}</span></div>
+          <div class="row"><span class="k">Input tokens${f.tokens.label === 'provider-reported' ? ' <span class="tag">● reported by the site</span>' : ''}</span><span class="v">${f.tokens.input.low === f.tokens.input.high ? fmt(f.tokens.input.low, 'tok') : `${fmt(f.tokens.input.low, 'tok')}–${fmt(f.tokens.input.high, 'tok')}`}</span></div>
           <div class="row"><span class="k">Output tokens</span><span class="v">${f.tokens.output.low === f.tokens.output.high ? fmt(f.tokens.output.low, 'tok') : `${fmt(f.tokens.output.low, 'tok')}–${fmt(f.tokens.output.high, 'tok')}`}</span></div>
-          <div class="row"><span class="k">Electricity <span class="tag">▲ modeled</span></span><span class="v">${fmtRange(f.energy_wh, 'Wh')}</span></div>
-          <div class="row"><span class="k">Carbon (CO₂e) <span class="tag">▲ modeled</span></span><span class="v">${fmtRange(f.co2e_g, 'g')}</span></div>
-          <div class="row"><span class="k">Water <span class="tag">▲ modeled</span></span><span class="v">${fmtRange(f.water_ml, 'mL')}</span></div>
+          <div class="row"><span class="k">Electricity ${tag(f.labels.energy)}</span><span class="v">${fmtRange(f.energy_wh, 'Wh')}</span></div>
+          <div class="row"><span class="k">Carbon (CO₂e) ${tag(f.labels.co2e)}</span><span class="v">${fmtRange(f.co2e_g, 'g')}</span></div>
+          <div class="row"><span class="k">Water ${tag(f.labels.water)}</span><span class="v">${f.water_ml ? fmtRange(f.water_ml, 'mL') : 'not available'}</span></div>
           <div class="row"><span class="k">Processing location</span><span class="v">? Level ${f.location.level}: ${esc(f.location.text)}</span></div>
         </div>` : '<div class="sec note">No answer measured yet. Ask something and the estimate appears when the answer finishes. Answers that were already on the page are not counted.</div>';
       const convo = h`<div class="sec"><h4>This conversation (${s.convo.n} answer${s.convo.n === 1 ? '' : 's'} tracked)</h4>
           <div class="row"><span class="k">Electricity</span><span class="v">${fmtRange(s.convo.energy, 'Wh')}</span></div>
           <div class="row"><span class="k">Carbon (CO₂e)</span><span class="v">${fmtRange(s.convo.co2e, 'g')}</span></div>
-          <div class="row"><span class="k">Water</span><span class="v">${fmtRange(s.convo.water, 'mL')}</span></div>
+          <div class="row"><span class="k">Water</span><span class="v">${s.convo.waterMissing && s.convo.waterMissing === s.convo.n ? 'not available' : fmtRange(s.convo.water, 'mL')}${s.convo.waterMissing && s.convo.waterMissing < s.convo.n ? ` <span class="note">(${s.convo.waterMissing} answer${s.convo.waterMissing === 1 ? '' : 's'} without water data)</span>` : ''}</span></div>
           ${s.today ? `<div class="row"><span class="k">Today, all sites (central)</span><span class="v">${s.today.n} answers · ${fmt(s.today.energy_wh, 'Wh')} · ${fmt(s.today.co2e_g, 'g')}</span></div>` : ''}</div>`;
       const lim = f ? h`<div class="sec"><details><summary>Confidence and limitations</summary><ul>${f.limitations.map(x => `<li>${esc(x)}</li>`).join('')}<li>${esc(f.location.note)}</li></ul></details></div>` : '';
       body = h`<div class="panel" role="region" aria-label="ComputeCarbon environmental meter">

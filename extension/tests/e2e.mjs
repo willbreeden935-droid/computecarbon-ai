@@ -23,6 +23,7 @@ const ctx = await chromium.launchPersistentContext(mkdtempSync(path.join(tmpdir(
 });
 await ctx.route(/https:\/\/chatgpt\.com\/.*/, r => r.fulfill({ contentType: 'text/html', body: fx('chatgpt.html') }));
 await ctx.route(/https:\/\/claude\.ai\/.*/, r => r.fulfill({ contentType: 'text/html', body: fx('claude.html') }));
+await ctx.route(/https:\/\/chat\.ai\.duke\.edu\/.*/, r => r.fulfill({ contentType: 'text/html', body: fx('dukegpt.html') }));
 await ctx.route(/https:\/\/willbreeden935-droid\.github\.io\/.*/, r => r.fulfill({ status: 404, body: '' }));
 
 let [sw] = ctx.serviceWorkers();
@@ -109,6 +110,33 @@ await setSettings({ minimized: true }); await c.waitForTimeout(400);
 check(/this chat/.test(await meterText(c)), 'meter minimizes to a pill with the chat total');
 await setSettings({ minimized: false });
 
+// ---- DukeGPT (Open WebUI structure)
+const k = await ctx.newPage();
+await k.goto('https://chat.ai.duke.edu/c/duke-convo-1');
+await k.waitForFunction(() => !!document.querySelector('computecarbon-meter'), null, { timeout: 10000 });
+await k.waitForTimeout(3000);
+const nBefore = (await records()).filter(r => r.platform === 'dukegpt').length;
+check(nBefore === 0, 'DukeGPT: answers already on the page are not recorded');
+await k.evaluate(([p]) => window.__send(p, Array(80).fill('word').join(' '), { model: 'gpt-4o', ms: 20, usage: [640, 132] }), [SECRET]);
+await k.waitForFunction(() => /finished/.test(document.querySelector('computecarbon-meter')?.shadowRoot?.textContent || ''), null, { timeout: 15000 });
+t = await meterText(k);
+check(/gpt-4o/.test(t) && /shown on page/.test(t), 'DukeGPT: meter reads the model name Open WebUI shows');
+check(/Output tokens\s*132\b/.test(t) && /reported by the site/.test(t), 'DukeGPT: uses the token usage DukeGPT reports (132), labeled');
+await k.evaluate(() => window.__send('Summarize the reading', Array(50).fill('w').join(' '), { model: 'Llama-3.3-70B-Instruct', ms: 20 }));
+await k.waitForTimeout(3200);
+t = await meterText(k);
+check(/Llama-3\.3-70B-Instruct/.test(t) && /Water.*not available/.test(t) && /\(1 answer without water data\)/.test(t), 'DukeGPT: self-hosted model has no water estimate (not zero)');
+rows = (await records()).filter(r => r.platform === 'dukegpt');
+check(rows.length === 2 && rows[0].token_label.startsWith('provider-reported') && rows.some(r => r.water_ml === null), 'DukeGPT: two records, reported tokens and missing water stored as such');
+check(!JSON.stringify(rows).includes('PROMPT-SECRET'), 'DukeGPT: no prompt text stored');
+await k.evaluate(() => { window.__send('long please', Array(200).fill('w').join(' '), { ms: 25 }); });
+await k.waitForTimeout(700);
+await k.click('#message-input-container button[aria-label="Stop"]', { timeout: 3000 }).catch(e => console.log('click failed', e.message));
+await k.waitForTimeout(3000);
+rows = (await records()).filter(r => r.platform === 'dukegpt');
+check(rows.some(r => r.status === 'interrupted' && r.model_source === 'assumed'), 'DukeGPT: stopped answer with no model shown is interrupted and assumed');
+if (shots) await k.screenshot({ path: `${shots}/ext-dukegpt-meter.png` });
+
 // ---- dashboard
 const d = await ctx.newPage();
 await d.goto(`chrome-extension://${extId}/dashboard.html`);
@@ -116,6 +144,7 @@ await d.waitForSelector('.kpi');
 const dt = await d.textContent('body');
 check(/AI answers tracked\s*\d+/.test(dt) && /By model/.test(dt) && /GPT-6\.2 Astra/.test(dt), 'dashboard shows totals and models');
 check(/scenario/.test(dt), 'savings are labeled as a scenario');
+check(/DukeGPT answers/.test(dt) && /reported by DukeGPT itself/.test(dt), 'dashboard has a DukeGPT section');
 if (shots) await d.screenshot({ path: `${shots}/ext-dashboard.png`, fullPage: true });
 
 // ---- disable on a site

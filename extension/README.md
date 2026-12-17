@@ -1,6 +1,6 @@
 # ComputeCarbon browser extension (v0.1, prototype)
 
-An environmental meter for ChatGPT and Claude. Built with WXT (Manifest V3), TypeScript, Dexie (IndexedDB) and js-tiktoken.
+An environmental meter for ChatGPT, Claude and DukeGPT (chat.ai.duke.edu, Open WebUI). Built with WXT (Manifest V3), TypeScript, Dexie (IndexedDB) and js-tiktoken.
 
 ## Install (users)
 Download `computecarbon-extension-0.1.0.zip` from the website's Extension page, unzip, open `chrome://extensions`, turn on Developer mode, click **Load unpacked**, choose the folder.
@@ -28,3 +28,9 @@ bash ../scripts/build_extension.sh   # regenerate the data bundle, build, publis
 - A new answer is tracked while it streams (live estimate) and recorded when the site's streaming indicator is gone and the text has been stable for 1.5 s.
 - Stop button pressed → recorded as "interrupted". Same slot with new text (regenerate or edit) → new record with attempt number. Refresh → same record id, no double count.
 - If the page doesn't show the model, the site's default model is assumed and labeled.
+
+## DukeGPT
+DukeGPT runs Open WebUI. The adapter reads `#response-message-model-name` and the hidden `#usage-<message id>` span
+Open WebUI renders after an answer, so token counts are provider-reported. `node tests/e2e_openwebui.mjs` runs the
+built extension against a real Open WebUI on this machine (served as chat.ai.duke.edu through a local TLS forwarder);
+it never contacts Duke.

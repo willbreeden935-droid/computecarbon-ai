@@ -350,3 +350,40 @@ def dukegpt_analyze(d: DukeIn):
     if "error" in out:
         raise HTTPException(422, out["error"])
     return out
+
+
+# ---------------------------------------------------------------- DukeGPT integration: Duke AI Gateway
+from . import duke_gateway  # noqa: E402
+
+
+@router.get("/duke/gateway/models")
+def duke_gateway_models():
+    """Models the Duke AI Gateway offers to the backend's key (free call). Key stays on the server."""
+    g = duke_gateway.DukeGateway()
+    if not g.configured:
+        raise HTTPException(503, f"Duke AI Gateway key not configured on this server ({duke_gateway.KEY_ENV}).")
+    return {"models": g.list_models(), "note": "Hosting hints come from gateway configuration and are not verified."}
+
+
+class DukeCompareIn(BaseModel):
+    models: list[str] = Field(..., min_length=1, max_length=100)
+    input_tokens: int = Field(800, ge=0, le=2_000_000)
+    output_tokens: int = Field(400, ge=1, le=200_000)
+
+
+@router.post("/duke/gateway/compare")
+def duke_gateway_compare(c: DukeCompareIn):
+    """Modeled footprint of one request on each named model. Sends nothing to Duke."""
+    return {"rows": duke_gateway.DukeGateway(api_key=None).compare(c.models, input_tokens=c.input_tokens, output_tokens=c.output_tokens)}
+
+
+class DukeReceiptIn(BaseModel):
+    model: str
+    usage: dict
+    api_base: str | None = None
+
+
+@router.post("/duke/receipt")
+def duke_receipt(r: DukeReceiptIn):
+    """Environmental receipt from usage a gateway or Open WebUI reported (token counts only, no text)."""
+    return duke_gateway.receipt(r.model, r.usage, headers={"x-litellm-model-api-base": r.api_base} if r.api_base else None)

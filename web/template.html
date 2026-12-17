@@ -582,11 +582,11 @@ footer{background:#eef3f9;color:var(--ink2);border-top:1px solid var(--line)}foo
 <section class="view band" id="v-extension"><div class="wrap">
 <span class="eyebrow"><i></i>Browser extension · free · version 0.1 (prototype)</span>
 <h1>See the footprint while you chat</h1>
-<p class="lede">The ComputeCarbon extension adds a small meter to ChatGPT and Claude. When an answer finishes, it shows the estimated electricity, carbon and water behind it, the model, and what is not known, with running totals for the conversation and for you. No account, no fees, nothing leaves your computer.</p>
+<p class="lede">The ComputeCarbon extension adds a small meter to ChatGPT, Claude and DukeGPT (chat.ai.duke.edu). When an answer finishes, it shows the estimated electricity, carbon and water behind it, the model, and what is not known, with running totals for the conversation and for you. No account, no fees, nothing leaves your computer.</p>
 <div class="cols">
 <div class="panel"><h2 style="margin-top:0">Install it (about 2 minutes)</h2>
 <ol class="xsteps">
-<li><a href="extension/computecarbon-extension-0.1.0.zip" download><b>Download the extension</b></a> (ZIP, <span id="x-size"></span>) and unzip it.</li>
+<li><a href="extension/computecarbon-extension-0.2.0.zip" download><b>Download the extension</b></a> (ZIP, <span id="x-size"></span>) and unzip it.</li>
 <li>In Chrome, Edge or Brave, open <code>chrome://extensions</code> and switch on <b>Developer mode</b> (top right).</li>
 <li>Click <b>Load unpacked</b> and choose the unzipped folder.</li>
 <li>Open <a href="https://chatgpt.com" rel="noopener">chatgpt.com</a> or <a href="https://claude.ai" rel="noopener">claude.ai</a> and ask something. The meter appears at the bottom right.</li>
@@ -597,7 +597,7 @@ footer{background:#eef3f9;color:var(--ink2);border-top:1px solid var(--line)}foo
 <li><b>Tokens</b>: counted from the text on screen <span class="tag t-browser-observed">browser-observed</span> with OpenAI's real tokenizer for ChatGPT; estimated for Claude, whose tokenizer is not public. Hidden system instructions and reasoning add an uncertain amount, shown as a range.</li>
 <li><b>Electricity, carbon, water</b>: modeled from public research (EcoLogits), never measured. AI companies do not publish per-message figures.</li>
 <li><b>Model</b>: read from the page when the site shows it; otherwise the site's default is assumed and labeled.</li>
-<li><b>Where it ran</b>: ChatGPT and Claude do not say, so the meter shows <b>Level 5: Unknown processing location</b> and carbon as a range. It never guesses a data center from your location, IP address or response speed.</li>
+<li><b>Where it ran</b>: ChatGPT, Claude and DukeGPT do not say, so the meter shows <b>Level 5: Unknown processing location</b> and carbon as a range. It never guesses a data center from your location, IP address or response speed.</li>
 </ul></div>
 </div>
 <h2 style="margin-top:28px" id="extension-footprint">Your private footprint page</h2>
@@ -634,6 +634,23 @@ footer{background:#eef3f9;color:var(--ink2);border-top:1px solid var(--line)}foo
 <span class="eyebrow"><i></i>DukeGPT Intelligence</span>
 <h1>What would it take to know DukeGPT’s energy and carbon footprint?</h1>
 <p class="lede">A research module for an institutional case study. It turns anonymized AI usage records into energy per token, carbon per token, energy per completed task, yearly totals and savings scenarios. It shows only what the data supports. Duke has not published DukeGPT’s usage, hardware or energy, so nothing here assumes them.</p>
+<h2 style="margin-top:8px">Three ways to see DukeGPT’s footprint</h2>
+<p class="note">All three are free, run on tools Duke already uses, and never store prompts or answers. Energy is <b>▲ modeled</b>, not measured: Duke has not published per-model electricity, hardware or locations, so the processing location stays <b>? Level 5, unknown</b> until Duke OIT confirms it.</p>
+<div class="xsteps" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr))">
+<div class="panel"><h3 style="margin-top:0">1 · Browser meter (for anyone)</h3>
+<p class="note">Install the <a href="#extension">ComputeCarbon extension</a> (version 0.2+). On <b>chat.ai.duke.edu</b> a small meter shows each answer’s electricity, carbon and water. It reads the model name DukeGPT shows and the token counts DukeGPT itself reports for each answer (<b>● provider-reported</b>, including hidden instructions), so it is more exact than on ChatGPT or Claude.</p>
+<p class="note">Self-hosted open models (names like “70B”) are estimated from their size with a data center overhead of 1.1–1.8 (<b>■ assumed</b>); their water is shown as <b>not available</b>, never zero.</p></div>
+<div class="panel"><h3 style="margin-top:0">2 · AI Gateway connector (for API users)</h3>
+<p class="note">For people with a key from Duke’s <a href="https://dashboard.ai.duke.edu/api-keys" rel="noopener">AI Gateway dashboard</a>. It lists the models your key can use, compares their modeled footprint without sending any request, and turns each answer’s reported usage into a receipt. The key stays on your own computer or server.</p>
+<pre class="note" style="white-space:pre-wrap;background:#f4f8fa;padding:8px;border-radius:8px">export DUKE_AI_GATEWAY_KEY=…   # never in a web page
+python -m computecarbon.duke_gateway models
+python -m computecarbon.duke_gateway compare</pre>
+<p class="note">Requests that cost money are blocked unless you turn charges on yourself.</p></div>
+<div class="panel"><h3 style="margin-top:0">3 · Open WebUI plugin (for Duke OIT)</h3>
+<p class="note">DukeGPT runs Open WebUI. This one-file <a href="https://docs.openwebui.com/reference/plugins/filter/" rel="noopener">filter function</a> adds a line under every answer with its estimated electricity, carbon and water, for every user at once, with no browser extension. An administrator can enter the real grid and model sizes so the estimate improves.</p>
+<p class="note"><a href="integrations/openwebui/computecarbon_filter.py" download>Download the plugin (.py)</a> · Tested on a separate local Open WebUI only. It has not been installed on DukeGPT; that needs Duke OIT.</p></div>
+</div>
+<p class="note">What Duke OIT would need to share to replace the assumptions with measurements, and how a pilot would work: <a href="https://github.com/willbreeden935-droid/computecarbon-ai/blob/main/DUKE_OIT_PILOT_PROPOSAL.md" rel="noopener">DukeGPT pilot proposal</a>.</p>
 <div class="cols">
 <div class="panel"><h3 style="margin-top:0">◆ What Duke has published</h3><ul class="note" id="dg-facts" style="padding-left:18px"></ul></div>
 <div class="panel"><h3 style="margin-top:0">? What is not public (needed for real results)</h3><ul class="note" id="dg-unknown" style="padding-left:18px"></ul></div>

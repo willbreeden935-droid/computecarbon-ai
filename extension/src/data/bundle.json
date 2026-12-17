@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "version": "2026-12-17",
- "generated": "2026-12-17T15:03:42Z",
+ "generated": "2026-12-17T15:50:10Z",
  "calc_version": "cc-ext-calc-1",
  "about": "ComputeCarbon public data bundle. Energy and water coefficients follow EcoLogits 0.12 (energy per request = a + b x output tokens, facility level, provider PUE included; water = onsite cooling + electricity generation, consumption). Values are modeled estimates, not measurements.",
  "sources": {
@@ -460,6 +460,11 @@
    "provider": "Anthropic",
    "model": "claude-sonnet-5-5",
    "note": "Claude did not show which model answered; assumed its default model."
+  },
+  "dukegpt": {
+   "provider": "Duke",
+   "model": null,
+   "note": "DukeGPT did not show which model answered."
   }
  },
  "prefill_ratio": {
@@ -497,6 +502,10 @@
   "claude": {
    "level": 5,
    "note": "Anthropic does not say where a claude.ai conversation is processed. It uses several cloud providers; a browser cannot see which one served a message."
+  },
+  "dukegpt": {
+   "level": 5,
+   "note": "Duke has not published where each DukeGPT model runs. Some models run on Duke's own servers and others in the cloud; a browser cannot tell which. Duke OIT could verify this (see the DukeGPT pilot proposal)."
   }
  },
  "tokens": {
@@ -533,11 +542,13 @@
  },
  "token_family": {
   "OpenAI": "o200k_base",
-  "Anthropic": "o200k_base"
+  "Anthropic": "o200k_base",
+  "Duke": "o200k_base"
  },
  "token_note": {
   "OpenAI": "Counted with OpenAI's o200k tokenizer on the visible text.",
-  "Anthropic": "Anthropic's tokenizer is not public; estimated from visible text with a measured characters-per-token ratio (range p10-p90)."
+  "Anthropic": "Anthropic's tokenizer is not public; estimated from visible text with a measured characters-per-token ratio (range p10-p90).",
+  "Duke": "Provider-reported by DukeGPT when it shows usage for the answer; otherwise estimated from visible text."
  },
  "task_rules": [
   [
@@ -585,5 +596,216 @@
    "\\b(research|compare|analy[sz]e|explain|overview|pros and cons|what are|why does|how does|report)\\b",
    "asks for research or explanation"
   ]
- ]
+ ],
+ "duke": {
+  "models": [
+   {
+    "match": "gpt-4o",
+    "label": "gpt-4o",
+    "energy_kwh": {
+     "a_low": 7.124999999999753e-06,
+     "b_low": 1.4457702201516517e-06,
+     "a_high": 7.125000000000187e-06,
+     "b_high": 2.4078519237508884e-06
+    },
+    "water_l": {
+     "a_low": 2.5694649999999722e-05,
+     "b_low": 5.213832952592229e-06,
+     "a_high": 2.5694649999997987e-05,
+     "b_high": 8.683356130892039e-06
+    },
+    "method": "modeled (EcoLogits 0.12, provider PUE included)"
+   },
+   {
+    "match": "gpt-4o-mini",
+    "label": "gpt-4o-mini",
+    "energy_kwh": {
+     "a_low": 4.3750000000000386e-07,
+     "b_low": 6.495220552115724e-08,
+     "a_high": 4.3750000000000386e-07,
+     "b_high": 7.861813881091914e-08
+    },
+    "water_l": {
+     "a_low": 1.5777416666666686e-06,
+     "b_low": 2.3423497369743201e-07,
+     "a_high": 1.5777416666666686e-06,
+     "b_high": 2.8351797338919067e-07
+    },
+    "method": "modeled (EcoLogits 0.12, provider PUE included)"
+   },
+   {
+    "match": "gpt-4.1",
+    "label": "gpt-4.1",
+    "energy_kwh": {
+     "a_low": 1.3624999999999748e-05,
+     "b_low": 1.3393797648576904e-06,
+     "a_high": 1.3624999999999748e-05,
+     "b_high": 2.1156047757161653e-06
+    },
+    "water_l": {
+     "a_low": 4.913538333333259e-05,
+     "b_low": 4.830160600014127e-06,
+     "a_high": 4.9135383333333456e-05,
+     "b_high": 7.629434982506016e-06
+    },
+    "method": "modeled (EcoLogits 0.12, provider PUE included)"
+   },
+   {
+    "match": "gpt-4.1-mini",
+    "label": "gpt-4.1-mini",
+    "energy_kwh": {
+     "a_low": 1.4843750000000208e-06,
+     "b_low": 1.7457893621689552e-07,
+     "a_high": 2.96875000000015e-06,
+     "b_high": 5.459473118063621e-07
+    },
+    "water_l": {
+     "a_low": 5.3530520833335645e-06,
+     "b_low": 6.295781983811162e-07,
+     "a_high": 1.0706104166667563e-05,
+     "b_high": 1.9688315923235564e-06
+    },
+    "method": "modeled (EcoLogits 0.12, provider PUE included)"
+   },
+   {
+    "match": "mistral-small-latest",
+    "label": "mistral-small-latest",
+    "energy_kwh": {
+     "a_low": 0.0,
+     "b_low": 3.447233269386098e-07,
+     "a_high": 0.0,
+     "b_high": 3.447233269386098e-07
+    },
+    "water_l": {
+     "a_low": 0.0,
+     "b_low": 2.1059445217961513e-06,
+     "a_high": 0.0,
+     "b_high": 2.1059445217961513e-06
+    },
+    "method": "modeled (EcoLogits 0.12, provider PUE included)"
+   },
+   {
+    "match": "mistral-medium-latest",
+    "label": "mistral-medium-latest",
+    "energy_kwh": {
+     "a_low": 0.0,
+     "b_low": 6.356113597390543e-07,
+     "a_high": 0.0,
+     "b_high": 8.701984829652193e-07
+    },
+    "water_l": {
+     "a_low": 0.0,
+     "b_low": 3.8830045907286184e-06,
+     "a_high": 0.0,
+     "b_high": 5.316117549545125e-06
+    },
+    "method": "modeled (EcoLogits 0.12, provider PUE included)"
+   },
+   {
+    "match": "mistral-large-latest",
+    "label": "mistral-large-latest",
+    "energy_kwh": {
+     "a_low": 3.238333333333357e-05,
+     "b_low": 3.0774085986025716e-06,
+     "a_high": 3.238333333333357e-05,
+     "b_high": 3.0774085986025716e-06
+    },
+    "water_l": {
+     "a_low": 0.00019783257500000095,
+     "b_low": 1.880015442270782e-05,
+     "a_high": 0.00019783257500000095,
+     "b_high": 1.880015442270782e-05
+    },
+    "method": "modeled (EcoLogits 0.12, provider PUE included)"
+   }
+  ],
+  "size_table": [
+   {
+    "params_b": 0.5,
+    "energy_kwh": {
+     "a_low": 0.0,
+     "b_low": 7.338120351296414e-08,
+     "a_high": 0.0,
+     "b_high": 1.2007833302121403e-07
+    }
+   },
+   {
+    "params_b": 1,
+    "energy_kwh": {
+     "a_low": 0.0,
+     "b_low": 7.393733677923307e-08,
+     "a_high": 0.0,
+     "b_high": 1.2098836927510864e-07
+    }
+   },
+   {
+    "params_b": 3,
+    "energy_kwh": {
+     "a_low": 0.0,
+     "b_low": 7.616186984430874e-08,
+     "a_high": 0.0,
+     "b_high": 1.2462851429068702e-07
+    }
+   },
+   {
+    "params_b": 8,
+    "energy_kwh": {
+     "a_low": 0.0,
+     "b_low": 8.172320250699802e-08,
+     "a_high": 0.0,
+     "b_high": 1.337288768296331e-07
+    }
+   },
+   {
+    "params_b": 14,
+    "energy_kwh": {
+     "a_low": 0.0,
+     "b_low": 8.839680170222512e-08,
+     "a_high": 0.0,
+     "b_high": 1.4464931187636838e-07
+    }
+   },
+   {
+    "params_b": 32,
+    "energy_kwh": {
+     "a_low": 0.0,
+     "b_low": 1.0841759928790643e-07,
+     "a_high": 0.0,
+     "b_high": 1.7741061701657417e-07
+    }
+   },
+   {
+    "params_b": 70,
+    "energy_kwh": {
+     "a_low": 0.0,
+     "b_low": 6.027349100973791e-07,
+     "a_high": 0.0,
+     "b_high": 9.862934892502567e-07
+    }
+   },
+   {
+    "params_b": 123,
+    "energy_kwh": {
+     "a_low": 0.0,
+     "b_low": 8.385354149954035e-07,
+     "a_high": 0.0,
+     "b_high": 1.3721488609015693e-06
+    }
+   },
+   {
+    "params_b": 405,
+    "energy_kwh": {
+     "a_low": 0.0,
+     "b_low": 8.3726882547924e-06,
+     "a_high": 0.0,
+     "b_high": 1.3700762598751199e-05
+    }
+   }
+  ],
+  "size_method": "EcoLogits method from the parameter count in the model name; PUE 1.1-1.8 assumed (on-premises or unknown host).",
+  "nc_grid_kg_per_kwh": 0.28415,
+  "nc_grid_source": "EPA eGRID 2023, North Carolina state average (used only as the assumed central value for self-hosted models)",
+  "us_grid_kg_per_kwh": 0.3844,
+  "facts": "Duke OIT describes DukeGPT as combining on-premises open-source models with cloud-based models through Duke's AI Gateway (LiteLLM). Which model runs where, the cloud regions, hardware and energy data are not published."
+ }
 }

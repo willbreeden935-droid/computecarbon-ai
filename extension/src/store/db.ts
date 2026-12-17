@@ -21,7 +21,7 @@ export interface UsageRecord {
   thinking: boolean;
   energy_wh: Range;
   co2e_g: Range;
-  water_ml: Range;
+  water_ml: Range | null;      // null = not available
   location_level: number;
   calc_version: string;
   bundle_version: string;

@@ -4,7 +4,7 @@ import { Meter } from '../src/ui/meter';
 import type { Settings, UsageRecord } from '../src/store/db';
 
 export default defineContentScript({
-  matches: ['https://chatgpt.com/*', 'https://chat.openai.com/*', 'https://claude.ai/*'],
+  matches: ['https://chatgpt.com/*', 'https://chat.openai.com/*', 'https://claude.ai/*', 'https://chat.ai.duke.edu/*'],
   runAt: 'document_idle',
   async main() {
     const A = adapterFor(location.hostname);
@@ -29,7 +29,7 @@ class Tracker {
   private seen = new Map<string, Seen>();
   private convo = '';
   private meter: Meter;
-  private convoTotals = { n: 0, energy: zero(), co2e: zero(), water: zero() };
+  private convoTotals = { n: 0, energy: zero(), co2e: zero(), water: zero(), waterMissing: 0 };
   private timer: number | undefined;
   private started = 0;
 
@@ -72,7 +72,7 @@ class Tracker {
     this.convo = this.A.conversationId(location);
     this.seen.clear();
     this.A.assistantMessages(document).forEach((el, i) => this.seen.set(this.A.messageKey(el, i), { state: 'preexisting', text: this.A.answerText(el), lastChange: 0, attempt: 1, interrupted: false }));
-    this.convoTotals = { n: 0, energy: zero(), co2e: zero(), water: zero() };
+    this.convoTotals = { n: 0, energy: zero(), co2e: zero(), water: zero(), waterMissing: 0 };
     this.meter.update({ convo: this.convoTotals, last: null, lastStatus: '', generating: false });
   }
 
@@ -127,7 +127,9 @@ class Tracker {
     if (this.settings.paused) return;
     const { prompt } = this.contextFor(el, i, msgs);
     // Exact token counts for the visible text where the real tokenizer is public (OpenAI).
-    const counts = await this.send<{ prompt: number | null; output: number | null }>({ type: 'tokens:count', provider: this.A.provider, prompt, output: s.text }).catch(() => ({ prompt: null, output: null }));
+    const reported = this.A.reportedUsage?.(el) ?? null;
+    const counts = reported ? { prompt: null, output: null }
+      : await this.send<{ prompt: number | null; output: number | null }>({ type: 'tokens:count', provider: this.A.provider, prompt, output: s.text }).catch(() => ({ prompt: null, output: null }));
     const fp = estimateTurn({ ...this.turnInput(el, i, msgs, s.text, counts), status: s.interrupted ? 'interrupted' : 'complete' });
     s.fp = fp;
     const cat = classify(prompt);
@@ -136,13 +138,13 @@ class Tracker {
       conversation: this.convo, ts: Date.now(), platform: this.A.platform, provider: fp.model.provider,
       model_id: fp.model.id, model_label: fp.model.label, model_source: fp.model.source, category: cat.category,
       status: s.interrupted ? 'interrupted' : 'complete', attempt: s.attempt,
-      input_tokens: fp.tokens.input, output_tokens: fp.tokens.output, token_label: counts.output != null ? 'browser-observed (exact tokenizer, visible text)' : 'modeled (visible text, measured chars/token)',
+      input_tokens: fp.tokens.input, output_tokens: fp.tokens.output, token_label: fp.tokens.label === 'provider-reported' ? 'provider-reported (usage shown by the site)' : counts.output != null ? 'browser-observed (exact tokenizer, visible text)' : 'modeled (visible text, measured chars/token)',
       thinking: this.A.thinkingShown(el), energy_wh: fp.energy_wh, co2e_g: fp.co2e_g, water_ml: fp.water_ml,
       location_level: fp.location.level, calc_version: fp.calc_version, bundle_version: fp.bundle_version,
     };
     await this.send({ type: 'usage:put', record: rec });
     const t = this.convoTotals;
-    this.convoTotals = { n: t.n + 1, energy: addRange(t.energy, fp.energy_wh), co2e: addRange(t.co2e, fp.co2e_g), water: addRange(t.water, fp.water_ml) };
+    this.convoTotals = { n: t.n + 1, energy: addRange(t.energy, fp.energy_wh), co2e: addRange(t.co2e, fp.co2e_g), water: fp.water_ml ? addRange(t.water, fp.water_ml) : t.water, waterMissing: t.waterMissing + (fp.water_ml ? 0 : 1) };
     this.meter.update({ last: fp, generating: false, lastStatus: s.interrupted ? '(stopped early)' : s.attempt > 1 ? `(attempt ${s.attempt})` : '(finished)', convo: this.convoTotals });
     this.refreshToday();
   }
@@ -154,6 +156,7 @@ class Tracker {
       platform: this.A.platform, modelShown: this.A.modelShown(el, document),
       promptTokens: tokensFromText(prompt, P, exact.prompt).range as Range, contextTokens: tokensFromText(context, P).range as Range,
       outputTokens: tokensFromText(text, P, exact.output).range as Range, thinkingShown: this.A.thinkingShown(el), status: 'complete' as const,
+      reported: this.A.reportedUsage?.(el) ?? null,
     };
   }
 

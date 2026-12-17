@@ -95,3 +95,45 @@ describe('adapters', () => {
     expect(adapterFor('gemini.google.com')).toBeNull();
   });
 });
+
+describe('DukeGPT', () => {
+  it('only the exact DukeGPT host gets the Duke adapter', () => {
+    expect(adapterFor('chat.ai.duke.edu')?.platform).toBe('dukegpt');
+    expect(adapterFor('chat.ai.duke.edu.evil.com')).toBeNull();
+    expect(adapterFor('dashboard.ai.duke.edu')).toBeNull();
+  });
+  it('matches known model names (with gateway prefixes and versions) but not look-alikes', () => {
+    expect(resolveModel('dukegpt', 'gpt-4o').source).toBe('page');
+    expect(resolveModel('dukegpt', 'azure/gpt-4o-2024-08-06').method).not.toBe('range');
+    const nano = resolveModel('dukegpt', 'gpt-4.1-nano');
+    expect(nano.model.energy_kwh).not.toEqual(resolveModel('dukegpt', 'gpt-4.1').model.energy_kwh);
+  });
+  it('uses the parameter count for self-hosted models; water unavailable, not zero', () => {
+    const r = resolveModel('dukegpt', 'Llama-3.3-70B-Instruct');
+    expect(r.method).toBe('size');
+    const f = estimateTurn({ ...base, platform: 'dukegpt', modelShown: 'Llama-3.3-70B-Instruct' });
+    expect(f.water_ml).toBeNull();
+    expect(f.labels.water).toBe('unavailable');
+    expect(f.limitations.join(' ')).toMatch(/1\.1–1\.8 \(assumed\)/);
+    const small = estimateTurn({ ...base, platform: 'dukegpt', modelShown: 'Llama-3.1-8B-Instruct' });
+    expect(small.energy_wh.central).toBeLessThan(f.energy_wh.central);
+  });
+  it('an unknown or hidden model gives a wide range labeled assumed', () => {
+    const f = estimateTurn({ ...base, platform: 'dukegpt', modelShown: null });
+    expect(f.model.source).toBe('assumed');
+    expect(f.labels.energy).toBe('assumed');
+    expect(f.energy_wh.high / f.energy_wh.low).toBeGreaterThan(5);
+  });
+  it('provider-reported usage replaces visible-text guesses and hidden-input padding', () => {
+    const f = estimateTurn({ ...base, platform: 'dukegpt', modelShown: 'gpt-4o', reported: { input: 900, output: 132 } });
+    expect(f.tokens.label).toBe('provider-reported');
+    expect(f.tokens.input).toEqual(R(900));
+    expect(f.tokens.output).toEqual(R(132));
+    expect(f.tokens.hidden_input).toEqual(R(0));
+    const thinking = estimateTurn({ ...base, platform: 'dukegpt', modelShown: 'gpt-4o', thinkingShown: true, reported: { input: 900, output: 132 } });
+    expect(thinking.tokens.output).toEqual(R(132)); // reported output already includes reasoning
+  });
+  it('location stays level 5 (unknown)', () => {
+    expect(estimateTurn({ ...base, platform: 'dukegpt', modelShown: 'gpt-4o' }).location.level).toBe(5);
+  });
+});
