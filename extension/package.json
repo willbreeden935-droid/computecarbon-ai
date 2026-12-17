@@ -1,0 +1,25 @@
+{
+  "name": "computecarbon-extension",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ComputeCarbon: an environmental meter for AI chats (estimates, not measurements)",
+  "scripts": {
+    "dev": "wxt",
+    "build": "wxt build",
+    "zip": "wxt zip",
+    "test": "vitest run",
+    "test:e2e": "node tests/e2e.mjs",
+    "postinstall": "wxt prepare"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.10",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "wxt": "^0.21.5"
+  },
+  "dependencies": {
+    "dexie": "^4.4.7",
+    "js-tiktoken": "^1.0.21"
+  }
+}

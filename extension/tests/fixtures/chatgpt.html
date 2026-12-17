@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><title>ChatGPT (test fixture)</title></head>
+<body><!-- Test fixture that imitates the parts of chatgpt.com's page structure the adapter reads. Not the real site. -->
+<main id="thread">
+ <article data-testid="conversation-turn-1"><div data-message-author-role="user" data-message-id="u-old"><div>Old question that was already here</div></div></article>
+ <article data-testid="conversation-turn-2"><div data-message-author-role="assistant" data-message-id="a-old" data-message-model-slug="gpt-6-2-sol"><div class="markdown">An old answer that must not be counted as new usage.</div></div></article>
+</main>
+<form><button type="button" id="send">Send</button></form>
+<script>
+let n = 0;
+window.__send = (prompt, answer, opts = {}) => new Promise(done => {
+  n++;
+  const t = document.getElementById('thread');
+  const u = document.createElement('article');
+  u.innerHTML = `<div data-message-author-role="user" data-message-id="u${n}"><div></div></div>`;
+  u.querySelector('div div').textContent = prompt; t.appendChild(u);
+  const a = document.createElement('article');
+  a.innerHTML = `<div data-message-author-role="assistant" data-message-id="a${n}" ${opts.model ? `data-message-model-slug="${opts.model}"` : ''}><div class="markdown"></div></div>`;
+  t.appendChild(a);
+  const stop = document.createElement('button'); stop.setAttribute('data-testid', 'stop-button'); stop.textContent = 'Stop';
+  document.querySelector('form').appendChild(stop);
+  const md = a.querySelector('.markdown'); const words = answer.split(' '); let i = 0;
+  stop.addEventListener('click', () => { clearInterval(tick); stop.remove(); done(); });
+  const tick = setInterval(() => {
+    md.textContent = words.slice(0, ++i).join(' ');
+    if (i >= words.length || (opts.stopAt && i >= opts.stopAt)) { clearInterval(tick); stop.remove(); done(); }
+  }, opts.ms || 30);
+  if (opts.stopAt) window.__stopBtn = stop;
+});
+</script></body></html>

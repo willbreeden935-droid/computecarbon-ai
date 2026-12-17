@@ -1,0 +1,589 @@
+{
+ "schema": 1,
+ "version": "2026-12-17",
+ "generated": "2026-12-17T15:03:42Z",
+ "calc_version": "cc-ext-calc-1",
+ "about": "ComputeCarbon public data bundle. Energy and water coefficients follow EcoLogits 0.12 (energy per request = a + b x output tokens, facility level, provider PUE included; water = onsite cooling + electricity generation, consumption). Values are modeled estimates, not measurements.",
+ "sources": {
+  "energy": "https://ecologits.ai/latest/methodology/llm_inference/",
+  "token_calibration": "computecarbon/data/token_calibration.json (measured 2026-12-17)",
+  "grid": "EPA eGRID 2023, Ember 2025, EIA-930 (see DATA_SOURCES.md)",
+  "prefill": "Measured: Apple M1 chip power, 800 runs, 2.4-4.4% of decode energy per token; CPU timing 10-11%"
+ },
+ "models": [
+  {
+   "id": "claude-haiku-5-5",
+   "label": "Claude Haiku 5.5",
+   "provider": "Anthropic",
+   "tier": 3,
+   "reasoning": "extended thinking (billed as output)",
+   "energy_kwh": {
+    "a_low": 9.509114583333375e-07,
+    "b_low": 5.496182117925353e-08,
+    "a_high": 1.989062500000005e-06,
+    "b_high": 1.4742260283721938e-07
+   },
+   "water_l": {
+    "a_low": 3.0917612369791474e-06,
+    "b_low": 1.787009997057262e-07,
+    "a_high": 7.972989531250096e-06,
+    "b_high": 5.90931088938018e-07
+   },
+   "embodied_kg": {
+    "a_low": 2.180989583333332e-07,
+    "b_low": 1.0500672043010753e-09,
+    "a_high": 4.361979166666664e-07,
+    "b_high": 2.1001344086021507e-09
+   },
+   "home_grid_kg_per_kwh": 0.3844,
+   "home_zone": "USA",
+   "warnings": [
+    "model-arch-not-released"
+   ]
+  },
+  {
+   "id": "claude-sonnet-5-5",
+   "label": "Claude Sonnet 5.5",
+   "provider": "Anthropic",
+   "tier": 4,
+   "reasoning": "extended thinking (billed as output)",
+   "energy_kwh": {
+    "a_low": 1.5555208333333653e-05,
+    "b_low": 1.1039921158038387e-06,
+    "a_high": 1.626875000000031e-05,
+    "b_high": 1.7674144046912494e-06
+   },
+   "water_l": {
+    "a_low": 5.057567635416774e-05,
+    "b_low": 3.5894824903628718e-06,
+    "a_high": 6.521191437500011e-05,
+    "b_high": 7.0845318063076365e-06
+   },
+   "embodied_kg": {
+    "a_low": 3.5677083333333416e-06,
+    "b_low": 2.50400641025641e-08,
+    "a_high": 3.5677083333333416e-06,
+    "b_high": 2.50400641025641e-08
+   },
+   "home_grid_kg_per_kwh": 0.3844,
+   "home_zone": "USA",
+   "warnings": [
+    "model-arch-multimodal",
+    "model-arch-not-released"
+   ]
+  },
+  {
+   "id": "claude-opus-5-5",
+   "label": "Claude Opus 5.5",
+   "provider": "Anthropic",
+   "tier": 5,
+   "reasoning": "extended thinking (billed as output)",
+   "energy_kwh": {
+    "a_low": 5.154791666666693e-05,
+    "b_low": 2.977288340238907e-06,
+    "a_high": 5.391249999999945e-05,
+    "b_high": 5.814249617939842e-06
+   },
+   "water_l": {
+    "a_low": 0.0001676011464583349,
+    "b_low": 9.680254245536644e-06,
+    "a_high": 0.00021610371624999208,
+    "b_high": 2.3305929972491404e-05
+   },
+   "embodied_kg": {
+    "a_low": 1.1822916666666668e-05,
+    "b_low": 3.975826972010178e-08,
+    "a_high": 1.1822916666666668e-05,
+    "b_high": 3.975826972010178e-08
+   },
+   "home_grid_kg_per_kwh": 0.3844,
+   "home_zone": "USA",
+   "warnings": [
+    "model-arch-multimodal",
+    "model-arch-not-released"
+   ]
+  },
+  {
+   "id": "gpt-6-luna",
+   "label": "GPT-6 Luna",
+   "provider": "OpenAI",
+   "tier": 2,
+   "reasoning": "reasoning tokens billed as output",
+   "energy_kwh": {
+    "a_low": 3.39062500000003e-06,
+    "b_low": 1.2650179171018714e-07,
+    "a_high": 3.39062500000003e-06,
+    "b_high": 1.363412636788157e-07
+   },
+   "water_l": {
+    "a_low": 1.2227497916666736e-05,
+    "b_low": 4.561991947180576e-07,
+    "a_high": 1.2227497916666736e-05,
+    "b_high": 4.916829544961237e-07
+   },
+   "embodied_kg": {
+    "a_low": 7.063802083333328e-07,
+    "b_low": 5.00801282051282e-09,
+    "a_high": 7.063802083333328e-07,
+    "b_high": 5.00801282051282e-09
+   },
+   "home_grid_kg_per_kwh": 0.3844,
+   "home_zone": "USA",
+   "warnings": [
+    "model-arch-multimodal",
+    "model-arch-not-released"
+   ]
+  },
+  {
+   "id": "gpt-6-2-sol",
+   "label": "GPT-6.2 Sol",
+   "provider": "OpenAI",
+   "tier": 4,
+   "reasoning": "reasoning tokens billed as output",
+   "energy_kwh": {
+    "a_low": 3.199999999999991e-05,
+    "b_low": 1.3625254951006094e-06,
+    "a_high": 3.199999999999991e-05,
+    "b_high": 2.1715487458545127e-06
+   },
+   "water_l": {
+    "a_low": 0.00011540053333333397,
+    "b_low": 4.913630275464823e-06,
+    "a_high": 0.00011540053333333397,
+    "b_high": 7.831183857216933e-06
+   },
+   "embodied_kg": {
+    "a_low": 6.666666666666689e-06,
+    "b_low": 3.519144144144143e-08,
+    "a_high": 6.666666666666689e-06,
+    "b_high": 3.519144144144143e-08
+   },
+   "home_grid_kg_per_kwh": 0.3844,
+   "home_zone": "USA",
+   "warnings": [
+    "model-arch-multimodal",
+    "model-arch-not-released"
+   ]
+  },
+  {
+   "id": "gpt-6-2-astra",
+   "label": "GPT-6.2 Astra",
+   "provider": "OpenAI",
+   "tier": 5,
+   "reasoning": "reasoning tokens billed as output",
+   "energy_kwh": {
+    "a_low": 0.0002255,
+    "b_low": 9.830955435254397e-06,
+    "a_high": 0.00022549999999999654,
+    "b_high": 2.207563166288105e-05
+   },
+   "water_l": {
+    "a_low": 0.0008132131333333376,
+    "b_low": 3.545304688764342e-05,
+    "a_high": 0.0008132131333332959,
+    "b_high": 7.961061461145918e-05
+   },
+   "embodied_kg": {
+    "a_low": 4.697916666666674e-05,
+    "b_low": 3.063725490196078e-07,
+    "a_high": 4.697916666666674e-05,
+    "b_high": 3.063725490196078e-07
+   },
+   "home_grid_kg_per_kwh": 0.3844,
+   "home_zone": "USA",
+   "warnings": [
+    "model-arch-multimodal",
+    "model-arch-not-released"
+   ]
+  },
+  {
+   "id": "gemini-3-5-flash-lite",
+   "label": "Gemini 3.5 Flash-Lite",
+   "provider": "Google",
+   "tier": 2,
+   "reasoning": "thinking tokens billed as output",
+   "energy_kwh": {
+    "a_low": 5.464192708333341e-07,
+    "b_low": 6.851961717014209e-08,
+    "a_high": 2.1856770833333363e-06,
+    "b_high": 4.6027680975357404e-07
+   },
+   "water_l": {
+    "a_low": 2.2122405794270652e-06,
+    "b_low": 2.774094650055487e-07,
+    "a_high": 8.848962317708695e-06,
+    "b_high": 1.8634830260528573e-06
+   },
+   "embodied_kg": {
+    "a_low": 1.2532552083333401e-07,
+    "b_low": 1.3125840053763436e-09,
+    "a_high": 5.013020833333361e-07,
+    "b_high": 5.250336021505374e-09
+   },
+   "home_grid_kg_per_kwh": 0.3844,
+   "home_zone": "USA",
+   "warnings": [
+    "model-arch-multimodal",
+    "model-arch-not-released"
+   ]
+  },
+  {
+   "id": "gemini-3-6-flash",
+   "label": "Gemini 3.6 Flash",
+   "provider": "Google",
+   "tier": 3,
+   "reasoning": "thinking tokens billed as output",
+   "energy_kwh": {
+    "a_low": 3.474374999999988e-05,
+    "b_low": 3.097336385253186e-06,
+    "a_high": 3.474374999999988e-05,
+    "b_high": 5.579980932893262e-06
+   },
+   "water_l": {
+    "a_low": 0.00014066402437499723,
+    "b_low": 1.2539918713231258e-05,
+    "a_high": 0.0001406640243750007,
+    "b_high": 2.259118759364009e-05
+   },
+   "embodied_kg": {
+    "a_low": 7.96875e-06,
+    "b_low": 4.4515669515669526e-08,
+    "a_high": 7.96875e-06,
+    "b_high": 4.4515669515669526e-08
+   },
+   "home_grid_kg_per_kwh": 0.3844,
+   "home_zone": "USA",
+   "warnings": [
+    "model-arch-multimodal",
+    "model-arch-not-released"
+   ]
+  },
+  {
+   "id": "gemini-4-carbon",
+   "label": "Gemini 4 Carbon",
+   "provider": "Google",
+   "tier": 5,
+   "reasoning": "thinking tokens billed as output",
+   "energy_kwh": {
+    "a_low": 0.00018666250000000037,
+    "b_low": 8.377046183642081e-06,
+    "a_high": 0.0001866624999999969,
+    "b_high": 1.9499293757069628e-05
+   },
+   "water_l": {
+    "a_low": 0.0007557243662500018,
+    "b_low": 3.3915424459545396e-05,
+    "a_high": 0.000755724366249988,
+    "b_high": 7.894510904377699e-05
+   },
+   "embodied_kg": {
+    "a_low": 4.281249999999999e-05,
+    "b_low": 1.7959770114942526e-07,
+    "a_high": 4.281249999999999e-05,
+    "b_high": 1.7959770114942526e-07
+   },
+   "home_grid_kg_per_kwh": 0.3844,
+   "home_zone": "USA",
+   "warnings": [
+    "model-arch-multimodal",
+    "model-arch-not-released"
+   ]
+  },
+  {
+   "id": "mistral-large-3",
+   "label": "Mistral Large 3",
+   "provider": "Mistral",
+   "tier": 4,
+   "reasoning": null,
+   "energy_kwh": {
+    "a_low": 1.425833333333279e-05,
+    "b_low": 2.7344578323856877e-06,
+    "a_high": 1.425833333333279e-05,
+    "b_high": 2.7344578323856877e-06
+   },
+   "water_l": {
+    "a_low": 8.710538749999441e-05,
+    "b_low": 1.670503862716765e-05,
+    "a_high": 8.710538749999441e-05,
+    "b_high": 1.670503862716765e-05
+   },
+   "embodied_kg": {
+    "a_low": 3.072916666666686e-06,
+    "b_low": 7.832080200501252e-08,
+    "a_high": 3.072916666666686e-06,
+    "b_high": 7.832080200501252e-08
+   },
+   "home_grid_kg_per_kwh": 0.03526,
+   "home_zone": "SWE",
+   "warnings": [
+    "model-arch-multimodal"
+   ]
+  },
+  {
+   "id": "mistral-medium-3-5",
+   "label": "Mistral Medium 3.5",
+   "provider": "Mistral",
+   "tier": 4,
+   "reasoning": null,
+   "energy_kwh": {
+    "a_low": 1.4500000000000624e-06,
+    "b_low": 5.544742490465128e-07,
+    "a_high": 1.4500000000000624e-06,
+    "b_high": 5.544742490465128e-07
+   },
+   "water_l": {
+    "a_low": 8.858175000000211e-06,
+    "b_low": 3.3873309869293753e-06,
+    "a_high": 8.858175000000211e-06,
+    "b_high": 3.3873309869293753e-06
+   },
+   "embodied_kg": {
+    "a_low": 3.125000000000008e-07,
+    "b_low": 6.084501557632398e-09,
+    "a_high": 3.125000000000008e-07,
+    "b_high": 6.084501557632398e-09
+   },
+   "home_grid_kg_per_kwh": 0.03526,
+   "home_zone": "SWE",
+   "warnings": [
+    "model-arch-multimodal"
+   ]
+  },
+  {
+   "id": "mistral-small-4",
+   "label": "Mistral Small 4",
+   "provider": "Mistral",
+   "tier": 3,
+   "reasoning": null,
+   "energy_kwh": {
+    "a_low": 0.0,
+    "b_low": 3.447233269386098e-07,
+    "a_high": 0.0,
+    "b_high": 3.447233269386098e-07
+   },
+   "water_l": {
+    "a_low": 0.0,
+    "b_low": 2.1059445217961513e-06,
+    "a_high": 0.0,
+    "b_high": 2.1059445217961513e-06
+   },
+   "embodied_kg": {
+    "a_low": 0.0,
+    "b_low": 2.9209227896979932e-08,
+    "a_high": 0.0,
+    "b_high": 2.9209227896979932e-08
+   },
+   "home_grid_kg_per_kwh": 0.03526,
+   "home_zone": "SWE",
+   "warnings": []
+  },
+  {
+   "id": "deepseek-flash",
+   "label": "DeepSeek V4.1 Flash",
+   "provider": "DeepSeek",
+   "tier": 4,
+   "reasoning": "thinking mode default (billed as output)",
+   "energy_kwh": {
+    "a_low": 1.884999999999951e-05,
+    "b_low": 1.7763769554056072e-06,
+    "a_high": 1.8849999999999943e-05,
+    "b_high": 1.9454701033109275e-06
+   },
+   "water_l": {
+    "a_low": 0.00011468502499999839,
+    "b_low": 1.0807630532632144e-05,
+    "a_high": 0.00011468502499999839,
+    "b_high": 1.1836407821483625e-05
+   },
+   "embodied_kg": {
+    "a_low": 4.062500000000004e-06,
+    "b_low": 2.2163120567375884e-08,
+    "a_high": 4.062500000000004e-06,
+    "b_high": 2.2163120567375884e-08
+   },
+   "home_grid_kg_per_kwh": 0.52534,
+   "home_zone": "CHN",
+   "warnings": [
+    "model-arch-multimodal"
+   ]
+  }
+ ],
+ "aliases": {
+  "OpenAI": [
+   [
+    "astra",
+    "gpt-6-2-astra"
+   ],
+   [
+    "6.2-sol",
+    "gpt-6-2-sol"
+   ],
+   [
+    "6-2-sol",
+    "gpt-6-2-sol"
+   ],
+   [
+    "sol",
+    "gpt-6-2-sol"
+   ],
+   [
+    "luna",
+    "gpt-6-luna"
+   ],
+   [
+    "mini",
+    "gpt-6-luna"
+   ]
+  ],
+  "Anthropic": [
+   [
+    "opus",
+    "claude-opus-5-5"
+   ],
+   [
+    "sonnet",
+    "claude-sonnet-5-5"
+   ],
+   [
+    "haiku",
+    "claude-haiku-5-5"
+   ]
+  ]
+ },
+ "platform_defaults": {
+  "chatgpt": {
+   "provider": "OpenAI",
+   "model": "gpt-6-2-sol",
+   "note": "ChatGPT did not show which model answered; assumed its standard model."
+  },
+  "claude": {
+   "provider": "Anthropic",
+   "model": "claude-sonnet-5-5",
+   "note": "Claude did not show which model answered; assumed its default model."
+  }
+ },
+ "prefill_ratio": {
+  "low": 0.01,
+  "central": 0.0385,
+  "high": 0.11,
+  "basis": "Energy to read one input token relative to writing one output token. Central = measured Apple M1 pooled value; range spans GPU-class (assumed) to CPU timing (measured)."
+ },
+ "hidden_input_tokens": {
+  "low": 0,
+  "high": 3000,
+  "basis": "System prompts, memory and tool instructions are sent with every message but are not shown. Size not disclosed; 0-3,000 tokens assumed."
+ },
+ "hidden_reasoning": {
+  "multiplier_high": 4.0,
+  "basis": "Thinking/reasoning modes can write tokens that are not shown. When the page shows that thinking was used, the high end allows up to 4x the visible answer (assumed)."
+ },
+ "grid": {
+  "low": 0.03526,
+  "high": 0.69929,
+  "basis": "Processing location not disclosed, so carbon is a sensitivity range across the grids in our region table; the central value uses the provider's home-country average (EcoLogits default)."
+ },
+ "location_levels": {
+  "1": "Verified execution facility",
+  "2": "Verified execution region",
+  "3": "Contractually constrained region or geography",
+  "4": "Documented possible processing regions",
+  "5": "Unknown processing location"
+ },
+ "platform_location": {
+  "chatgpt": {
+   "level": 5,
+   "note": "OpenAI does not say where a ChatGPT conversation is processed. Data-residency options exist for some business plans, but a browser cannot see which applies."
+  },
+  "claude": {
+   "level": 5,
+   "note": "Anthropic does not say where a claude.ai conversation is processed. It uses several cloud providers; a browser cannot see which one served a message."
+  }
+ },
+ "tokens": {
+  "o200k_base": {
+   "ratio": 4.0949,
+   "p10": 3.1176,
+   "p90": 5.3333
+  },
+  "cl100k_base": {
+   "ratio": 4.0902,
+   "p10": 3.1176,
+   "p90": 5.2632
+  },
+  "llama3": {
+   "ratio": 4.0902,
+   "p10": 3.1176,
+   "p90": 5.2632
+  },
+  "qwen3": {
+   "ratio": 3.7905,
+   "p10": 2.6111,
+   "p90": 5.2333
+  },
+  "gemma3": {
+   "ratio": 3.6897,
+   "p10": 2.6111,
+   "p90": 5.1613
+  },
+  "smollm2": {
+   "ratio": 3.6224,
+   "p10": 2.4854,
+   "p90": 4.7619
+  }
+ },
+ "token_family": {
+  "OpenAI": "o200k_base",
+  "Anthropic": "o200k_base"
+ },
+ "token_note": {
+  "OpenAI": "Counted with OpenAI's o200k tokenizer on the visible text.",
+  "Anthropic": "Anthropic's tokenizer is not public; estimated from visible text with a measured characters-per-token ratio (range p10-p90)."
+ },
+ "task_rules": [
+  [
+   "coding",
+   "```|\\b(code|function|python|javascript|typescript|java|sql|bug|debug|stack trace|regex|script|compile|unit tests?|api|refactor)\\b",
+   "mentions code"
+  ],
+  [
+   "email",
+   "\\b(e-?mails?|reply to|draft (a|an) (message|note|letter)|letters? to|write to (my|the|our)|newsletter)\\b",
+   "asks for an email or message"
+  ],
+  [
+   "summarize",
+   "\\b(summari[sz]e|summary|summaries|tl;?dr|key points|condense|shorten|meeting notes|transcripts?)\\b",
+   "asks for a summary"
+  ],
+  [
+   "spreadsheet",
+   "\\b(spreadsheets?|excel|csv|pivot|columns?|rows?|google sheets?)\\b",
+   "mentions a spreadsheet or table"
+  ],
+  [
+   "finance",
+   "\\b(revenue|profit|margin|npv|irr|cash ?flow|valuation|ebitda|invoices?|financial|forecast|budget)\\b",
+   "mentions financial terms"
+  ],
+  [
+   "environment",
+   "\\b(emissions?|carbon|co2|scope [123]|esg|sustainab\\w*|climate|energy use)\\b",
+   "mentions emissions or sustainability"
+  ],
+  [
+   "rag",
+   "\\b(according to|based on (the|this|these|our) (documents?|text|context|polic(y|ies)|files?)|in the (attached|document|policy)|knowledge base|company docs?)\\b",
+   "asks about supplied documents"
+  ],
+  [
+   "math",
+   "\\b(calculate|solve|equation|probability|prove|integral|derivative)\\b|\\d\\s*[+\\-*/x^]\\s*\\d",
+   "asks for a calculation"
+  ],
+  [
+   "research",
+   "\\b(research|compare|analy[sz]e|explain|overview|pros and cons|what are|why does|how does|report)\\b",
+   "asks for research or explanation"
+  ]
+ ]
+}

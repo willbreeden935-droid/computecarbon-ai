@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My AI footprint · ComputeCarbon</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main class="wrap">
+<header><h1>⚡ My AI footprint</h1><p class="lede">Estimates for the AI answers this browser saw on ChatGPT and Claude while ComputeCarbon was on. Stored only on this device. No prompts or answers are saved, only numbers.</p></header>
+<section class="ctl" aria-label="Period">
+  <label>Period <select id="period"><option value="day">Today</option><option value="week">Last 7 days</option><option value="month">Last 30 days</option><option value="year">Last 365 days</option><option value="all" selected>All time</option></select></label>
+</section>
+<section id="kpis" class="kpis" aria-live="polite"></section>
+<section class="card"><h2>Daily trend</h2><div id="trend"></div></section>
+<div class="cols">
+<section class="card"><h2>By AI service</h2><div id="byProvider"></div></section>
+<section class="card"><h2>By model</h2><div id="byModel"></div></section>
+<section class="card"><h2>By task type</h2><div id="byCategory"></div></section>
+</div>
+<section class="card"><h2>What could change it <span class="tag">scenario</span></h2><div id="savings"></div></section>
+<section class="card"><h2>Your data</h2>
+  <div class="btns"><button id="pause"></button><button id="csv">Export CSV</button><button id="json">Export JSON</button><button id="clear">Delete all records</button></div>
+  <div class="btns"><label><input type="checkbox" id="upd"> Check for updated public data once a day (downloads numbers only from ComputeCarbon’s website)</label></div>
+  <div class="btns" id="sites"></div>
+  <p class="note" id="bundle"></p>
+</section>
+<section class="card"><h2>How to read these numbers</h2>
+<ul class="note">
+<li><b>▲ modeled</b>: electricity, carbon and water are calculated from public research (EcoLogits), the model, and the number of words read and written. AI companies do not publish per-message measurements.</li>
+<li><b>◆ shown on page</b> / <b>■ assumed</b>: whether the AI site showed which model answered, or we assumed its default.</li>
+<li><b>? location</b>: ChatGPT and Claude do not say which data center processed a message, so carbon is a range across possible grids. Nothing here identifies a data center.</li>
+<li>Ranges run from low to high. Totals use the central value, with the full range shown beside it.</li>
+<li>Only answers that finished while ComputeCarbon was running are counted. Use on other devices, apps or in the API is not included.</li>
+</ul></section>
+</main>
+<script type="module" src="./main.ts"></script>
+</body></html>

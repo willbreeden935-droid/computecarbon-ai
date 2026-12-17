@@ -1,0 +1,97 @@
+import { describe, expect, it } from 'vitest';
+import B from '../src/data/bundle.json';
+import { classify, estimateTurn, fmt, resolveModel, tokensFromText, type Range } from '../src/engine';
+import { adapterFor } from '../src/adapters';
+
+const R = (x: number): Range => ({ low: x, central: x, high: x });
+const base = { promptTokens: R(50), contextTokens: R(0), outputTokens: R(400), status: 'complete' as const };
+
+describe('model resolution', () => {
+  it('matches page labels to the catalog and labels the source', () => {
+    expect(resolveModel('claude', 'Opus 5.5').model.id).toBe('claude-opus-5-5');
+    expect(resolveModel('claude', 'Claude Sonnet 5.5').source).toBe('page');
+    expect(resolveModel('chatgpt', 'gpt-6-2-astra').model.id).toBe('gpt-6-2-astra');
+  });
+  it('falls back to the platform default and says it is assumed', () => {
+    const r = resolveModel('chatgpt', null);
+    expect(r.source).toBe('assumed');
+    expect(r.model.id).toBe(B.platform_defaults.chatgpt.model);
+    expect(resolveModel('chatgpt', 'some-future-model').source).toBe('assumed');
+  });
+  it('never maps a Claude page to an OpenAI model', () => {
+    expect(resolveModel('claude', 'gpt-6-2-sol').model.provider).toBe('Anthropic');
+  });
+});
+
+describe('tokens', () => {
+  it('uses the exact count when given', () => {
+    const t = tokensFromText('hello world', 'OpenAI', 2);
+    expect(t.range).toEqual({ low: 2, central: 2, high: 2 });
+    expect(t.label).toBe('browser-observed');
+  });
+  it('estimates a range from measured chars/token otherwise', () => {
+    const t = tokensFromText('x'.repeat(4000), 'Anthropic');
+    expect(t.label).toBe('modeled');
+    expect(t.range.low).toBeLessThan(t.range.central);
+    expect(t.range.central).toBeLessThan(t.range.high);
+    expect(t.range.central).toBe(Math.round(4000 / B.tokens.o200k_base.ratio));
+  });
+});
+
+describe('footprint', () => {
+  it('equals the EcoLogits coefficients plus a labeled prefill term (PUE applied once, inside the coefficients)', () => {
+    const f = estimateTurn({ platform: 'claude', modelShown: 'Sonnet 5.5', ...base });
+    const m = B.models.find(x => x.id === 'claude-sonnet-5-5')!;
+    const e = m.energy_kwh, pr = B.prefill_ratio, hid = B.hidden_input_tokens;
+    const lowKwh = e.a_low + e.b_low * 400 + pr.low * e.b_low * (50 + hid.low);
+    expect(f.energy_wh.low).toBeCloseTo(lowKwh * 1000, 9);
+    expect(f.co2e_g.low).toBeCloseTo(lowKwh * B.grid.low * 1000, 9);
+    expect(f.energy_wh.low).toBeLessThan(f.energy_wh.central);
+    expect(f.energy_wh.central).toBeLessThan(f.energy_wh.high);
+  });
+  it('grows with output and with a larger model', () => {
+    const a = estimateTurn({ platform: 'claude', modelShown: 'Haiku 5.5', ...base });
+    const b = estimateTurn({ platform: 'claude', modelShown: 'Opus 5.5', ...base });
+    const c = estimateTurn({ platform: 'claude', modelShown: 'Haiku 5.5', ...base, outputTokens: R(800) });
+    expect(b.energy_wh.central).toBeGreaterThan(a.energy_wh.central);
+    expect(c.energy_wh.central).toBeGreaterThan(a.energy_wh.central);
+  });
+  it('widens the high end when thinking was shown, and says why', () => {
+    const a = estimateTurn({ platform: 'chatgpt', ...base });
+    const b = estimateTurn({ platform: 'chatgpt', ...base, thinkingShown: true });
+    expect(b.energy_wh.high).toBeGreaterThan(a.energy_wh.high);
+    expect(b.limitations.join(' ')).toMatch(/reasoning/);
+  });
+  it('reports unknown location and never a facility', () => {
+    const f = estimateTurn({ platform: 'chatgpt', ...base });
+    expect(f.location.level).toBe(5);
+    expect(f.location.text).toMatch(/Unknown/);
+    expect(JSON.stringify(f)).not.toMatch(/data center in|facility:/i);
+  });
+  it('labels every impact as modeled', () => {
+    const f = estimateTurn({ platform: 'chatgpt', ...base });
+    expect(f.labels.energy).toBe('modeled'); expect(f.labels.water).toBe('modeled'); expect(f.labels.co2e).toBe('modeled');
+  });
+});
+
+describe('classify and format', () => {
+  it('classifies locally with the shared rules', () => {
+    expect(classify('Please write an email to my landlord').category).toBe('email');
+    expect(classify('debug this python function').category).toBe('coding');
+    expect(classify('hello there').category).toBe('general');
+  });
+  it('formats units', () => {
+    expect(fmt(0.25, 'Wh')).toBe('250 mWh');
+    expect(fmt(1500, 'g')).toBe('1.50 kg');
+    expect(fmt(12.345, 'mL')).toBe('12.3 mL');
+  });
+});
+
+describe('adapters', () => {
+  it('pick the right adapter per site and nothing else', () => {
+    expect(adapterFor('chatgpt.com')?.platform).toBe('chatgpt');
+    expect(adapterFor('claude.ai')?.platform).toBe('claude');
+    expect(adapterFor('evil-claude.ai.example.com')).toBeNull();
+    expect(adapterFor('gemini.google.com')).toBeNull();
+  });
+});

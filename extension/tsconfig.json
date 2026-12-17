@@ -1,0 +1,1 @@
+{ "extends": "./.wxt/tsconfig.json", "compilerOptions": { "resolveJsonModule": true, "strict": true, "noUncheckedIndexedAccess": false, "types": ["chrome"] } }

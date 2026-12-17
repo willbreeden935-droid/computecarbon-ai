@@ -163,5 +163,10 @@ _mac = ROOT / "benchmarks" / "mac" / "results_mac_summary.json"
 if _mac.exists():
     data["research"]["mac"] = json.loads(_mac.read_text())
     (ROOT / "docs" / "research" / "results_mac_summary.json").write_text(_mac.read_text())
+_ext = ROOT / "extension" / "src" / "data" / "bundle.json"
+if _ext.exists():
+    data["ext"] = json.loads(_ext.read_text())
+    _zip = ROOT / "docs" / "extension" / "computecarbon-extension-0.1.0.zip"
+    data["ext_zip"] = f"{_zip.stat().st_size / 1e6:.1f} MB" if _zip.exists() else None
 (ROOT / "web" / "data.json").write_text(json.dumps(data, separators=(",", ":")))
 print("wrote web/data.json", len(json.dumps(data)) // 1024, "KB")

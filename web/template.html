@@ -61,6 +61,9 @@ input[type=checkbox]{width:20px;min-height:20px;accent-color:var(--em2)}
 .seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08),0 6px 16px -8px rgba(10,20,16,.35)}
 .btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:700;font-size:15px;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid transparent;cursor:pointer;text-decoration:none}
 .btn-em{background:#10b981;color:#04130d}
+.hero-acts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}.hero-acts .ghost{background:#fff;border:1px solid #9cb6c0;color:#0f2530}
+.xsteps{counter-reset:s;list-style:none;padding:0}.xsteps li{counter-increment:s;position:relative;padding:4px 0 10px 40px}.xsteps li:before{content:counter(s);position:absolute;left:0;top:2px;width:28px;height:28px;border-radius:50%;background:#0b5c73;color:#fff;display:grid;place-items:center;font-weight:700}
+.xmeter{max-width:360px;background:#fff;border:1.5px solid #0b5c73;border-radius:14px;padding:12px 14px;box-shadow:0 8px 30px rgba(10,40,60,.15);font-size:14px}.xmeter .r{display:flex;justify-content:space-between;gap:10px;margin:3px 0}.xmeter .r b{font-variant-numeric:tabular-nums;text-align:right}
 .btn-em:hover{box-shadow:0 14px 30px -12px rgba(16,185,129,.8)}
 .btn-line{background:transparent;color:#e8f3ee;border-color:rgba(232,243,238,.3)}
 button.ghost{font:inherit;font-weight:600;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
@@ -314,16 +317,18 @@ footer{background:#eef3f9;color:var(--ink2);border-top:1px solid var(--line)}foo
   <path d="M25 40l9-9" stroke="#06100d" stroke-width="2" stroke-linecap="round"/>
 </svg></span>ComputeCarbon AI</a>
 <nav aria-label="Sections">
-<a href="#home">Overview</a><a href="#router">Best AI</a><a href="#lab">Lab</a><a href="#research">Research</a><a href="#dukegpt">DukeGPT</a><a href="#trace">Trace</a><a href="#compare">Compare</a><a href="#savings">Savings</a><a href="#credits">Credits</a><a href="#workflow">Workflows</a><a href="#regions">Regions</a><a href="#feed">Updates</a><a href="#method">Method</a>
+<a href="#home">Overview</a><a href="#extension">Extension</a><a href="#router">Best AI</a><a href="#lab">Lab</a><a href="#research">Research</a><a href="#dukegpt">DukeGPT</a><a href="#trace">Trace</a><a href="#compare">Compare</a><a href="#savings">Savings</a><a href="#credits">Credits</a><a href="#workflow">Workflows</a><a href="#regions">Regions</a><a href="#feed">Updates</a><a href="#method">Method</a>
 </nav></div></header>
 
 <main>
 <section class="view" id="v-home">
 <div class="hero"><canvas id="net" aria-hidden="true"></canvas>
 <div class="wrap ask-wrap">
-<div><span class="eyebrow"><i></i>Location-aware AI footprint, with the evidence shown</span>
-<h1>What are you using AI to <em>accomplish?</em></h1>
-<p class="lede">Describe the job in plain words. We estimate the electricity, carbon, water and cost of getting it done, say how sure we are about where it runs, and suggest a leaner model. Your text stays in your browser.</p>
+<div><span class="eyebrow"><i></i>An environmental meter for artificial intelligence</span>
+<h1>Every AI response has an environmental footprint. <em>Understand yours.</em></h1>
+<p class="lede">Each answer runs on computers in a data center that use electricity and often water for cooling. ComputeCarbon estimates that footprint, shows how sure we are, and suggests leaner ways to get the same job done. Your text stays in your browser.</p>
+<div class="hero-acts"><a class="btn btn-em" href="#extension">Install ComputeCarbon</a><a class="btn ghost" href="#home" id="go-est">Estimate an AI task</a><a class="btn ghost" href="#extension" id="go-fp">Explore my footprint</a></div>
+<p class="note" style="margin-top:10px">What are you using AI to accomplish? Describe it below.</p>
 <div class="askbox">
 <div class="modes" role="tablist" aria-label="What do you want to do"><button type="button" role="tab" id="tab-plan" aria-selected="true">Plan a task</button><button type="button" role="tab" id="tab-used" aria-selected="false">Calculate what I already used</button></div>
 <div id="m-plan">
@@ -573,6 +578,50 @@ footer{background:#eef3f9;color:var(--ink2);border-top:1px solid var(--line)}foo
 <p class="note" id="rx-more"></p>
 <h2 style="margin-top:36px">How this run was done</h2>
 <div class="cols" id="lb-how"></div>
+</div></section>
+<section class="view band" id="v-extension"><div class="wrap">
+<span class="eyebrow"><i></i>Browser extension · free · version 0.1 (prototype)</span>
+<h1>See the footprint while you chat</h1>
+<p class="lede">The ComputeCarbon extension adds a small meter to ChatGPT and Claude. When an answer finishes, it shows the estimated electricity, carbon and water behind it, the model, and what is not known, with running totals for the conversation and for you. No account, no fees, nothing leaves your computer.</p>
+<div class="cols">
+<div class="panel"><h2 style="margin-top:0">Install it (about 2 minutes)</h2>
+<ol class="xsteps">
+<li><a href="extension/computecarbon-extension-0.1.0.zip" download><b>Download the extension</b></a> (ZIP, <span id="x-size"></span>) and unzip it.</li>
+<li>In Chrome, Edge or Brave, open <code>chrome://extensions</code> and switch on <b>Developer mode</b> (top right).</li>
+<li>Click <b>Load unpacked</b> and choose the unzipped folder.</li>
+<li>Open <a href="https://chatgpt.com" rel="noopener">chatgpt.com</a> or <a href="https://claude.ai" rel="noopener">claude.ai</a> and ask something. The meter appears at the bottom right.</li>
+</ol>
+<p class="note">It is not in the Chrome Web Store yet, which is why step 2 is needed. The code is open in the <a href="https://github.com/willbreeden935-droid/computecarbon-ai/tree/main/extension">repository</a>.</p></div>
+<div class="panel"><h2 style="margin-top:0">What it shows, and how sure it is</h2>
+<ul class="note" style="padding-left:18px">
+<li><b>Tokens</b>: counted from the text on screen <span class="tag t-browser-observed">browser-observed</span> with OpenAI's real tokenizer for ChatGPT; estimated for Claude, whose tokenizer is not public. Hidden system instructions and reasoning add an uncertain amount, shown as a range.</li>
+<li><b>Electricity, carbon, water</b>: modeled from public research (EcoLogits), never measured. AI companies do not publish per-message figures.</li>
+<li><b>Model</b>: read from the page when the site shows it; otherwise the site's default is assumed and labeled.</li>
+<li><b>Where it ran</b>: ChatGPT and Claude do not say, so the meter shows <b>Level 5: Unknown processing location</b> and carbon as a range. It never guesses a data center from your location, IP address or response speed.</li>
+</ul></div>
+</div>
+<h2 style="margin-top:28px" id="extension-footprint">Your private footprint page</h2>
+<p class="note">The extension keeps a history on your device (IndexedDB) with numbers only: time, site, model, task type, token counts and the estimates. It never saves what you wrote or what the AI answered. From its “My footprint” page you can see totals by day, week, month and year, by service, model and task type, pause tracking, export CSV or JSON, and delete everything. Only answers that finish while the extension is running are counted; phone apps, desktop apps and other computers are not included.</p>
+<h2 style="margin-top:28px">Try the meter <span class="tag t-assumed">simulation</span></h2>
+<p class="note">This is a simulation on this page, not the extension. Pick a site and model, type a prompt and choose how long the answer is, and see what the meter would show. Same formulas and data as the extension.</p>
+<div class="cols">
+<div class="panel">
+<div class="lab-ctl">
+<div><label for="xd-site">Site</label><select id="xd-site"><option value="chatgpt">ChatGPT</option><option value="claude">Claude</option></select></div>
+<div><label for="xd-model">Model shown on the page</label><select id="xd-model"></select></div>
+<div><label for="xd-out">Answer length (words)</label><input id="xd-out" type="range" min="20" max="1500" value="300"><span id="xd-outv" class="note"></span></div>
+<div><label><input type="checkbox" id="xd-think"> The site showed a thinking step</label></div>
+</div>
+<label for="xd-prompt" style="display:block;margin-top:10px">Your prompt (stays in this tab)</label><textarea id="xd-prompt" rows="3" style="width:100%">Draft a short email to my team about Friday's meeting.</textarea>
+</div>
+<div><div class="xmeter" id="xd-meter" aria-live="polite"></div></div>
+</div>
+<h2 style="margin-top:28px">Limits of version 0.1</h2>
+<ul class="note" style="padding-left:18px">
+<li>Works on chatgpt.com and claude.ai in desktop Chrome-family browsers. Gemini, Copilot, Perplexity and DeepSeek come after these two are reliable.</li>
+<li>If a site changes its page layout, the meter may stop seeing answers until the adapter is updated. It fails quietly and never breaks the site.</li>
+<li>Tested on local copies of each site's page structure (automated tests), not on live accounts. Report problems in the repository.</li>
+</ul>
 </div></section>
 <section class="view band" id="v-research"><div class="wrap">
 <span class="eyebrow"><i></i>Research dashboard</span>
@@ -1892,6 +1941,39 @@ rxModels(); drawLab();
     $('#g-check').innerHTML = `<thead><tr><th>Source</th><th class="num">g per kWh</th><th>Kind</th><th>Evidence</th></tr></thead><tbody>${r.map(x => `<tr><td>${esc(x[0])}</td><td class="num"><b>${x[1]}</b></td><td>${esc(x[2])}</td><td>${esc(x[3])}</td></tr>`).join('')}</tbody>`; }
 })();
 
+// ---------- Extension page: simulated meter (same formulas as extension/src/engine)
+(() => {
+  const X = D.ext; if (!X) return;
+  const $s = $('#xd-site'), $m = $('#xd-model'), $o = $('#xd-out'), $t = $('#xd-think'), $p = $('#xd-prompt');
+  const prov = () => X.platform_defaults[$s.value].provider;
+  const fillModels = () => { $m.innerHTML = '<option value="">(site does not show the model)</option>' + X.models.filter(m => m.provider === prov()).map(m => `<option value="${esc(m.id)}">${esc(m.label)}</option>`).join(''); };
+  const f3 = (v, u) => { const sig = x => x >= 100 ? x.toFixed(0) : x >= 10 ? x.toFixed(1) : x >= 1 ? x.toFixed(2) : x.toPrecision(2);
+    if (u === 'Wh') return v < 1 ? sig(v*1000) + ' mWh' : sig(v) + ' Wh'; if (u === 'g') return v < 1 ? sig(v*1000) + ' mg' : sig(v) + ' g'; return sig(v) + ' mL'; };
+  function run(){
+    const def = X.platform_defaults[$s.value], m = X.models.find(x => x.id === ($m.value || def.model)), assumed = !$m.value;
+    const t = X.tokens.o200k_base, words = +$o.value, outC = Math.round(words * 1.33), pin = Math.round($p.value.length / t.ratio);
+    const think = $t.checked, rx = think ? X.hidden_reasoning.multiplier_high : 1;
+    const out = {low: outC, c: outC * (think ? (1 + rx) / 2 : 1), high: outC * rx};
+    const hid = X.hidden_input_tokens, pr = X.prefill_ratio, e = m.energy_kwh, w = m.water_l;
+    const inL = pin + hid.low, inC = pin + (hid.low + hid.high) / 2, inH = pin + hid.high;
+    const k = [e.a_low + e.b_low*out.low + pr.low*e.b_low*inL, (e.a_low+e.a_high)/2 + (e.b_low+e.b_high)/2*out.c + pr.central*(e.b_low+e.b_high)/2*inC, e.a_high + e.b_high*out.high + pr.high*e.b_high*inH];
+    const L = [w.a_low + w.b_low*out.low + pr.low*w.b_low*inL, 0, w.a_high + w.b_high*out.high + pr.high*w.b_high*inH];
+    $('#xd-outv').textContent = ` ${words} words ≈ ${outC} tokens`;
+    $('#xd-meter').innerHTML = `<b>⚡ ComputeCarbon</b> <span class="tag t-assumed">simulation</span>
+      <div class="r"><span>Model</span><b>${esc(m.label)} ${assumed ? '■ assumed' : '◆ shown on page'}</b></div>
+      <div class="r"><span>Input tokens</span><b>${inL}–${inH}</b></div>
+      <div class="r"><span>Output tokens</span><b>${think ? `${out.low}–${Math.round(out.high)}` : out.low}</b></div>
+      <div class="r"><span>Electricity ▲ modeled</span><b>${f3(k[0]*1000,'Wh')} – ${f3(k[2]*1000,'Wh')}</b></div>
+      <div class="r"><span>Carbon ▲ modeled</span><b>${f3(k[0]*X.grid.low*1000,'g')} – ${f3(k[2]*X.grid.high*1000,'g')}</b></div>
+      <div class="r"><span>Water ▲ modeled</span><b>${f3(L[0]*1000,'mL')} – ${f3(L[2]*1000,'mL')}</b></div>
+      <div class="r"><span>Processing location</span><b>? Level 5: Unknown</b></div>
+      <p class="note" style="margin:8px 0 0">Central estimate ${f3(k[1]*1000,'Wh')}. Input includes 0–3,000 hidden instruction tokens (assumed). ${think ? 'Thinking may add up to 4× hidden output (assumed). ' : ''}${assumed ? esc(def.note) : ''}</p>`;
+  }
+  $s.addEventListener('change', () => { fillModels(); run(); }); [$m, $o, $t].forEach(e => e.addEventListener('input', run)); $p.addEventListener('input', run);
+  fillModels(); run();
+  if (D.ext_zip) $('#x-size').textContent = D.ext_zip;
+  const est = $('#go-est'); if (est) est.addEventListener('click', e => { e.preventDefault(); const a = $('#a-task'); if (a) { a.scrollIntoView({behavior: 'smooth', block: 'center'}); a.focus(); } });
+})();
 function show(){
   const id = (location.hash || '#home').slice(1);
   const v = document.getElementById('v-' + id) ? id : 'home';

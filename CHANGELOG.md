@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.0 (2026-12-17) ComputeCarbon 2.0, phase 1: browser extension
+### Added
+- Chrome extension v0.1 (`extension/`, WXT + TypeScript, Manifest V3): on-page meter for chatgpt.com and claude.ai with tokens, electricity, carbon, water, model, processing-location level and limitations; live estimate while streaming; handles regenerate, stopped answers, refresh, model switching, multiple tabs.
+- Local "My footprint" page: IndexedDB history (numbers only), day/week/month/year, by service/model/task type, scenario for smaller models, CSV/JSON export, delete, pause, per-site switch.
+- Shared TypeScript calculation engine and versioned public data bundle (`docs/bundle/v1.json`).
+- Website: new headline and actions, Extension page with install guide and a labeled simulation.
+- Tests: 13 engine unit tests (vitest) and 20 browser checks (Playwright, built extension against fixture pages).
+- AUDIT_V2.md, PRIVACY.md.
+
 ## 0.5.0 (2026-12-17) Zero-cost validation (phase 4)
 ### Added
 - Held-out routing experiment (50 stratified train/eval splits): ComputeCarbon routing matched the largest model's success (63.9% vs 63.8%) with 42% less electricity per task; results on the Research page and in `benchmarks/split_results.json`.

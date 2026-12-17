@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Claude (test fixture)</title></head>
+<body><!-- Test fixture that imitates the parts of claude.ai's page structure the adapter reads. Not the real site. -->
+<button data-testid="model-selector-dropdown">Opus 5.5</button>
+<div id="thread">
+ <div data-testid="user-message">Earlier question</div>
+ <div data-is-streaming="false"><div class="font-claude-response">Earlier answer already on the page.</div></div>
+</div>
+<script>
+window.__send = (prompt, answer, opts = {}) => new Promise(done => {
+  const t = document.getElementById('thread');
+  const u = document.createElement('div'); u.setAttribute('data-testid', 'user-message'); u.textContent = prompt; t.appendChild(u);
+  const box = document.createElement('div'); box.setAttribute('data-is-streaming', 'true');
+  if (opts.thinking) { const th = document.createElement('div'); th.setAttribute('data-testid', 'thinking-block'); th.textContent = 'Thought process'; box.appendChild(th); }
+  const a = document.createElement('div'); a.className = 'font-claude-response'; box.appendChild(a); t.appendChild(box);
+  stream(box, a, answer, opts, done);
+});
+// Regenerate the last answer in place (same slot, new text).
+window.__regen = (answer, opts = {}) => new Promise(done => {
+  const boxes = document.querySelectorAll('[data-is-streaming]'); const box = boxes[boxes.length - 1];
+  box.setAttribute('data-is-streaming', 'true'); const a = box.querySelector('.font-claude-response'); a.textContent = '';
+  stream(box, a, answer, opts, done);
+});
+function stream(box, a, answer, opts, done){
+  const words = answer.split(' '); let i = 0;
+  const tick = setInterval(() => { a.textContent = words.slice(0, ++i).join(' ');
+    if (i >= words.length) { clearInterval(tick); box.setAttribute('data-is-streaming', 'false'); done(); } }, opts.ms || 30);
+}
+</script></body></html>
