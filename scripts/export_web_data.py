@@ -80,7 +80,8 @@ ll = {"rules": json.loads((ROOT / "computecarbon" / "data" / "task_rules.json").
       "obs_version": infra.observations()["version"],
       "sources": {k: {"publisher": v["publisher"], "url": v["url"]} for k, v in infra.observations()["sources"].items()}}
 data["ll"] = ll
-data["generated"] = "2026-12-16"
+data["generated"] = "2026-12-17"
+data["tokcal"] = json.loads((ROOT / "computecarbon" / "data" / "token_calibration.json").read_text())
 _ul = ROOT / "docs" / "update_log.json"
 data["update_log"] = {**json.loads(_ul.read_text()), "last_state": None} if _ul.exists() else None
 

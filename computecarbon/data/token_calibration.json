@@ -1,0 +1,49 @@
+{
+ "_about": "Characters per token measured by running each real tokenizer over the same English business-text corpus (200 benchmark prompts + 84 model answers, 46,866 characters). Used only when no exact tokenizer is available. p10/p90 are per-text spreads and set the estimate's range.",
+ "corpus": "benchmarks/tasks_200.jsonl prompts + Llama 3.2 3B answers from results_200.json (answers > 20 chars)",
+ "measured": "2026-12-17",
+ "tokenizers": {
+  "o200k_base": {
+   "ratio": 4.0949,
+   "p10": 3.1176,
+   "p90": 5.3333,
+   "how": "js-tiktoken 1.0.21 (MIT), OpenAI o200k_base ranks",
+   "used_by": "OpenAI GPT-4o and later"
+  },
+  "cl100k_base": {
+   "ratio": 4.0902,
+   "p10": 3.1176,
+   "p90": 5.2632,
+   "how": "js-tiktoken 1.0.21",
+   "used_by": "older OpenAI models"
+  },
+  "llama3": {
+   "ratio": 4.0902,
+   "p10": 3.1176,
+   "p90": 5.2632,
+   "how": "llama.cpp vocab from Llama 3.2 3B GGUF",
+   "used_by": "Llama 3.x"
+  },
+  "qwen3": {
+   "ratio": 3.7905,
+   "p10": 2.6111,
+   "p90": 5.2333,
+   "how": "llama.cpp vocab from Qwen3 1.7B GGUF",
+   "used_by": "Qwen3"
+  },
+  "gemma3": {
+   "ratio": 3.6897,
+   "p10": 2.6111,
+   "p90": 5.1613,
+   "how": "llama.cpp vocab from Gemma 3 1B GGUF",
+   "used_by": "Gemma 3"
+  },
+  "smollm2": {
+   "ratio": 3.6224,
+   "p10": 2.4854,
+   "p90": 4.7619,
+   "how": "llama.cpp vocab from SmolLM2 360M GGUF",
+   "used_by": "SmolLM2"
+  }
+ }
+}

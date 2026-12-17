@@ -342,7 +342,7 @@ footer{background:#eef3f9;color:var(--ink2);border-top:1px solid var(--line)}foo
 <div><label for="a-pri">What matters most</label><select id="a-pri"><option value="balanced">Balanced</option><option value="electricity">Electricity</option><option value="carbon">Carbon</option><option value="water">Water</option><option value="cost">Cost</option><option value="quality">Quality</option></select></div>
 <div><label for="a-retry">Retries per task</label><input id="a-retry" type="number" min="0" max="5" step="0.1" value="0"></div>
 </div>
-<p class="note">Privacy: nothing you type here is sent anywhere. Token counts are approximate (characters ÷ 4, or words × 1.3).</p>
+<p class="note">Privacy: nothing you type here is sent anywhere. Token counts use OpenAI’s real tokenizer when it has loaded, otherwise a characters-per-token ratio we measured with real tokenizers; each result says which.</p>
 </details>
 <div class="ctas a-acts">
 <button class="btn btn-em" id="a-go" type="button">Estimate my AI task</button>
@@ -686,6 +686,22 @@ const fmtWh = kwh => { if (kwh < 0) return '−' + fmtWh(-kwh); const w = kwh*10
 const fmtG = kg => kg < 0 ? '−' + fmtG(-kg) : kg < 1 ? (kg*1000).toPrecision(3) + ' g' : kg < 1000 ? kg.toPrecision(3) + ' kg' : (kg/1000).toLocaleString(undefined,{maximumFractionDigits:1}) + ' t';
 const pct = v => Math.round(v*100) + '%';
 const tag = s => `<span class="tag t-${esc(s)}">${esc(s)}</span>`;
+// ---- token counting: exact OpenAI o200k tokenizer (loaded on first use) or a ratio measured per tokenizer family
+const TCAL = D.tokcal.tokenizers, TAVG = (() => { const v = Object.values(TCAL); return {ratio: v.reduce((a, x) => a + x.ratio, 0)/v.length, p10: Math.min(...v.map(x => x.p10)), p90: Math.max(...v.map(x => x.p90))}; })();
+let TOKX = null;
+function loadTok(){ if (TOKX || !location.protocol.startsWith('http')) return; TOKX = 'loading'; const sc = document.createElement('script'); sc.src = 'tok/o200k.js'; sc.async = true; sc.onload = () => { TOKX = window.CCTOK || null; document.dispatchEvent(new Event('cctok-ready')); }; sc.onerror = () => { TOKX = null; }; document.head.appendChild(sc); }
+const famOf = m => { if (!m) return 'o200k_base'; const id = String(m.id || m).toLowerCase(), p = m.provider || ''; if (p === 'OpenAI' || /^(gpt|o\d)/.test(id)) return 'o200k_base'; if (p === 'Google' || /gemma|gemini/.test(id)) return 'gemma3'; if (/qwen/.test(id)) return 'qwen3'; if (/llama/.test(id)) return 'llama3'; if (/smollm/.test(id)) return 'smollm2'; return null; };
+function tokInfo(t, m){
+  if (!t || !t.trim()) return {n: 0, lo: 0, hi: 0, exact: false, label: 'no text'};
+  const f = famOf(m);
+  if (f === 'o200k_base' && TOKX && TOKX.count) { const n = TOKX.count(t); return {n, lo: n, hi: n, exact: true, label: 'counted with OpenAI’s o200k tokenizer in your browser (exact for OpenAI models)'}; }
+  const CJK = /[぀-ヿ㐀-鿿가-힯]/g, cjk = (t.match(CJK) || []).length, rest = t.length - cjk;
+  const c = (f && TCAL[f]) || TAVG, n = Math.max(1, Math.round(rest / c.ratio + cjk));
+  return {n, lo: Math.max(1, Math.round(rest / c.p90 + cjk)), hi: Math.round(rest / c.p10 + cjk), exact: false,
+    label: f && TCAL[f] ? `estimated: characters ÷ ${c.ratio.toFixed(2)}, the ratio we measured for the ${f} tokenizer${f === 'gemma3' && m && /gemini/i.test(m.id || '') ? ' (Gemma’s tokenizer stands in for Gemini’s)' : ''}` : 'estimated: this model’s tokenizer is not public, so we use the spread of the tokenizers we measured (assumed)'};
+}
+const tok = (t, m) => tokInfo(t, m).n;
+['focusin', 'paste'].forEach(ev => document.addEventListener(ev, e => { if (e.target && e.target.tagName === 'TEXTAREA') loadTok(); }));
 const opt = (arr, sel) => arr.map(x => `<option value="${esc(x.id)}"${x.id===sel?' selected':''}>${esc(x.label)}</option>`).join('');
 
 // ---------- Router
@@ -937,7 +953,6 @@ function itOne(act, tot, n, a){ // EcoLogits 0.12 generation phase, IT boundary 
   const lat = a.tps ? n/a.tps + (a.ttft||0) : n*(K.la*act + K.lb*K.B + K.lg);
   return {it: (lat/3600)*K.sp*(gpus/K.sg)/K.B + gpus*gk, emb: lat*((gpus/K.sg)*K.se + gpus*K.ge)/(K.life*K.B)*1000, lat};
 }
-const tok = t => { if (!t || !t.trim()) return 0; const w = (t.match(/\S+/g)||[]).length; return Math.max(1, Math.round(Math.max(t.length/4, w*1.3))); };
 function interpret(text, o){
   let cat = 'research', why = 'no clear keyword, so a general research request was assumed';
   for (const [id, re, w] of CAT) if (re.test(text)){ cat = id; why = w; break; }
@@ -1213,7 +1228,7 @@ $('#u-file').addEventListener('change', async e => {
   if (isPdf){ const p = pdfPages(text); FILE = {kind: 'pdf', pages: p, name: f.name}; $('#u-finfo').textContent = p ? `${f.name}: ${p} pages found. Input estimated at ${RU.tokens_per_page} tokens per page (assumed).` : `${f.name}: could not count pages. Paste the text instead.`; return; }
   if (/\.csv$/i.test(f.name)){ const agg = usageExport(parseCSV(text)); if (agg){ FILE = {kind: 'export', agg, name: f.name}; $('#u-finfo').textContent = `${f.name}: usage export with ${Object.keys(agg).length} model(s) read. Press Calculate.`; return; } }
   FILE = {kind: 'text', tokens: tok(text), name: f.name};
-  $('#u-finfo').textContent = `${f.name}: about ${FILE.tokens.toLocaleString()} tokens of input text (characters ÷ 4 or words × 1.3).`;
+  $('#u-finfo').textContent = `${f.name}: about ${FILE.tokens.toLocaleString()} tokens of input text (${tokInfo(text).label}).`;
 });
 function uFail(msg){ const out = $('#a-out-wrap'); out.innerHTML = `<span class="eyebrow"><i></i>Your usage</span><h2>We need a little more</h2><p>${esc(msg)}</p>`; $('#a-outband').style.display = ''; out.closest('.band').scrollIntoView({behavior: 'auto'}); }
 function computeWith(spec, mm, path, reg){
@@ -1240,7 +1255,7 @@ function uGo(){
     const p = $('#u-ptext').value, a = $('#u-rtext').value;
     if (!p.trim()) return uFail('Paste what you sent to the AI.');
     const o = a.trim() ? tok(a) : typ.out_tokens;
-    spec = usageSpec(task, tri(tok(p)), a.trim() ? tri(o) : {l: o*.5, c: o, h: o*2}, 1, a.trim() ? 'counted from the text you pasted' : 'input counted; answer length typical for this work (assumed)');
+    spec = usageSpec(task, tri(tok(p)), a.trim() ? tri(o) : {l: o*.5, c: o, h: o*2}, 1, (a.trim() ? 'counted from the text you pasted' : 'input counted; answer length typical for this work (assumed)') + '; ' + tokInfo(p).label);
   } else {
     if (!FILE) return uFail('Choose a file first.');
     if (FILE.kind === 'export') return renderExport(FILE, mm);
@@ -1336,14 +1351,7 @@ const sci = v => v === 0 ? '0' : Math.abs(v) >= 0.01 && Math.abs(v) < 1e5 ? (+v.
 const rg = (lo, hi, f) => { if (Math.abs(hi-lo) <= Math.abs(lo)*1e-9) return f(lo); const a = f(lo), b = f(hi), ua = a.split(' ').slice(1).join(' '), ub = b.split(' ').slice(1).join(' '); return ua && ua === ub ? `${a.split(' ')[0]}–${b}` : `${a} – ${b}`; };
 const heat = k => k > .45 ? '#d97706' : k > .3 ? '#f59e0b' : k > .15 ? '#84cc16' : '#10b981';
 // ---- paste-your-prompt: counted locally, never sent or stored
-function estTokens(t){
-  if (!t || !t.trim()) return 0;
-  const CJK = /[぀-ヿ㐀-鿿가-힯]/g;
-  const cjk = (t.match(CJK) || []).length;
-  const rest = t.replace(CJK, '');
-  const words = (rest.match(/\S+/g) || []).length;
-  return Math.max(1, Math.round(Math.max(rest.length / 4, words * 1.3) + cjk));
-}
+const estTokens = t => tok(t, M.find(m => m.id === TS.model));
 const GUESS = [
   ['coding', /```|\b(code|function|python|javascript|typescript|java|sql|bug|debug|stack trace|regex|script|compile|unit test)\b/i, 'mentions code'],
   ['email', /\b(e-?mail|reply to|draft (a|an) (message|note|letter)|letter to|write to (my|the|our))\b/i, 'asks for an email or message'],
@@ -1364,10 +1372,10 @@ function applyPrompt(){
   const task = T.find(t => t.id === TS.task);
   if (r.trim()){ TS.tok = estTokens(r); TS.src = 'reply'; } else { TS.tok = task.out_tokens; TS.src = 'typical'; }
   $('#t-tok').value = TS.tok; TS.sel = 0;
-  $('#t-pinfo').innerHTML = `${tag('assumed')} Your prompt is about <b>${TS.inTok.toLocaleString()} input tokens</b>${p.trim() ? `. Task guessed as <b>${esc(task.label)}</b> (it ${esc(TS.why)}); change it above if that's wrong` : ''}. Output: <b>${TS.tok.toLocaleString()} tokens</b> ${TS.src === 'reply' ? 'counted from the answer you pasted' : 'typical for this task (assumed); paste the answer for an exact length'}.`;
+  $('#t-pinfo').innerHTML = `${tag('assumed')} Your prompt is about <b>${TS.inTok.toLocaleString()} input tokens</b>${p.trim() ? `. Task guessed as <b>${esc(task.label)}</b> (it ${esc(TS.why)}); change it above if that's wrong` : ''}. Output: <b>${TS.tok.toLocaleString()} tokens</b> ${TS.src === 'reply' ? 'counted from the answer you pasted' : 'typical for this task (assumed); paste the answer for an exact length'}. <span class="note">How counted: ${esc(tokInfo(p || r, M.find(m => m.id === TS.model)).label)}.</span>`;
   drawT();
 }
-{ let pt; ['#t-prompt','#t-reply'].forEach(sel => $(sel).addEventListener('input', () => { clearTimeout(pt); pt = setTimeout(applyPrompt, 250); })); }
+{ let pt; ['#t-prompt','#t-reply'].forEach(sel => $(sel).addEventListener('input', () => { clearTimeout(pt); pt = setTimeout(applyPrompt, 250); })); document.addEventListener('cctok-ready', () => { if ($('#t-prompt').value.trim() || $('#t-reply').value.trim()) applyPrompt(); }); }
 $('#t-pclear').addEventListener('click', () => { $('#t-prompt').value = ''; $('#t-reply').value = ''; applyPrompt(); });
 function trace(){
   const r = LOC.routes.find(x => x.id === TS.route), a = A[TS.model];

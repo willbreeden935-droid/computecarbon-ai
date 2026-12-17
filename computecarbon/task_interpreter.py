@@ -72,11 +72,13 @@ def _enc():
         return None
 
 
-def count_tokens(text: str) -> tuple[int, str]:
-    e = _enc()
-    if e is not None:
-        return len(e.encode(text)), "counted with tiktoken o200k_base (other vendors' tokenizers differ)"
-    return max(1, round(len(text) / 4)), "approximate: characters / 4 (tokenizer unavailable)"
+def count_tokens(text: str, model_id: str = "gpt-6-2-sol") -> tuple[int, str]:
+    """Count with the model's tokenizer when we have it (see tokens.py); otherwise a calibrated estimate."""
+    from .tokens import count
+    r = count(text, model_id)
+    if r["exact"]:
+        return r["tokens"], f"{r['label']}: {r['method']}"
+    return r["tokens"], f"{r['label']} (range {r['low']}-{r['high']})"
 
 
 def _typical(cat: str) -> dict:
