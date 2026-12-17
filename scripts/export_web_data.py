@@ -81,6 +81,18 @@ ll = {"rules": json.loads((ROOT / "computecarbon" / "data" / "task_rules.json").
       "sources": {k: {"publisher": v["publisher"], "url": v["url"]} for k, v in infra.observations()["sources"].items()}}
 data["ll"] = ll
 data["generated"] = "2026-12-17"
+from computecarbon import dukegpt as _dg  # noqa: E402
+from computecarbon.grid_data import load_cache as _lc  # noqa: E402
+_eg = _lc("egrid_states") or {}
+_grid = [{"code": k, "name": v.get("name", k), "kg": v["kg_co2e_per_kwh"], "src": "EPA eGRID " + str(_eg.get("year", ""))}
+         for k, v in sorted((_eg.get("states") or {}).items())]
+_have = {g["code"] for g in _grid}
+_grid += [{"code": z.replace("US-", ""), "name": z, "kg": kg, "src": "EcoLogits/eGRID annual"} for z, kg in
+          [(z, infra.grid_factor(z)["kg_per_kwh"]) for z in ZONES] if kg and z.replace("US-", "") not in _have]
+data["dukegpt"] = {"public_facts": _dg.PUBLIC_FACTS, "data_request": _dg.DATA_REQUEST, "grid": _grid,
+                   "columns": ["timestamp", "model", "input_tokens", "output_tokens", "cached_tokens", "reasoning_tokens", "requests",
+                               "department", "task_category", "inference_region", "hosting", "hardware", "energy_wh", "cost_usd",
+                               "status", "task_id", "attempt"]}
 data["tokcal"] = json.loads((ROOT / "computecarbon" / "data" / "token_calibration.json").read_text())
 _ul = ROOT / "docs" / "update_log.json"
 data["update_log"] = {**json.loads(_ul.read_text()), "last_state": None} if _ul.exists() else None

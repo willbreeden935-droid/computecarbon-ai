@@ -314,7 +314,7 @@ footer{background:#eef3f9;color:var(--ink2);border-top:1px solid var(--line)}foo
   <path d="M25 40l9-9" stroke="#06100d" stroke-width="2" stroke-linecap="round"/>
 </svg></span>ComputeCarbon AI</a>
 <nav aria-label="Sections">
-<a href="#home">Overview</a><a href="#router">Best AI</a><a href="#lab">Lab</a><a href="#research">Research</a><a href="#trace">Trace</a><a href="#compare">Compare</a><a href="#savings">Savings</a><a href="#credits">Credits</a><a href="#workflow">Workflows</a><a href="#regions">Regions</a><a href="#feed">Updates</a><a href="#method">Method</a>
+<a href="#home">Overview</a><a href="#router">Best AI</a><a href="#lab">Lab</a><a href="#research">Research</a><a href="#dukegpt">DukeGPT</a><a href="#trace">Trace</a><a href="#compare">Compare</a><a href="#savings">Savings</a><a href="#credits">Credits</a><a href="#workflow">Workflows</a><a href="#regions">Regions</a><a href="#feed">Updates</a><a href="#method">Method</a>
 </nav></div></header>
 
 <main>
@@ -580,6 +580,31 @@ footer{background:#eef3f9;color:var(--ink2);border-top:1px solid var(--line)}foo
 <p class="lede">We ran every task in a 200-task dataset on four open AI models, graded every answer automatically, then replayed four ways of choosing a model on those recorded results. Nothing on this page is simulated: each number comes from a real, graded run, except energy, which is modeled.</p>
 <div class="lab-kpis" id="rs-kpis"></div>
 <div id="rs-body"><p class="note">The 200-task run has not been published yet.</p></div>
+</div></section>
+<section class="view band" id="v-dukegpt"><div class="wrap">
+<span class="eyebrow"><i></i>DukeGPT Intelligence</span>
+<h1>What would it take to know DukeGPT’s energy and carbon footprint?</h1>
+<p class="lede">A research module for an institutional case study. It turns anonymized AI usage records into energy per token, carbon per token, energy per completed task, yearly totals and savings scenarios. It shows only what the data supports. Duke has not published DukeGPT’s usage, hardware or energy, so nothing here assumes them.</p>
+<div class="cols">
+<div class="panel"><h3 style="margin-top:0">◆ What Duke has published</h3><ul class="note" id="dg-facts" style="padding-left:18px"></ul></div>
+<div class="panel"><h3 style="margin-top:0">? What is not public (needed for real results)</h3><ul class="note" id="dg-unknown" style="padding-left:18px"></ul></div>
+</div>
+<div class="panel" style="margin-top:20px">
+<h2 style="margin-top:0">Analyze usage records</h2>
+<p class="note">Your file is read in this browser tab and never uploaded. Columns that could contain prompts or answers are ignored. Required: <code>model</code> and token counts. Optional: <code>timestamp, input_tokens, output_tokens, cached_tokens, reasoning_tokens, requests, department, task_category, inference_region, hosting, hardware, energy_wh, cost_usd, status, task_id, attempt</code>.</p>
+<div class="lab-ctl">
+<div><label for="dg-file">Usage file (CSV)</label><input id="dg-file" type="file" accept=".csv,text/csv"></div>
+<div><label for="dg-alt">What if every request used</label><select id="dg-alt"></select></div>
+<div><label for="dg-reg">What if the electricity came from</label><select id="dg-reg"></select></div>
+</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn btn-em" type="button" id="dg-go">Analyze</button><button class="ghost" type="button" id="dg-ex">Try a made-up example</button><button class="ghost" type="button" id="dg-tpl">Download a blank template</button></div>
+<p class="note" id="dg-finfo"></p>
+</div>
+<div id="dg-out" aria-live="polite"></div>
+<h2 style="margin-top:36px">Research data request checklist</h2>
+<p class="note">What to ask Duke OIT for, why, and how it stays private. Nothing has been requested yet; approval (data use agreement or IRB determination) comes first.</p>
+<div class="scroll"><table class="stack" id="dg-req"></table></div>
+<div style="margin-top:12px"><button class="ghost" type="button" id="dg-req-dl">Download the checklist (Markdown)</button></div>
 </div></section>
 <section class="view band" id="v-workflow"><div class="wrap">
 <span class="eyebrow"><i></i>Workflow explorer</span>
@@ -1312,6 +1337,82 @@ function renderExport(F, fallback){
   out.closest('.band').scrollIntoView({behavior: 'auto'});
 }
 $('#u-go').addEventListener('click', uGo);
+// ---------- DukeGPT Intelligence (all in-browser; nothing about DukeGPT is assumed)
+(() => {
+  const G = D.dukegpt; if (!G) return;
+  $('#dg-facts').innerHTML = G.public_facts.map(f => `<li>${esc(f.fact)} <a href="${esc(f.source)}" target="_blank" rel="noopener">source</a></li>`).join('');
+  $('#dg-unknown').innerHTML = ['Which models it runs, and their sizes', 'How many requests and tokens, by month or department', 'On-premises GPUs, servers and their metered power', 'Data center PUE and the building’s electricity supply', 'Cloud providers and regions for cloud models', 'Failure and retry rates'].map(x => `<li>? ${esc(x)}: <b>unavailable</b></li>`).join('');
+  $('#dg-req').innerHTML = `<thead><tr><th>Request</th><th>Why it matters</th><th>Privacy</th><th>Likely owner</th></tr></thead><tbody>${G.data_request.map(r => `<tr><td><b>${esc(r.item)}</b></td><td>${esc(r.why)}</td><td>${esc(r.privacy)}</td><td>${esc(r.who)}</td></tr>`).join('')}</tbody>`;
+  $('#dg-req-dl').addEventListener('click', () => dl('dukegpt_data_request_checklist.md', '# DukeGPT research data request checklist\n\n' + G.data_request.map(r => `- [ ] **${r.item}**\n  - Why: ${r.why}\n  - Privacy: ${r.privacy}\n  - Owner: ${r.who}`).join('\n') + '\n', 'text/markdown'));
+  $('#dg-tpl').addEventListener('click', () => dl('dukegpt_usage_template.csv', G.columns.join(',') + '\n', 'text/csv'));
+  $('#dg-alt').innerHTML = '<option value="">No model swap</option>' + M.map(m => `<option value="${esc(m.id)}">${esc(m.label)}</option>`).join('');
+  const regs = G.grid.map(g => [g.code, `${g.name} (${(g.kg*1000).toFixed(0)} g/kWh, ${g.src})`]);
+  $('#dg-reg').innerHTML = '<option value="">No region change</option>' + regs.map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join('');
+  const gridOf = code => { if (!code) return null; const c = code.trim().toUpperCase().replace(/^US-/, ''); return G.grid.find(g => g.code === c || g.code === code.trim().toUpperCase()) || null; };
+  let TEXT = null, NAME = '';
+  $('#dg-file').addEventListener('change', async e => { const f = e.target.files[0]; if (!f) return; TEXT = await f.text(); NAME = f.name; $('#dg-finfo').textContent = `${f.name} loaded (${(f.size/1024).toFixed(0)} KB). Press Analyze.`; });
+  $('#dg-ex').addEventListener('click', async () => { try { const r = await fetch('dukegpt/example_SYNTHETIC.csv'); TEXT = await r.text(); NAME = 'made-up example (SYNTHETIC, not DukeGPT data)'; $('#dg-finfo').textContent = 'Loaded a made-up example. Its numbers are invented to show how the analysis works and say nothing about DukeGPT.'; run(); } catch(err) { $('#dg-finfo').textContent = 'The example could not be loaded here; download it from the repository (data_sources/samples).'; } });
+  $('#dg-go').addEventListener('click', () => TEXT ? run() : ($('#dg-finfo').textContent = 'Choose a CSV file first, or try the made-up example.'));
+  const SIZE = /(\d+(?:\.\d+)?)\s*b\b/i;
+  function perReq(model, outTok){
+    const hit = matchModel(model);
+    if (hit){ const c = hit.coef.energy_kwh; return {lo: c.a_low + c.b_low*outTok, hi: c.a_high + c.b_high*outTok, kind: 'modeled (EcoLogits, provider PUE included)'}; }
+    const s = model.match(SIZE);
+    if (s){ const p = +s[1], it = itOne(p, p, Math.max(1, outTok), {tps: null, ttft: null}).it; return {lo: it*1.1, hi: it*1.8, kind: `modeled (EcoLogits method, ${p} B from the model name; on-prem PUE 1.1–1.8 assumed)`}; }
+    return null;
+  }
+  function run(){
+    const rows = parseCSV(TEXT).filter(r => r.length > 1); if (rows.length < 2) return ($('#dg-finfo').textContent = 'The file has no data rows.');
+    const h = rows[0].map(x => x.trim().toLowerCase()), ix = k => h.indexOf(k);
+    const dropped = h.filter(c => /prompt|content|message|text|completion|response|query|body/.test(c) && !/_tokens$/.test(c));
+    const n = v => { const x = parseFloat(String(v || '').replace(/[$,]/g, '')); return isFinite(x) ? x : null; };
+    const T0 = {req: 0, inp: 0, out: 0, cached: 0, reas: 0, cost: 0, lo: 0, hi: 0, klo: 0, khi: 0, tokE: 0, kwhG: 0}, dep = {}, tasks = {}, kinds = new Set(), gk = new Set(), unknown = {};
+    let tmin = Infinity, tmax = -Infinity, alt = {lo: 0, hi: 0};
+    const altM = $('#dg-alt').value ? M.find(m => m.id === $('#dg-alt').value) : null, altG = gridOf($('#dg-reg').value);
+    for (const r of rows.slice(1)){
+      const g = k => ix(k) >= 0 ? (r[ix(k)] || '').trim() : '';
+      const model = g('model'), req = n(g('requests')) || 1, it = n(g('input_tokens')) || 0, ot = n(g('output_tokens')) || 0;
+      if (!model || !(it || ot)) continue;
+      const ts = Date.parse(g('timestamp')); if (isFinite(ts)){ tmin = Math.min(tmin, ts); tmax = Math.max(tmax, ts); }
+      let lo = null, hi = null; const ew = n(g('energy_wh'));
+      if (ew != null){ lo = hi = ew/1000; kinds.add('measured (your telemetry)'); }
+      else { const e = perReq(model, ot/req); if (e){ lo = e.lo*req; hi = e.hi*req; kinds.add(e.kind); } else { unknown[model] = (unknown[model] || 0) + 1; } }
+      const grid = gridOf(g('inference_region')); gk.add(grid ? `${grid.src} annual average` : 'unavailable (no region, or no factor for it)');
+      const d = dep[g('department') || '(not given)'] = dep[g('department') || '(not given)'] || {req: 0, tok: 0, lo: 0, hi: 0, klo: 0, khi: 0, cost: 0};
+      d.req += req; d.tok += it + ot; d.cost += n(g('cost_usd')) || 0;
+      T0.req += req; T0.inp += it; T0.out += ot; T0.cached += n(g('cached_tokens')) || 0; T0.reas += n(g('reasoning_tokens')) || 0; T0.cost += n(g('cost_usd')) || 0;
+      if (lo != null){ T0.lo += lo; T0.hi += hi; T0.tokE += it + ot; d.lo += lo; d.hi += hi;
+        if (grid){ T0.klo += lo*grid.kg; T0.khi += hi*grid.kg; d.klo += lo*grid.kg; d.khi += hi*grid.kg; T0.kwhG += (lo+hi)/2; }
+        if (altM){ const c = altM.coef.energy_kwh; alt.lo += (c.a_low + c.b_low*ot/req)*req; alt.hi += (c.a_high + c.b_high*ot/req)*req; } }
+      const tid = g('task_id'); if (tid){ const t = tasks[tid] = tasks[tid] || {att: 0, ok: false, lo: 0, hi: 0}; t.att += req; t.ok = t.ok || /^(success|ok|completed)$/i.test(g('status')); if (lo != null){ t.lo += lo; t.hi += hi; } }
+    }
+    const days = isFinite(tmin) && tmax > tmin ? (tmax - tmin)/864e5 + 1 : null;
+    const tl = Object.values(tasks), done = tl.filter(t => t.ok).length;
+    const rng = (a, b, f) => a == null ? '<span class="st">? unavailable</span>' : r3([a, 0, b], f);
+    const kpi = (icon, t, v, lab, how) => `<article class="ecard"><div class="eh"><span class="ei" aria-hidden="true">${icon}</span><h3>${esc(t)}</h3>${lab ? tag(lab) : ''}</div><div class="ev mono">${v}</div><p class="note">${how}</p></article>`;
+    const anyE = T0.tokE > 0, anyG = T0.klo > 0, lab = [...kinds].some(k => k.startsWith('measured')) && kinds.size === 1 ? 'measured' : 'modeled';
+    $('#dg-out').innerHTML = `<h2 style="margin-top:28px">${esc(NAME)}</h2>${/SYNTHETIC/.test(NAME) ? '<p class="st">■ Made-up example. These numbers are invented and say nothing about DukeGPT.</p>' : ''}
+    <div class="ecards">
+    ${kpi('⚡', 'Energy per 1,000 tokens', anyE ? rng(T0.lo/T0.tokE*1e6/1000, T0.hi/T0.tokE*1e6/1000, wh) : rng(null), anyE ? lab : '', `${T0.tokE.toLocaleString()} of ${(T0.inp+T0.out).toLocaleString()} tokens had an energy figure`)}
+    ${kpi('☁', 'Carbon per 1,000 tokens', anyG ? rng(T0.klo/T0.tokE*1e6, T0.khi/T0.tokE*1e6, gC) : rng(null), anyG ? 'modeled' : '', anyG ? 'Only rows with a known inference region' : 'Needs inference_region with a known grid factor')}
+    ${kpi('✓', 'Energy per completed task', done ? rng(tl.reduce((a, t) => a + t.lo, 0)/done, tl.reduce((a, t) => a + t.hi, 0)/done, wh) : rng(null), done ? lab : '', done ? `${done} of ${tl.length} tasks completed; failed attempts are included` : 'Needs task_id and status columns')}
+    ${kpi('📅', 'Electricity per year', days && anyE ? rng(T0.lo*365/days, T0.hi*365/days, wh) : rng(null), days && anyE ? 'assumed' : '', days ? `Extrapolated from ${days.toFixed(0)} days (assumes they are typical)` : 'Needs timestamps')}
+    ${kpi('🏭', 'Emissions per year', days && anyG ? rng(T0.klo*365/days*1000, T0.khi*365/days*1000, gC) : rng(null), days && anyG ? 'assumed' : '', 'Location-based, annual-average grid factors')}
+    ${kpi('$', 'Cost', T0.cost ? usd(T0.cost) : rng(null), T0.cost ? 'provider-reported' : '', T0.cost ? 'From your file' : 'Needs cost_usd')}
+    </div>
+    <h3 style="margin-top:22px">By department</h3>
+    <div class="scroll"><table class="stack"><thead><tr><th>Department</th><th class="num">Requests</th><th class="num">Tokens</th><th class="num">Electricity</th><th class="num">CO2e</th></tr></thead><tbody>${Object.entries(dep).sort((a, b) => b[1].hi - a[1].hi).map(([k, d]) => `<tr><td><b>${esc(k)}</b></td><td class="num">${d.req.toLocaleString()}</td><td class="num">${d.tok.toLocaleString()}</td><td class="num">${d.hi ? r3([d.lo, 0, d.hi], wh) : '?'}</td><td class="num">${d.khi ? r3([d.klo*1000, 0, d.khi*1000], gC) : '<span class="st">? unavailable</span>'}</td></tr>`).join('')}</tbody></table></div>
+    <h3 style="margin-top:22px">Scenarios</h3><ul class="note" style="padding-left:18px">
+    ${altM && anyE ? `<li><b>All requests on ${esc(altM.label)}:</b> ${r3([alt.lo, 0, alt.hi], wh)} instead of ${r3([T0.lo, 0, T0.hi], wh)}. Only valid if it completes the same tasks; test quality first.</li>` : '<li>Pick a model above to see a model-swap scenario.</li>'}
+    ${altG && anyE ? `<li><b>Same electricity from ${esc(altG.name)}:</b> ${r3([T0.lo*altG.kg*1000, 0, T0.hi*altG.kg*1000], gC)} CO2e. Only meaningful for work whose location Duke controls (on-premises servers or a chosen cloud region).</li>` : '<li>Pick a region above to see a location scenario.</li>'}</ul>
+    <h3 style="margin-top:22px">Where each number comes from</h3><ul class="note" style="padding-left:18px">
+    <li>Energy: ${[...kinds].map(esc).join('; ') || 'unavailable'}.</li><li>Grid: ${[...gk].map(esc).join('; ')}.</li>
+    ${Object.keys(unknown).length ? `<li>? Unknown models (no energy): ${Object.entries(unknown).map(([k, v]) => `${esc(k)} (${v} rows)`).join(', ')}. Add the parameter count to the name, e.g. “model-70b”.</li>` : ''}
+    ${dropped.length ? `<li>Ignored text columns: ${dropped.map(esc).join(', ')}.</li>` : ''}
+    <li>Energy for API models is modeled per request from output tokens (EcoLogits); reading the input (prefill) is not included, so long inputs are underestimated.</li></ul>`;
+  }
+})();
+
 }
 
 // ---------- Request tracer

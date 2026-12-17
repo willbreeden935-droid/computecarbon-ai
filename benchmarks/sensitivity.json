@@ -1,0 +1,240 @@
+{
+ "large-open-model-chat": {
+  "label": "Chat answer from a large open model (50-90B), self-hosted or cloud",
+  "metric": "kg_co2e",
+  "n": 5000,
+  "seed": 2026,
+  "ranges": {
+   "active_b": [
+    50.0,
+    90.0
+   ],
+   "output_tokens": [
+    250.0,
+    1000.0
+   ],
+   "input_tokens": [
+    1000.0,
+    4000.0
+   ],
+   "prefill_ratio": [
+    0.01,
+    0.11
+   ],
+   "pue": [
+    1.1,
+    1.6
+   ],
+   "grid_kg_per_kwh": [
+    0.25,
+    0.45
+   ]
+  },
+  "central": 0.0002006490817193491,
+  "percentiles": {
+   "2.5": 4.3903289961164715e-05,
+   "5": 5.13757330066096e-05,
+   "25": 9.245949019693551e-05,
+   "50": 0.0001413066642156747,
+   "75": 0.0002172698975053812,
+   "95": 0.00032429167063332566,
+   "97.5": 0.00035817155480003877
+  },
+  "tornado": [
+   {
+    "input": "output_tokens",
+    "range": [
+     250.0,
+     1000.0
+    ],
+    "result_at_low": 0.00010356081637127695,
+    "result_at_high": 0.00029773734706742126,
+    "swing": 0.00019417653069614432
+   },
+   {
+    "input": "active_b",
+    "range": [
+     50.0,
+     90.0
+    ],
+    "result_at_low": 8.551370082753985e-05,
+    "result_at_high": 0.0002302707617836185,
+    "swing": 0.00014475706095607864
+   },
+   {
+    "input": "grid_kg_per_kwh",
+    "range": [
+     0.25,
+     0.45
+    ],
+    "result_at_low": 0.00014332077265667793,
+    "result_at_high": 0.0002579773907820203,
+    "swing": 0.00011465661812534237
+   },
+   {
+    "input": "pue",
+    "range": [
+     1.1,
+     1.6
+    ],
+    "result_at_low": 0.00016349184436391408,
+    "result_at_high": 0.0002378063190747841,
+    "swing": 7.431447471087003e-05
+   },
+   {
+    "input": "prefill_ratio",
+    "range": [
+     0.01,
+     0.11
+    ],
+    "result_at_low": 0.00016828632660332505,
+    "result_at_high": 0.00023301183683537317,
+    "swing": 6.472551023204811e-05
+   },
+   {
+    "input": "input_tokens",
+    "range": [
+     1000.0,
+     4000.0
+    ],
+    "result_at_low": 0.0001773478980358118,
+    "result_at_high": 0.00022395026540288643,
+    "swing": 4.660236736707464e-05
+   }
+  ],
+  "spearman": {
+   "active_b": 0.6640165401286617,
+   "output_tokens": 0.5081235646769426,
+   "input_tokens": 0.10897312986292522,
+   "prefill_ratio": 0.15478177511927102,
+   "pue": 0.18563530524941224,
+   "grid_kg_per_kwh": 0.28010201392408063
+  },
+  "prefill_evidence": {
+   "qwen3-1.7b": 0.1004,
+   "llama3.2-3b": 0.1115,
+   "how": "llama.cpp 0.3.16 on 4 CPU cores: 1,200-token prefill vs 64-token greedy decode, seconds per token",
+   "label": "measured (timing); energy ratio assumes constant power"
+  },
+  "note": "Uniform, independent input ranges; the spread shows how much the answer depends on unknowns, not a probability of truth."
+ },
+ "small-model-short-task": {
+  "label": "Short task on a small model (3-9B)",
+  "metric": "kg_co2e",
+  "n": 5000,
+  "seed": 2026,
+  "ranges": {
+   "active_b": [
+    3.0,
+    9.0
+   ],
+   "output_tokens": [
+    50.0,
+    300.0
+   ],
+   "input_tokens": [
+    200.0,
+    1500.0
+   ],
+   "prefill_ratio": [
+    0.01,
+    0.11
+   ],
+   "pue": [
+    1.1,
+    1.6
+   ],
+   "grid_kg_per_kwh": [
+    0.25,
+    0.45
+   ]
+  },
+  "central": 7.717514014868795e-06,
+  "percentiles": {
+   "2.5": 2.5908486871685324e-06,
+   "5": 3.008733479605211e-06,
+   "25": 5.1685118514164315e-06,
+   "50": 7.284854448150422e-06,
+   "75": 9.655384443604843e-06,
+   "95": 1.3301745723700391e-05,
+   "97.5": 1.4473213552291366e-05
+  },
+  "tornado": [
+   {
+    "input": "output_tokens",
+    "range": [
+     50.0,
+     300.0
+    ],
+    "result_at_low": 3.4489775022201246e-06,
+    "result_at_high": 1.198605052751746e-05,
+    "swing": 8.537073025297335e-06
+   },
+   {
+    "input": "grid_kg_per_kwh",
+    "range": [
+     0.25,
+     0.45
+    ],
+    "result_at_low": 5.5125100106205675e-06,
+    "result_at_high": 9.922518019117022e-06,
+    "swing": 4.410008008496454e-06
+   },
+   {
+    "input": "prefill_ratio",
+    "range": [
+     0.01,
+     0.11
+    ],
+    "result_at_low": 6.266211600568247e-06,
+    "result_at_high": 9.168816429169343e-06,
+    "swing": 2.9026048286010953e-06
+   },
+   {
+    "input": "pue",
+    "range": [
+     1.1,
+     1.6
+    ],
+    "result_at_low": 6.288344752856056e-06,
+    "result_at_high": 9.146683276881533e-06,
+    "swing": 2.8583385240254777e-06
+   },
+   {
+    "input": "input_tokens",
+    "range": [
+     200.0,
+     1500.0
+    ],
+    "result_at_low": 6.38573062292241e-06,
+    "result_at_high": 9.04929740681518e-06,
+    "swing": 2.66356678389277e-06
+   },
+   {
+    "input": "active_b",
+    "range": [
+     3.0,
+     9.0
+    ],
+    "result_at_low": 7.393586610295009e-06,
+    "result_at_high": 8.041441419442577e-06,
+    "swing": 6.478548091475676e-07
+   }
+  ],
+  "spearman": {
+   "active_b": 0.03709637197985489,
+   "output_tokens": 0.8014835882833437,
+   "input_tokens": 0.21386429021857165,
+   "prefill_ratio": 0.2434218164568727,
+   "pue": 0.2404808314752333,
+   "grid_kg_per_kwh": 0.36506272714650917
+  },
+  "prefill_evidence": {
+   "qwen3-1.7b": 0.1004,
+   "llama3.2-3b": 0.1115,
+   "how": "llama.cpp 0.3.16 on 4 CPU cores: 1,200-token prefill vs 64-token greedy decode, seconds per token",
+   "label": "measured (timing); energy ratio assumes constant power"
+  },
+  "note": "Uniform, independent input ranges; the spread shows how much the answer depends on unknowns, not a probability of truth."
+ }
+}

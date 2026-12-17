@@ -1,0 +1,703 @@
+timestamp,model,input_tokens,output_tokens,cached_tokens,reasoning_tokens,requests,department,task_category,inference_region,hosting,hardware,energy_wh,cost_usd,status,task_id,attempt
+2026-10-21T13:31:00Z,claude-haiku-5-5,956,604,0,0,1,Admin Unit C,research,,cloud,,,,success,t1,1
+2026-10-05T06:48:00Z,claude-haiku-5-5,2406,790,0,0,1,Admin Unit C,coding,,cloud,,,,success,t2,1
+2026-10-21T14:47:00Z,example-open-model-70b,845,718,0,0,1,Admin Unit C,research,US-NC,on-prem,,,,success,t3,1
+2026-10-03T17:02:00Z,example-open-model-70b,3802,327,0,0,1,Admin Unit C,writing,US-NC,on-prem,,,,failure,t4,1
+2026-10-03T17:02:00Z,example-open-model-70b,3387,555,0,0,1,Admin Unit C,writing,US-NC,on-prem,,,,success,t4,2
+2026-10-24T15:01:00Z,gpt-6-2-sol,218,758,0,0,1,School B,coding,,cloud,,,,success,t5,1
+2026-10-19T12:18:00Z,example-open-model-70b,3641,165,0,0,1,School B,summarize,US-NC,on-prem,,,,success,t6,1
+2026-10-24T08:12:00Z,gpt-6-2-sol,3338,190,0,0,1,School B,coding,,cloud,,,,success,t7,1
+2026-10-18T14:10:00Z,claude-haiku-5-5,269,781,0,0,1,School A,summarize,,cloud,,,,failure,t8,1
+2026-10-18T14:10:00Z,claude-haiku-5-5,1059,133,0,0,1,School A,summarize,,cloud,,,,failure,t8,2
+2026-10-20T02:31:00Z,claude-haiku-5-5,2778,283,0,0,1,School B,research,,cloud,,,,failure,t9,1
+2026-10-20T02:31:00Z,claude-haiku-5-5,1305,424,0,0,1,School B,research,,cloud,,,,success,t9,2
+2026-10-01T16:32:00Z,example-open-model-70b,683,217,0,0,1,School B,summarize,US-NC,on-prem,,,,success,t10,1
+2026-10-01T11:57:00Z,example-open-model-8b,3464,578,0,0,1,Admin Unit C,writing,US-NC,on-prem,,,,failure,t11,1
+2026-10-01T11:57:00Z,example-open-model-8b,2490,272,0,0,1,Admin Unit C,writing,US-NC,on-prem,,,,success,t11,2
+2026-10-06T23:03:00Z,claude-haiku-5-5,1817,510,0,0,1,Admin Unit C,coding,,cloud,,,,success,t12,1
+2026-10-27T23:25:00Z,example-open-model-8b,1063,271,0,0,1,School A,summarize,US-NC,on-prem,,,,success,t13,1
+2026-10-02T21:59:00Z,claude-haiku-5-5,1257,89,0,0,1,Admin Unit C,writing,,cloud,,,,success,t14,1
+2026-10-04T08:10:00Z,gpt-6-2-sol,1054,676,0,0,1,School B,research,,cloud,,,,failure,t15,1
+2026-10-04T08:10:00Z,gpt-6-2-sol,263,695,0,0,1,School B,research,,cloud,,,,success,t15,2
+2026-10-06T18:57:00Z,gpt-6-2-sol,2553,218,0,0,1,School B,research,,cloud,,,,success,t16,1
+2026-10-15T03:29:00Z,claude-haiku-5-5,1221,822,0,0,1,School A,coding,,cloud,,,,success,t17,1
+2026-10-18T16:01:00Z,example-open-model-8b,1926,128,0,0,1,School A,coding,US-NC,on-prem,,,,success,t18,1
+2026-10-24T07:37:00Z,example-open-model-70b,3085,481,0,0,1,School A,writing,US-NC,on-prem,,,,success,t19,1
+2026-10-14T08:30:00Z,gpt-6-2-sol,481,209,0,0,1,School B,research,,cloud,,,,success,t20,1
+2026-10-13T18:04:00Z,example-open-model-8b,3267,96,0,0,1,School B,writing,US-NC,on-prem,,,,success,t21,1
+2026-10-21T06:49:00Z,example-open-model-70b,1354,457,0,0,1,School B,research,US-NC,on-prem,,,,failure,t22,1
+2026-10-07T07:10:00Z,example-open-model-8b,2890,830,0,0,1,School A,summarize,US-NC,on-prem,,,,success,t23,1
+2026-10-01T19:32:00Z,example-open-model-8b,1477,114,0,0,1,Admin Unit C,writing,US-NC,on-prem,,,,success,t24,1
+2026-10-22T22:43:00Z,example-open-model-70b,1474,406,0,0,1,Admin Unit C,writing,US-NC,on-prem,,,,failure,t25,1
+2026-10-22T22:43:00Z,example-open-model-70b,496,157,0,0,1,Admin Unit C,writing,US-NC,on-prem,,,,success,t25,2
+2026-10-03T00:34:00Z,claude-haiku-5-5,3082,212,0,0,1,Admin Unit C,summarize,,cloud,,,,success,t26,1
+2026-10-22T12:56:00Z,gpt-6-2-sol,1908,889,0,0,1,School B,writing,,cloud,,,,success,t27,1
+2026-10-29T10:37:00Z,example-open-model-70b,250,703,0,0,1,School B,writing,US-NC,on-prem,,,,success,t28,1
+2026-10-30T02:24:00Z,example-open-model-70b,1253,506,0,0,1,School A,writing,US-NC,on-prem,,,,failure,t29,1
+2026-10-30T02:24:00Z,example-open-model-70b,1791,832,0,0,1,School A,writing,US-NC,on-prem,,,,success,t29,2
+2026-10-25T15:11:00Z,claude-haiku-5-5,3272,606,0,0,1,School B,research,,cloud,,,,failure,t30,1
+2026-10-25T15:11:00Z,claude-haiku-5-5,2662,169,0,0,1,School B,research,,cloud,,,,failure,t30,2
+2026-10-06T03:18:00Z,claude-haiku-5-5,3970,577,0,0,1,School A,coding,,cloud,,,,success,t31,1
+2026-10-14T16:48:00Z,gpt-6-2-sol,2705,287,0,0,1,School A,summarize,,cloud,,,,failure,t32,1
+2026-10-14T16:48:00Z,gpt-6-2-sol,3287,430,0,0,1,School A,summarize,,cloud,,,,success,t32,2
+2026-10-15T21:07:00Z,claude-haiku-5-5,2797,521,0,0,1,School B,coding,,cloud,,,,success,t33,1
+2026-10-10T23:50:00Z,example-open-model-8b,757,217,0,0,1,School A,research,US-NC,on-prem,,,,success,t34,1
+2026-10-03T22:03:00Z,claude-haiku-5-5,892,195,0,0,1,School B,writing,,cloud,,,,success,t35,1
+2026-10-10T17:49:00Z,claude-haiku-5-5,2329,585,0,0,1,School B,summarize,,cloud,,,,success,t36,1
+2026-10-15T13:54:00Z,gpt-6-2-sol,328,364,0,0,1,Admin Unit C,research,,cloud,,,,failure,t37,1
+2026-10-15T13:54:00Z,gpt-6-2-sol,369,774,0,0,1,Admin Unit C,research,,cloud,,,,success,t37,2
+2026-10-15T01:32:00Z,gpt-6-2-sol,2825,219,0,0,1,Admin Unit C,summarize,,cloud,,,,success,t38,1
+2026-10-02T03:00:00Z,claude-haiku-5-5,3391,224,0,0,1,School B,coding,,cloud,,,,success,t39,1
+2026-10-21T07:40:00Z,example-open-model-70b,2392,750,0,0,1,Admin Unit C,writing,US-NC,on-prem,,,,failure,t40,1
+2026-10-21T07:40:00Z,example-open-model-70b,1710,159,0,0,1,Admin Unit C,writing,US-NC,on-prem,,,,success,t40,2
+2026-10-12T15:39:00Z,example-open-model-8b,2134,627,0,0,1,School A,research,US-NC,on-prem,,,,failure,t41,1
+2026-10-13T09:29:00Z,example-open-model-70b,2331,592,0,0,1,School A,coding,US-NC,on-prem,,,,success,t42,1
+2026-10-04T23:15:00Z,example-open-model-8b,1789,213,0,0,1,School B,coding,US-NC,on-prem,,,,success,t43,1
+2026-10-29T11:15:00Z,claude-haiku-5-5,2452,662,0,0,1,School B,coding,,cloud,,,,failure,t44,1
+2026-10-30T15:25:00Z,gpt-6-2-sol,3747,897,0,0,1,School B,summarize,,cloud,,,,success,t45,1
+2026-10-18T18:13:00Z,example-open-model-70b,2399,889,0,0,1,School A,coding,US-NC,on-prem,,,,success,t46,1
+2026-10-16T20:39:00Z,gpt-6-2-sol,1601,643,0,0,1,School B,writing,,cloud,,,,failure,t47,1
+2026-10-02T07:01:00Z,claude-haiku-5-5,1956,899,0,0,1,School B,research,,cloud,,,,success,t48,1
+2026-10-07T09:27:00Z,example-open-model-70b,3888,820,0,0,1,School A,summarize,US-NC,on-prem,,,,success,t49,1
+2026-10-11T01:50:00Z,claude-haiku-5-5,3604,826,0,0,1,School B,writing,,cloud,,,,success,t50,1
+2026-10-15T04:27:00Z,example-open-model-8b,3763,704,0,0,1,Admin Unit C,summarize,US-NC,on-prem,,,,success,t51,1
+2026-10-25T18:58:00Z,example-open-model-8b,1023,500,0,0,1,School B,coding,US-NC,on-prem,,,,success,t52,1
+2026-10-28T13:04:00Z,example-open-model-70b,380,608,0,0,1,Admin Unit C,writing,US-NC,on-prem,,,,success,t53,1
+2026-10-23T08:20:00Z,claude-haiku-5-5,883,147,0,0,1,Admin Unit C,writing,,cloud,,,,failure,t54,1
+2026-10-23T08:20:00Z,claude-haiku-5-5,2079,503,0,0,1,Admin Unit C,writing,,cloud,,,,success,t54,2
+2026-10-22T12:49:00Z,claude-haiku-5-5,3890,567,0,0,1,School B,coding,,cloud,,,,success,t55,1
+2026-10-20T02:14:00Z,gpt-6-2-sol,730,798,0,0,1,School A,coding,,cloud,,,,success,t56,1
+2026-10-08T01:52:00Z,example-open-model-70b,1519,820,0,0,1,School A,coding,US-NC,on-prem,,,,success,t57,1
+2026-10-05T18:33:00Z,gpt-6-2-sol,3689,602,0,0,1,School A,research,,cloud,,,,success,t58,1
+2026-10-25T03:17:00Z,gpt-6-2-sol,2792,503,0,0,1,Admin Unit C,coding,,cloud,,,,failure,t59,1
+2026-10-29T17:33:00Z,example-open-model-8b,1085,635,0,0,1,Admin Unit C,coding,US-NC,on-prem,,,,success,t60,1
+2026-10-09T05:50:00Z,example-open-model-8b,3979,279,0,0,1,School A,summarize,US-NC,on-prem,,,,success,t61,1
+2026-10-07T02:17:00Z,example-open-model-8b,561,345,0,0,1,School A,writing,US-NC,on-prem,,,,success,t62,1
+2026-10-20T04:31:00Z,claude-haiku-5-5,1021,492,0,0,1,School A,research,,cloud,,,,success,t63,1
+2026-10-26T22:28:00Z,example-open-model-70b,1679,198,0,0,1,School A,coding,US-NC,on-prem,,,,success,t64,1
+2026-10-04T05:03:00Z,gpt-6-2-sol,3321,644,0,0,1,Admin Unit C,coding,,cloud,,,,failure,t65,1
+2026-10-09T09:33:00Z,claude-haiku-5-5,906,241,0,0,1,School A,coding,,cloud,,,,failure,t66,1
+2026-10-09T09:33:00Z,claude-haiku-5-5,3996,769,0,0,1,School A,coding,,cloud,,,,success,t66,2
+2026-10-07T02:51:00Z,example-open-model-70b,3332,179,0,0,1,Admin Unit C,writing,US-NC,on-prem,,,,success,t67,1
+2026-10-20T09:47:00Z,gpt-6-2-sol,2661,462,0,0,1,School B,research,,cloud,,,,success,t68,1
+2026-10-10T02:44:00Z,example-open-model-70b,3228,459,0,0,1,Admin Unit C,writing,US-NC,on-prem,,,,success,t69,1
+2026-10-05T07:32:00Z,claude-haiku-5-5,3858,166,0,0,1,School A,coding,,cloud,,,,failure,t70,1
+2026-10-23T22:49:00Z,claude-haiku-5-5,3322,344,0,0,1,Admin Unit C,coding,,cloud,,,,success,t71,1
+2026-10-19T11:03:00Z,gpt-6-2-sol,1551,631,0,0,1,School A,coding,,cloud,,,,failure,t72,1
+2026-10-19T11:03:00Z,gpt-6-2-sol,3342,522,0,0,1,School A,coding,,cloud,,,,success,t72,2
+2026-10-09T09:52:00Z,example-open-model-8b,1599,388,0,0,1,School B,coding,US-NC,on-prem,,,,failure,t73,1
+2026-10-09T09:52:00Z,example-open-model-8b,243,444,0,0,1,School B,coding,US-NC,on-prem,,,,success,t73,2
+2026-10-14T14:26:00Z,example-open-model-70b,2532,266,0,0,1,School A,summarize,US-NC,on-prem,,,,success,t74,1
+2026-10-30T05:31:00Z,example-open-model-70b,1819,668,0,0,1,School B,research,US-NC,on-prem,,,,success,t75,1
+2026-10-11T18:54:00Z,example-open-model-70b,406,859,0,0,1,School A,writing,US-NC,on-prem,,,,success,t76,1
+2026-10-01T11:46:00Z,example-open-model-8b,1227,362,0,0,1,Admin Unit C,research,US-NC,on-prem,,,,failure,t77,1
+2026-10-01T11:46:00Z,example-open-model-8b,2453,633,0,0,1,Admin Unit C,research,US-NC,on-prem,,,,success,t77,2
+2026-10-30T00:52:00Z,claude-haiku-5-5,2450,691,0,0,1,Admin Unit C,writing,,cloud,,,,success,t78,1
+2026-10-18T13:30:00Z,example-open-model-70b,2229,634,0,0,1,School B,coding,US-NC,on-prem,,,,success,t79,1
+2026-10-20T03:31:00Z,example-open-model-70b,1479,454,0,0,1,School B,research,US-NC,on-prem,,,,success,t80,1
+2026-10-26T12:22:00Z,gpt-6-2-sol,3262,383,0,0,1,School B,summarize,,cloud,,,,success,t81,1
+2026-10-27T15:51:00Z,example-open-model-70b,841,498,0,0,1,School A,coding,US-NC,on-prem,,,,failure,t82,1
+2026-10-27T15:51:00Z,example-open-model-70b,1797,134,0,0,1,School A,coding,US-NC,on-prem,,,,success,t82,2
+2026-10-03T06:47:00Z,gpt-6-2-sol,1507,155,0,0,1,Admin Unit C,research,,cloud,,,,success,t83,1
+2026-10-12T10:04:00Z,example-open-model-8b,2343,180,0,0,1,School B,research,US-NC,on-prem,,,,success,t84,1
+2026-10-28T11:19:00Z,claude-haiku-5-5,1908,546,0,0,1,School A,coding,,cloud,,,,success,t85,1
+2026-10-17T05:36:00Z,example-open-model-70b,2013,223,0,0,1,School A,writing,US-NC,on-prem,,,,success,t86,1
+2026-10-30T02:36:00Z,claude-haiku-5-5,3386,841,0,0,1,School B,summarize,,cloud,,,,success,t87,1
+2026-10-11T20:24:00Z,example-open-model-8b,1464,883,0,0,1,School B,coding,US-NC,on-prem,,,,success,t88,1
+2026-10-28T18:04:00Z,gpt-6-2-sol,2623,274,0,0,1,School B,summarize,,cloud,,,,success,t89,1
+2026-10-12T07:55:00Z,gpt-6-2-sol,1002,779,0,0,1,School A,coding,,cloud,,,,success,t90,1
+2026-10-01T10:21:00Z,example-open-model-70b,2753,118,0,0,1,Admin Unit C,writing,US-NC,on-prem,,,,success,t91,1
+2026-10-04T07:10:00Z,example-open-model-70b,858,643,0,0,1,School A,summarize,US-NC,on-prem,,,,success,t92,1
+2026-10-23T00:40:00Z,example-open-model-8b,1607,586,0,0,1,Admin Unit C,summarize,US-NC,on-prem,,,,success,t93,1
+2026-10-21T08:34:00Z,example-open-model-8b,3348,867,0,0,1,School A,writing,US-NC,on-prem,,,,success,t94,1
+2026-10-12T17:53:00Z,example-open-model-8b,828,749,0,0,1,School B,research,US-NC,on-prem,,,,success,t95,1
+2026-10-20T11:06:00Z,gpt-6-2-sol,2092,411,0,0,1,School B,coding,,cloud,,,,success,t96,1
+2026-10-20T15:50:00Z,example-open-model-70b,3007,554,0,0,1,Admin Unit C,writing,US-NC,on-prem,,,,success,t97,1
+2026-10-15T02:45:00Z,gpt-6-2-sol,534,791,0,0,1,School A,writing,,cloud,,,,success,t98,1
+2026-10-13T21:01:00Z,gpt-6-2-sol,2892,823,0,0,1,School B,summarize,,cloud,,,,success,t99,1
+2026-10-15T16:11:00Z,gpt-6-2-sol,3962,783,0,0,1,School B,writing,,cloud,,,,success,t100,1
+2026-10-21T20:33:00Z,gpt-6-2-sol,3189,608,0,0,1,School B,summarize,,cloud,,,,success,t101,1
+2026-10-17T15:17:00Z,example-open-model-8b,2973,485,0,0,1,School A,summarize,US-NC,on-prem,,,,failure,t102,1
+2026-10-17T15:17:00Z,example-open-model-8b,3460,279,0,0,1,School A,summarize,US-NC,on-prem,,,,success,t102,2
+2026-10-27T21:41:00Z,gpt-6-2-sol,3308,545,0,0,1,School B,coding,,cloud,,,,success,t103,1
+2026-10-24T11:13:00Z,gpt-6-2-sol,849,661,0,0,1,School A,coding,,cloud,,,,failure,t104,1
+2026-10-24T11:13:00Z,gpt-6-2-sol,291,746,0,0,1,School A,coding,,cloud,,,,success,t104,2
+2026-10-25T19:46:00Z,claude-haiku-5-5,534,360,0,0,1,School A,summarize,,cloud,,,,failure,t105,1
+2026-10-25T19:46:00Z,claude-haiku-5-5,3882,401,0,0,1,School A,summarize,,cloud,,,,success,t105,2
+2026-10-05T10:26:00Z,example-open-model-70b,1205,809,0,0,1,School A,coding,US-NC,on-prem,,,,success,t106,1
+2026-10-21T21:25:00Z,example-open-model-8b,1563,768,0,0,1,School B,summarize,US-NC,on-prem,,,,success,t107,1
+2026-10-25T10:55:00Z,example-open-model-8b,2731,127,0,0,1,School B,research,US-NC,on-prem,,,,success,t108,1
+2026-10-01T04:13:00Z,claude-haiku-5-5,3839,555,0,0,1,Admin Unit C,summarize,,cloud,,,,success,t109,1
+2026-10-01T11:05:00Z,example-open-model-70b,1922,229,0,0,1,Admin Unit C,summarize,US-NC,on-prem,,,,success,t110,1
+2026-10-29T21:47:00Z,example-open-model-8b,1037,478,0,0,1,Admin Unit C,coding,US-NC,on-prem,,,,success,t111,1
+2026-10-13T11:19:00Z,claude-haiku-5-5,1463,828,0,0,1,Admin Unit C,summarize,,cloud,,,,success,t112,1
+2026-10-09T03:59:00Z,example-open-model-70b,270,678,0,0,1,School B,coding,US-NC,on-prem,,,,success,t113,1
+2026-10-05T22:42:00Z,claude-haiku-5-5,2609,321,0,0,1,School A,summarize,,cloud,,,,success,t114,1
+2026-10-21T02:43:00Z,claude-haiku-5-5,906,855,0,0,1,Admin Unit C,coding,,cloud,,,,success,t115,1
+2026-10-12T20:29:00Z,gpt-6-2-sol,1601,756,0,0,1,Admin Unit C,research,,cloud,,,,success,t116,1
+2026-10-19T04:16:00Z,example-open-model-70b,750,900,0,0,1,School B,coding,US-NC,on-prem,,,,failure,t117,1
+2026-10-19T04:16:00Z,example-open-model-70b,2360,893,0,0,1,School B,coding,US-NC,on-prem,,,,success,t117,2
+2026-10-01T11:52:00Z,gpt-6-2-sol,2043,895,0,0,1,School A,coding,,cloud,,,,success,t118,1
+2026-10-28T13:59:00Z,example-open-model-8b,3361,409,0,0,1,Admin Unit C,research,US-NC,on-prem,,,,success,t119,1
+2026-10-29T23:44:00Z,example-open-model-8b,2313,627,0,0,1,School B,coding,US-NC,on-prem,,,,success,t120,1
+2026-10-01T01:29:00Z,example-open-model-70b,810,211,0,0,1,School A,coding,US-NC,on-prem,,,,success,t121,1
+2026-10-28T23:35:00Z,example-open-model-70b,2166,790,0,0,1,School B,summarize,US-NC,on-prem,,,,success,t122,1
+2026-10-01T20:47:00Z,claude-haiku-5-5,3955,778,0,0,1,School A,summarize,,cloud,,,,success,t123,1
+2026-10-02T16:39:00Z,example-open-model-70b,845,398,0,0,1,School B,coding,US-NC,on-prem,,,,success,t124,1
+2026-10-04T11:02:00Z,gpt-6-2-sol,2932,812,0,0,1,School B,research,,cloud,,,,success,t125,1
+2026-10-07T09:31:00Z,example-open-model-70b,1814,772,0,0,1,School B,writing,US-NC,on-prem,,,,failure,t126,1
+2026-10-07T09:31:00Z,example-open-model-70b,3412,204,0,0,1,School B,writing,US-NC,on-prem,,,,success,t126,2
+2026-10-22T15:06:00Z,claude-haiku-5-5,2076,870,0,0,1,School A,research,,cloud,,,,success,t127,1
+2026-10-29T00:54:00Z,example-open-model-70b,2410,847,0,0,1,Admin Unit C,coding,US-NC,on-prem,,,,success,t128,1
+2026-10-26T06:50:00Z,gpt-6-2-sol,1018,465,0,0,1,School B,research,,cloud,,,,success,t129,1
+2026-10-13T11:04:00Z,example-open-model-70b,1558,537,0,0,1,School B,summarize,US-NC,on-prem,,,,success,t130,1
+2026-10-07T09:48:00Z,claude-haiku-5-5,2782,805,0,0,1,School A,writing,,cloud,,,,success,t131,1
+2026-10-19T07:23:00Z,example-open-model-8b,2097,686,0,0,1,School A,coding,US-NC,on-prem,,,,failure,t132,1
+2026-10-19T07:23:00Z,example-open-model-8b,611,312,0,0,1,School A,coding,US-NC,on-prem,,,,success,t132,2
+2026-10-20T17:50:00Z,example-open-model-70b,3970,517,0,0,1,School A,writing,US-NC,on-prem,,,,success,t133,1
+2026-10-07T17:37:00Z,example-open-model-8b,1557,502,0,0,1,Admin Unit C,coding,US-NC,on-prem,,,,success,t134,1
+2026-10-28T21:39:00Z,example-open-model-70b,3434,330,0,0,1,Admin Unit C,research,US-NC,on-prem,,,,success,t135,1
+2026-10-09T14:10:00Z,example-open-model-70b,635,650,0,0,1,School B,summarize,US-NC,on-prem,,,,success,t136,1
+2026-10-14T08:33:00Z,claude-haiku-5-5,848,339,0,0,1,School A,summarize,,cloud,,,,success,t137,1
+2026-10-17T01:05:00Z,gpt-6-2-sol,2551,810,0,0,1,Admin Unit C,coding,,cloud,,,,success,t138,1
+2026-10-26T19:43:00Z,example-open-model-8b,1010,875,0,0,1,Admin Unit C,coding,US-NC,on-prem,,,,success,t139,1
+2026-10-22T17:58:00Z,example-open-model-70b,1548,173,0,0,1,School A,coding,US-NC,on-prem,,,,success,t140,1
+2026-10-06T15:28:00Z,gpt-6-2-sol,1177,662,0,0,1,School B,research,,cloud,,,,success,t141,1
+2026-10-08T16:05:00Z,example-open-model-70b,3548,422,0,0,1,Admin Unit C,summarize,US-NC,on-prem,,,,success,t142,1
+2026-10-14T03:12:00Z,example-open-model-8b,3306,667,0,0,1,School A,writing,US-NC,on-prem,,,,success,t143,1
+2026-10-28T04:43:00Z,gpt-6-2-sol,331,493,0,0,1,School A,coding,,cloud,,,,success,t144,1
+2026-10-15T00:02:00Z,example-open-model-8b,3912,470,0,0,1,Admin Unit C,coding,US-NC,on-prem,,,,success,t145,1
+2026-10-19T18:01:00Z,example-open-model-70b,1782,201,0,0,1,School A,coding,US-NC,on-prem,,,,success,t146,1
+2026-10-24T15:43:00Z,claude-haiku-5-5,1199,661,0,0,1,School A,summarize,,cloud,,,,failure,t147,1
+2026-10-24T15:43:00Z,claude-haiku-5-5,419,737,0,0,1,School A,summarize,,cloud,,,,success,t147,2
+2026-10-19T08:22:00Z,example-open-model-70b,2124,433,0,0,1,Admin Unit C,coding,US-NC,on-prem,,,,success,t148,1
+2026-10-13T19:32:00Z,claude-haiku-5-5,3633,786,0,0,1,Admin Unit C,research,,cloud,,,,success,t149,1
+2026-10-26T18:11:00Z,claude-haiku-5-5,2354,418,0,0,1,School B,writing,,cloud,,,,failure,t150,1
+2026-10-26T18:11:00Z,claude-haiku-5-5,1970,510,0,0,1,School B,writing,,cloud,,,,success,t150,2
+2026-10-14T11:21:00Z,example-open-model-70b,3198,465,0,0,1,School B,writing,US-NC,on-prem,,,,success,t151,1
+2026-10-12T02:53:00Z,gpt-6-2-sol,2030,328,0,0,1,School B,writing,,cloud,,,,failure,t152,1
+2026-10-12T02:53:00Z,gpt-6-2-sol,1824,133,0,0,1,School B,writing,,cloud,,,,success,t152,2
+2026-10-24T22:46:00Z,claude-haiku-5-5,2890,485,0,0,1,Admin Unit C,writing,,cloud,,,,success,t153,1
+2026-10-25T20:32:00Z,example-open-model-8b,1108,745,0,0,1,School A,summarize,US-NC,on-prem,,,,success,t154,1
+2026-10-04T06:21:00Z,claude-haiku-5-5,3445,213,0,0,1,Admin Unit C,writing,,cloud,,,,failure,t155,1
+2026-10-04T06:21:00Z,claude-haiku-5-5,2401,669,0,0,1,Admin Unit C,writing,,cloud,,,,success,t155,2
+2026-10-12T02:26:00Z,claude-haiku-5-5,904,144,0,0,1,School A,summarize,,cloud,,,,failure,t156,1
+2026-10-07T10:18:00Z,claude-haiku-5-5,387,393,0,0,1,School B,research,,cloud,,,,success,t157,1
+2026-10-15T00:15:00Z,example-open-model-70b,3381,875,0,0,1,School B,summarize,US-NC,on-prem,,,,success,t158,1
+2026-10-14T10:35:00Z,claude-haiku-5-5,441,280,0,0,1,School A,coding,,cloud,,,,success,t159,1
+2026-10-01T17:30:00Z,gpt-6-2-sol,2493,286,0,0,1,School B,research,,cloud,,,,success,t160,1
+2026-10-30T14:05:00Z,example-open-model-8b,3172,400,0,0,1,School A,writing,US-NC,on-prem,,,,failure,t161,1
+2026-10-30T14:05:00Z,example-open-model-8b,1321,510,0,0,1,School A,writing,US-NC,on-prem,,,,success,t161,2
+2026-10-19T21:28:00Z,example-open-model-8b,1114,394,0,0,1,School B,research,US-NC,on-prem,,,,failure,t162,1
+2026-10-19T21:28:00Z,example-open-model-8b,3030,281,0,0,1,School B,research,US-NC,on-prem,,,,success,t162,2
+2026-10-23T19:41:00Z,gpt-6-2-sol,1725,757,0,0,1,School A,coding,,cloud,,,,success,t163,1
+2026-10-14T16:42:00Z,example-open-model-70b,1125,363,0,0,1,Admin Unit C,coding,US-NC,on-prem,,,,success,t164,1
+2026-10-22T01:24:00Z,example-open-model-8b,2363,155,0,0,1,Admin Unit C,writing,US-NC,on-prem,,,,success,t165,1
+2026-10-25T10:49:00Z,example-open-model-70b,557,248,0,0,1,School A,summarize,US-NC,on-prem,,,,success,t166,1
+2026-10-09T03:52:00Z,gpt-6-2-sol,963,889,0,0,1,School A,coding,,cloud,,,,success,t167,1
+2026-10-27T14:51:00Z,example-open-model-8b,2247,141,0,0,1,School A,research,US-NC,on-prem,,,,success,t168,1
+2026-10-15T14:24:00Z,example-open-model-8b,2316,378,0,0,1,School A,summarize,US-NC,on-prem,,,,success,t169,1
+2026-10-06T02:27:00Z,example-open-model-8b,2004,640,0,0,1,Admin Unit C,coding,US-NC,on-prem,,,,success,t170,1
+2026-10-12T19:38:00Z,gpt-6-2-sol,2576,697,0,0,1,Admin Unit C,coding,,cloud,,,,success,t171,1
+2026-10-10T05:11:00Z,claude-haiku-5-5,2545,539,0,0,1,School B,writing,,cloud,,,,success,t172,1
+2026-10-28T16:25:00Z,example-open-model-8b,2232,525,0,0,1,School B,coding,US-NC,on-prem,,,,failure,t173,1
+2026-10-28T16:25:00Z,example-open-model-8b,3161,349,0,0,1,School B,coding,US-NC,on-prem,,,,success,t173,2
+2026-10-09T02:39:00Z,example-open-model-70b,3442,819,0,0,1,School A,writing,US-NC,on-prem,,,,success,t174,1
+2026-10-03T10:57:00Z,example-open-model-8b,1487,716,0,0,1,Admin Unit C,coding,US-NC,on-prem,,,,failure,t175,1
+2026-10-05T00:38:00Z,gpt-6-2-sol,1751,340,0,0,1,Admin Unit C,research,,cloud,,,,success,t176,1
+2026-10-30T23:48:00Z,example-open-model-8b,450,403,0,0,1,School A,research,US-NC,on-prem,,,,success,t177,1
+2026-10-10T20:18:00Z,claude-haiku-5-5,725,581,0,0,1,School B,summarize,,cloud,,,,success,t178,1
+2026-10-24T17:49:00Z,example-open-model-8b,1185,499,0,0,1,School A,research,US-NC,on-prem,,,,failure,t179,1
+2026-10-26T07:23:00Z,example-open-model-8b,513,115,0,0,1,School A,research,US-NC,on-prem,,,,success,t180,1
+2026-10-06T09:48:00Z,example-open-model-8b,2090,168,0,0,1,School B,summarize,US-NC,on-prem,,,,success,t181,1
+2026-10-16T08:08:00Z,example-open-model-8b,1094,120,0,0,1,School B,summarize,US-NC,on-prem,,,,success,t182,1
+2026-10-16T14:52:00Z,example-open-model-8b,3822,684,0,0,1,School B,writing,US-NC,on-prem,,,,success,t183,1
+2026-10-10T17:00:00Z,example-open-model-8b,1082,508,0,0,1,School B,research,US-NC,on-prem,,,,success,t184,1
+2026-10-26T00:15:00Z,gpt-6-2-sol,1839,299,0,0,1,School A,coding,,cloud,,,,success,t185,1
+2026-10-21T08:21:00Z,claude-haiku-5-5,943,578,0,0,1,School B,research,,cloud,,,,success,t186,1
+2026-10-20T01:51:00Z,example-open-model-8b,3031,363,0,0,1,Admin Unit C,research,US-NC,on-prem,,,,failure,t187,1
+2026-10-20T01:51:00Z,example-open-model-8b,1324,715,0,0,1,Admin Unit C,research,US-NC,on-prem,,,,success,t187,2
+2026-10-12T22:32:00Z,example-open-model-70b,2860,812,0,0,1,Admin Unit C,coding,US-NC,on-prem,,,,success,t188,1
+2026-10-17T10:24:00Z,example-open-model-8b,3182,875,0,0,1,School B,writing,US-NC,on-prem,,,,failure,t189,1
+2026-10-17T10:24:00Z,example-open-model-8b,3336,326,0,0,1,School B,writing,US-NC,on-prem,,,,success,t189,2
+2026-10-18T11:52:00Z,example-open-model-70b,1762,413,0,0,1,School A,summarize,US-NC,on-prem,,,,success,t190,1
+2026-10-14T18:07:00Z,gpt-6-2-sol,367,272,0,0,1,Admin Unit C,writing,,cloud,,,,success,t191,1
+2026-10-02T10:42:00Z,example-open-model-8b,2160,637,0,0,1,Admin Unit C,coding,US-NC,on-prem,,,,success,t192,1
+2026-10-15T06:49:00Z,example-open-model-8b,802,289,0,0,1,Admin Unit C,summarize,US-NC,on-prem,,,,success,t193,1
+2026-10-19T10:42:00Z,gpt-6-2-sol,2316,444,0,0,1,Admin Unit C,research,,cloud,,,,failure,t194,1
+2026-10-19T10:42:00Z,gpt-6-2-sol,1396,459,0,0,1,Admin Unit C,research,,cloud,,,,success,t194,2
+2026-10-07T09:14:00Z,gpt-6-2-sol,300,845,0,0,1,Admin Unit C,coding,,cloud,,,,failure,t195,1
+2026-10-07T09:14:00Z,gpt-6-2-sol,2518,91,0,0,1,Admin Unit C,coding,,cloud,,,,success,t195,2
+2026-10-10T20:09:00Z,gpt-6-2-sol,700,873,0,0,1,Admin Unit C,writing,,cloud,,,,success,t196,1
+2026-10-05T02:11:00Z,gpt-6-2-sol,2218,141,0,0,1,School A,summarize,,cloud,,,,success,t197,1
+2026-10-13T22:49:00Z,claude-haiku-5-5,849,492,0,0,1,School B,summarize,,cloud,,,,success,t198,1
+2026-10-16T23:04:00Z,example-open-model-8b,581,840,0,0,1,School B,coding,US-NC,on-prem,,,,success,t199,1
+2026-10-22T18:26:00Z,gpt-6-2-sol,2465,395,0,0,1,School B,coding,,cloud,,,,success,t200,1
+2026-10-17T13:54:00Z,example-open-model-70b,1314,135,0,0,1,School B,writing,US-NC,on-prem,,,,success,t201,1
+2026-10-22T08:12:00Z,claude-haiku-5-5,496,104,0,0,1,School B,summarize,,cloud,,,,success,t202,1
+2026-10-17T23:42:00Z,example-open-model-70b,2936,270,0,0,1,School B,summarize,US-NC,on-prem,,,,success,t203,1
+2026-10-17T12:05:00Z,claude-haiku-5-5,3097,301,0,0,1,School B,summarize,,cloud,,,,failure,t204,1
+2026-10-17T12:05:00Z,claude-haiku-5-5,2769,128,0,0,1,School B,summarize,,cloud,,,,success,t204,2
+2026-10-03T21:29:00Z,claude-haiku-5-5,3803,540,0,0,1,Admin Unit C,research,,cloud,,,,success,t205,1
+2026-10-07T04:23:00Z,claude-haiku-5-5,2227,449,0,0,1,School B,writing,,cloud,,,,success,t206,1
+2026-10-28T13:16:00Z,claude-haiku-5-5,2985,305,0,0,1,School A,coding,,cloud,,,,success,t207,1
+2026-10-25T17:59:00Z,example-open-model-8b,2440,585,0,0,1,Admin Unit C,writing,US-NC,on-prem,,,,failure,t208,1
+2026-10-13T00:25:00Z,example-open-model-70b,1483,813,0,0,1,Admin Unit C,summarize,US-NC,on-prem,,,,success,t209,1
+2026-10-08T02:50:00Z,example-open-model-8b,853,421,0,0,1,Admin Unit C,research,US-NC,on-prem,,,,success,t210,1
+2026-10-17T19:37:00Z,claude-haiku-5-5,2936,626,0,0,1,Admin Unit C,summarize,,cloud,,,,success,t211,1
+2026-10-17T11:38:00Z,claude-haiku-5-5,2304,835,0,0,1,School A,coding,,cloud,,,,success,t212,1
+2026-10-05T15:39:00Z,example-open-model-8b,3677,542,0,0,1,School A,writing,US-NC,on-prem,,,,success,t213,1
+2026-10-29T06:55:00Z,claude-haiku-5-5,418,432,0,0,1,School A,coding,,cloud,,,,success,t214,1
+2026-10-12T12:16:00Z,gpt-6-2-sol,3131,779,0,0,1,School B,research,,cloud,,,,success,t215,1
+2026-10-10T07:44:00Z,gpt-6-2-sol,2524,510,0,0,1,School A,summarize,,cloud,,,,success,t216,1
+2026-10-08T07:39:00Z,example-open-model-8b,1743,716,0,0,1,Admin Unit C,summarize,US-NC,on-prem,,,,failure,t217,1
+2026-10-08T07:39:00Z,example-open-model-8b,1146,747,0,0,1,Admin Unit C,summarize,US-NC,on-prem,,,,success,t217,2
+2026-10-27T15:33:00Z,example-open-model-8b,3999,216,0,0,1,School A,research,US-NC,on-prem,,,,success,t218,1
+2026-10-20T01:59:00Z,gpt-6-2-sol,1783,775,0,0,1,Admin Unit C,summarize,,cloud,,,,success,t219,1
+2026-10-06T09:18:00Z,example-open-model-8b,1660,828,0,0,1,School A,coding,US-NC,on-prem,,,,success,t220,1
+2026-10-02T04:57:00Z,example-open-model-70b,901,462,0,0,1,School B,summarize,US-NC,on-prem,,,,success,t221,1
+2026-10-30T13:31:00Z,example-open-model-70b,2730,497,0,0,1,School B,research,US-NC,on-prem,,,,success,t222,1
+2026-10-10T20:34:00Z,example-open-model-8b,801,532,0,0,1,Admin Unit C,research,US-NC,on-prem,,,,success,t223,1
+2026-10-23T05:19:00Z,example-open-model-8b,3822,99,0,0,1,School A,summarize,US-NC,on-prem,,,,success,t224,1
+2026-10-13T11:02:00Z,gpt-6-2-sol,1132,162,0,0,1,Admin Unit C,coding,,cloud,,,,success,t225,1
+2026-10-26T02:21:00Z,claude-haiku-5-5,463,87,0,0,1,School A,summarize,,cloud,,,,success,t226,1
+2026-10-01T04:23:00Z,gpt-6-2-sol,3431,287,0,0,1,Admin Unit C,writing,,cloud,,,,success,t227,1
+2026-10-19T20:49:00Z,claude-haiku-5-5,2482,139,0,0,1,School B,writing,,cloud,,,,success,t228,1
+2026-10-13T14:40:00Z,example-open-model-8b,1222,533,0,0,1,Admin Unit C,summarize,US-NC,on-prem,,,,success,t229,1
+2026-10-08T16:25:00Z,example-open-model-70b,1310,447,0,0,1,School A,writing,US-NC,on-prem,,,,success,t230,1
+2026-10-03T20:45:00Z,example-open-model-70b,1060,145,0,0,1,Admin Unit C,summarize,US-NC,on-prem,,,,failure,t231,1
+2026-10-12T03:39:00Z,gpt-6-2-sol,1835,395,0,0,1,School A,summarize,,cloud,,,,success,t232,1
+2026-10-19T14:13:00Z,example-open-model-70b,296,89,0,0,1,School B,research,US-NC,on-prem,,,,success,t233,1
+2026-10-18T16:14:00Z,example-open-model-8b,1333,453,0,0,1,School A,summarize,US-NC,on-prem,,,,success,t234,1
+2026-10-13T16:58:00Z,claude-haiku-5-5,2876,409,0,0,1,School B,summarize,,cloud,,,,failure,t235,1
+2026-10-13T16:58:00Z,claude-haiku-5-5,1283,422,0,0,1,School B,summarize,,cloud,,,,success,t235,2
+2026-10-10T14:50:00Z,example-open-model-8b,735,639,0,0,1,Admin Unit C,coding,US-NC,on-prem,,,,failure,t236,1
+2026-10-10T14:50:00Z,example-open-model-8b,1043,261,0,0,1,Admin Unit C,coding,US-NC,on-prem,,,,success,t236,2
+2026-10-07T12:07:00Z,gpt-6-2-sol,290,89,0,0,1,School A,coding,,cloud,,,,success,t237,1
+2026-10-19T08:34:00Z,claude-haiku-5-5,2400,859,0,0,1,Admin Unit C,writing,,cloud,,,,failure,t238,1
+2026-10-19T08:34:00Z,claude-haiku-5-5,3806,258,0,0,1,Admin Unit C,writing,,cloud,,,,success,t238,2
+2026-10-27T08:11:00Z,gpt-6-2-sol,1099,591,0,0,1,School A,writing,,cloud,,,,success,t239,1
+2026-10-13T10:35:00Z,claude-haiku-5-5,1797,409,0,0,1,Admin Unit C,coding,,cloud,,,,failure,t240,1
+2026-10-13T10:35:00Z,claude-haiku-5-5,3385,445,0,0,1,Admin Unit C,coding,,cloud,,,,success,t240,2
+2026-10-30T07:17:00Z,example-open-model-70b,2724,711,0,0,1,School A,research,US-NC,on-prem,,,,failure,t241,1
+2026-10-30T07:17:00Z,example-open-model-70b,2000,811,0,0,1,School A,research,US-NC,on-prem,,,,success,t241,2
+2026-10-06T12:37:00Z,claude-haiku-5-5,2056,526,0,0,1,Admin Unit C,writing,,cloud,,,,success,t242,1
+2026-10-23T19:47:00Z,claude-haiku-5-5,2546,123,0,0,1,School B,research,,cloud,,,,success,t243,1
+2026-10-21T08:02:00Z,example-open-model-70b,423,412,0,0,1,Admin Unit C,research,US-NC,on-prem,,,,failure,t244,1
+2026-10-15T22:24:00Z,example-open-model-8b,1481,272,0,0,1,Admin Unit C,research,US-NC,on-prem,,,,success,t245,1
+2026-10-03T09:18:00Z,claude-haiku-5-5,3875,582,0,0,1,Admin Unit C,research,,cloud,,,,success,t246,1
+2026-10-30T13:07:00Z,example-open-model-70b,669,896,0,0,1,School A,coding,US-NC,on-prem,,,,success,t247,1
+2026-10-12T21:36:00Z,example-open-model-70b,3763,119,0,0,1,Admin Unit C,summarize,US-NC,on-prem,,,,failure,t248,1
+2026-10-12T21:36:00Z,example-open-model-70b,1226,610,0,0,1,Admin Unit C,summarize,US-NC,on-prem,,,,success,t248,2
+2026-10-25T09:48:00Z,gpt-6-2-sol,1948,280,0,0,1,School B,coding,,cloud,,,,failure,t249,1
+2026-10-25T09:48:00Z,gpt-6-2-sol,2836,324,0,0,1,School B,coding,,cloud,,,,success,t249,2
+2026-10-23T08:01:00Z,example-open-model-70b,2234,137,0,0,1,School A,research,US-NC,on-prem,,,,success,t250,1
+2026-10-09T03:00:00Z,example-open-model-70b,350,434,0,0,1,School A,summarize,US-NC,on-prem,,,,failure,t251,1
+2026-10-09T03:00:00Z,example-open-model-70b,1099,375,0,0,1,School A,summarize,US-NC,on-prem,,,,success,t251,2
+2026-10-28T23:03:00Z,example-open-model-70b,2727,556,0,0,1,School B,coding,US-NC,on-prem,,,,success,t252,1
+2026-10-30T12:51:00Z,claude-haiku-5-5,3790,825,0,0,1,School A,writing,,cloud,,,,success,t253,1
+2026-10-18T05:06:00Z,example-open-model-8b,1590,796,0,0,1,Admin Unit C,research,US-NC,on-prem,,,,failure,t254,1
+2026-10-18T05:06:00Z,example-open-model-8b,2779,365,0,0,1,Admin Unit C,research,US-NC,on-prem,,,,success,t254,2
+2026-10-09T05:20:00Z,example-open-model-8b,2577,557,0,0,1,Admin Unit C,coding,US-NC,on-prem,,,,success,t255,1
+2026-10-06T06:43:00Z,example-open-model-70b,2751,446,0,0,1,School A,summarize,US-NC,on-prem,,,,success,t256,1
+2026-10-04T03:23:00Z,gpt-6-2-sol,1675,397,0,0,1,School A,writing,,cloud,,,,success,t257,1
+2026-10-04T06:02:00Z,claude-haiku-5-5,3559,707,0,0,1,School A,coding,,cloud,,,,success,t258,1
+2026-10-07T02:07:00Z,claude-haiku-5-5,1618,606,0,0,1,School B,research,,cloud,,,,success,t259,1
+2026-10-27T08:42:00Z,claude-haiku-5-5,704,373,0,0,1,School A,research,,cloud,,,,failure,t260,1
+2026-10-27T08:42:00Z,claude-haiku-5-5,520,772,0,0,1,School A,research,,cloud,,,,success,t260,2
+2026-10-18T15:23:00Z,claude-haiku-5-5,1102,539,0,0,1,School A,research,,cloud,,,,success,t261,1
+2026-10-16T04:02:00Z,example-open-model-70b,1296,379,0,0,1,School B,research,US-NC,on-prem,,,,success,t262,1
+2026-10-01T16:31:00Z,example-open-model-70b,3867,337,0,0,1,Admin Unit C,coding,US-NC,on-prem,,,,success,t263,1
+2026-10-16T13:05:00Z,claude-haiku-5-5,3804,867,0,0,1,School B,summarize,,cloud,,,,failure,t264,1
+2026-10-16T13:05:00Z,claude-haiku-5-5,2436,753,0,0,1,School B,summarize,,cloud,,,,success,t264,2
+2026-10-05T00:32:00Z,example-open-model-70b,323,820,0,0,1,School B,coding,US-NC,on-prem,,,,failure,t265,1
+2026-10-22T08:28:00Z,gpt-6-2-sol,898,555,0,0,1,School A,coding,,cloud,,,,failure,t266,1
+2026-10-22T08:28:00Z,gpt-6-2-sol,2164,766,0,0,1,School A,coding,,cloud,,,,success,t266,2
+2026-10-18T23:35:00Z,example-open-model-70b,2417,797,0,0,1,School A,writing,US-NC,on-prem,,,,success,t267,1
+2026-10-22T00:52:00Z,example-open-model-70b,1093,610,0,0,1,School A,writing,US-NC,on-prem,,,,success,t268,1
+2026-10-07T12:09:00Z,example-open-model-8b,3454,165,0,0,1,School B,summarize,US-NC,on-prem,,,,success,t269,1
+2026-10-22T13:28:00Z,example-open-model-70b,2119,239,0,0,1,School A,summarize,US-NC,on-prem,,,,success,t270,1
+2026-10-02T02:24:00Z,example-open-model-70b,1891,628,0,0,1,School B,summarize,US-NC,on-prem,,,,failure,t271,1
+2026-10-02T02:24:00Z,example-open-model-70b,655,874,0,0,1,School B,summarize,US-NC,on-prem,,,,success,t271,2
+2026-10-04T01:59:00Z,example-open-model-70b,561,601,0,0,1,School B,writing,US-NC,on-prem,,,,success,t272,1
+2026-10-12T04:35:00Z,gpt-6-2-sol,422,302,0,0,1,School B,summarize,,cloud,,,,success,t273,1
+2026-10-21T21:45:00Z,claude-haiku-5-5,3880,186,0,0,1,School A,writing,,cloud,,,,failure,t274,1
+2026-10-21T21:45:00Z,claude-haiku-5-5,2263,238,0,0,1,School A,writing,,cloud,,,,success,t274,2
+2026-10-19T11:56:00Z,example-open-model-8b,3119,201,0,0,1,Admin Unit C,coding,US-NC,on-prem,,,,success,t275,1
+2026-10-07T23:55:00Z,claude-haiku-5-5,3219,809,0,0,1,School A,coding,,cloud,,,,success,t276,1
+2026-10-25T04:04:00Z,claude-haiku-5-5,2221,387,0,0,1,School A,summarize,,cloud,,,,success,t277,1
+2026-10-14T15:06:00Z,example-open-model-70b,1268,629,0,0,1,School B,research,US-NC,on-prem,,,,failure,t278,1
+2026-10-14T15:06:00Z,example-open-model-70b,3963,509,0,0,1,School B,research,US-NC,on-prem,,,,success,t278,2
+2026-10-30T18:22:00Z,gpt-6-2-sol,764,661,0,0,1,School B,coding,,cloud,,,,success,t279,1
+2026-10-13T04:05:00Z,example-open-model-70b,1706,166,0,0,1,School B,summarize,US-NC,on-prem,,,,success,t280,1
+2026-10-17T07:33:00Z,claude-haiku-5-5,678,130,0,0,1,School B,research,,cloud,,,,success,t281,1
+2026-10-08T10:19:00Z,gpt-6-2-sol,1837,308,0,0,1,Admin Unit C,writing,,cloud,,,,success,t282,1
+2026-10-02T11:23:00Z,example-open-model-70b,1143,612,0,0,1,Admin Unit C,summarize,US-NC,on-prem,,,,success,t283,1
+2026-10-17T23:52:00Z,claude-haiku-5-5,228,784,0,0,1,Admin Unit C,writing,,cloud,,,,success,t284,1
+2026-10-28T05:14:00Z,gpt-6-2-sol,1059,703,0,0,1,School A,summarize,,cloud,,,,success,t285,1
+2026-10-23T15:32:00Z,example-open-model-70b,3306,851,0,0,1,School B,coding,US-NC,on-prem,,,,failure,t286,1
+2026-10-23T15:32:00Z,example-open-model-70b,3705,175,0,0,1,School B,coding,US-NC,on-prem,,,,success,t286,2
+2026-10-20T08:46:00Z,example-open-model-8b,567,372,0,0,1,School B,summarize,US-NC,on-prem,,,,success,t287,1
+2026-10-11T06:05:00Z,example-open-model-70b,1499,232,0,0,1,School A,research,US-NC,on-prem,,,,success,t288,1
+2026-10-03T13:58:00Z,example-open-model-8b,1818,719,0,0,1,School B,summarize,US-NC,on-prem,,,,success,t289,1
+2026-10-16T11:25:00Z,example-open-model-70b,2996,850,0,0,1,Admin Unit C,coding,US-NC,on-prem,,,,failure,t290,1
+2026-10-22T19:22:00Z,example-open-model-8b,3941,156,0,0,1,Admin Unit C,writing,US-NC,on-prem,,,,success,t291,1
+2026-10-07T08:56:00Z,example-open-model-8b,1989,900,0,0,1,School A,research,US-NC,on-prem,,,,success,t292,1
+2026-10-04T06:02:00Z,example-open-model-70b,1657,762,0,0,1,School B,summarize,US-NC,on-prem,,,,success,t293,1
+2026-10-19T01:48:00Z,example-open-model-70b,2494,196,0,0,1,Admin Unit C,writing,US-NC,on-prem,,,,success,t294,1
+2026-10-15T18:03:00Z,example-open-model-8b,705,238,0,0,1,School A,research,US-NC,on-prem,,,,success,t295,1
+2026-10-02T10:16:00Z,gpt-6-2-sol,1020,770,0,0,1,School B,research,,cloud,,,,success,t296,1
+2026-10-18T15:47:00Z,claude-haiku-5-5,2450,840,0,0,1,School B,research,,cloud,,,,success,t297,1
+2026-10-10T04:46:00Z,example-open-model-8b,3572,247,0,0,1,Admin Unit C,summarize,US-NC,on-prem,,,,failure,t298,1
+2026-10-10T04:46:00Z,example-open-model-8b,1744,685,0,0,1,Admin Unit C,summarize,US-NC,on-prem,,,,success,t298,2
+2026-10-17T07:19:00Z,claude-haiku-5-5,3082,485,0,0,1,School B,research,,cloud,,,,success,t299,1
+2026-10-11T15:08:00Z,gpt-6-2-sol,1882,668,0,0,1,School A,research,,cloud,,,,success,t300,1
+2026-10-12T14:18:00Z,example-open-model-70b,1972,712,0,0,1,School B,writing,US-NC,on-prem,,,,success,t301,1
+2026-10-19T19:56:00Z,example-open-model-70b,2193,200,0,0,1,Admin Unit C,coding,US-NC,on-prem,,,,success,t302,1
+2026-10-14T22:50:00Z,example-open-model-8b,3060,440,0,0,1,School A,writing,US-NC,on-prem,,,,success,t303,1
+2026-10-16T03:45:00Z,example-open-model-8b,3332,445,0,0,1,Admin Unit C,research,US-NC,on-prem,,,,success,t304,1
+2026-10-08T02:35:00Z,gpt-6-2-sol,2391,835,0,0,1,School A,coding,,cloud,,,,success,t305,1
+2026-10-09T15:39:00Z,gpt-6-2-sol,3984,457,0,0,1,School A,coding,,cloud,,,,success,t306,1
+2026-10-14T05:43:00Z,gpt-6-2-sol,1284,193,0,0,1,School B,writing,,cloud,,,,success,t307,1
+2026-10-08T20:24:00Z,example-open-model-8b,1400,373,0,0,1,School B,writing,US-NC,on-prem,,,,success,t308,1
+2026-10-12T22:50:00Z,gpt-6-2-sol,1367,892,0,0,1,Admin Unit C,coding,,cloud,,,,success,t309,1
+2026-10-18T17:36:00Z,gpt-6-2-sol,3701,214,0,0,1,Admin Unit C,coding,,cloud,,,,success,t310,1
+2026-10-25T07:52:00Z,example-open-model-70b,2613,873,0,0,1,Admin Unit C,coding,US-NC,on-prem,,,,success,t311,1
+2026-10-20T10:31:00Z,gpt-6-2-sol,3424,635,0,0,1,School B,writing,,cloud,,,,success,t312,1
+2026-10-17T20:39:00Z,example-open-model-8b,2821,597,0,0,1,School B,research,US-NC,on-prem,,,,success,t313,1
+2026-10-11T13:36:00Z,gpt-6-2-sol,2452,192,0,0,1,Admin Unit C,summarize,,cloud,,,,failure,t314,1
+2026-10-11T13:36:00Z,gpt-6-2-sol,3995,752,0,0,1,Admin Unit C,summarize,,cloud,,,,success,t314,2
+2026-10-05T15:25:00Z,example-open-model-70b,999,456,0,0,1,School B,writing,US-NC,on-prem,,,,success,t315,1
+2026-10-03T19:06:00Z,gpt-6-2-sol,776,110,0,0,1,School B,coding,,cloud,,,,success,t316,1
+2026-10-24T17:16:00Z,claude-haiku-5-5,2983,269,0,0,1,Admin Unit C,coding,,cloud,,,,success,t317,1
+2026-10-28T21:02:00Z,example-open-model-70b,3087,184,0,0,1,Admin Unit C,summarize,US-NC,on-prem,,,,success,t318,1
+2026-10-09T18:41:00Z,claude-haiku-5-5,2194,110,0,0,1,School A,research,,cloud,,,,failure,t319,1
+2026-10-09T18:41:00Z,claude-haiku-5-5,3880,654,0,0,1,School A,research,,cloud,,,,success,t319,2
+2026-10-12T15:41:00Z,example-open-model-70b,819,634,0,0,1,School A,summarize,US-NC,on-prem,,,,success,t320,1
+2026-10-28T17:07:00Z,example-open-model-8b,3008,665,0,0,1,School B,writing,US-NC,on-prem,,,,success,t321,1
+2026-10-24T15:09:00Z,gpt-6-2-sol,647,194,0,0,1,School A,writing,,cloud,,,,success,t322,1
+2026-10-19T20:25:00Z,gpt-6-2-sol,3598,270,0,0,1,School B,writing,,cloud,,,,failure,t323,1
+2026-10-19T20:25:00Z,gpt-6-2-sol,2328,673,0,0,1,School B,writing,,cloud,,,,success,t323,2
+2026-10-04T02:10:00Z,example-open-model-70b,1819,317,0,0,1,School A,summarize,US-NC,on-prem,,,,success,t324,1
+2026-10-10T23:33:00Z,claude-haiku-5-5,3354,327,0,0,1,School B,summarize,,cloud,,,,failure,t325,1
+2026-10-24T22:39:00Z,gpt-6-2-sol,1641,545,0,0,1,School A,summarize,,cloud,,,,success,t326,1
+2026-10-10T03:20:00Z,example-open-model-8b,1238,542,0,0,1,School B,coding,US-NC,on-prem,,,,failure,t327,1
+2026-10-10T03:20:00Z,example-open-model-8b,3409,420,0,0,1,School B,coding,US-NC,on-prem,,,,success,t327,2
+2026-10-28T02:27:00Z,example-open-model-8b,3792,102,0,0,1,School A,summarize,US-NC,on-prem,,,,success,t328,1
+2026-10-03T23:50:00Z,example-open-model-8b,3175,289,0,0,1,School B,coding,US-NC,on-prem,,,,success,t329,1
+2026-10-04T13:49:00Z,example-open-model-70b,2008,303,0,0,1,School A,writing,US-NC,on-prem,,,,success,t330,1
+2026-10-17T20:56:00Z,example-open-model-70b,499,476,0,0,1,School B,coding,US-NC,on-prem,,,,success,t331,1
+2026-10-16T09:21:00Z,example-open-model-8b,3913,373,0,0,1,School B,coding,US-NC,on-prem,,,,success,t332,1
+2026-10-03T08:49:00Z,example-open-model-70b,466,515,0,0,1,School B,writing,US-NC,on-prem,,,,success,t333,1
+2026-10-10T08:33:00Z,example-open-model-8b,1126,406,0,0,1,School A,writing,US-NC,on-prem,,,,success,t334,1
+2026-10-07T10:50:00Z,gpt-6-2-sol,375,277,0,0,1,School A,coding,,cloud,,,,success,t335,1
+2026-10-21T15:36:00Z,example-open-model-8b,3983,359,0,0,1,School A,coding,US-NC,on-prem,,,,success,t336,1
+2026-10-16T19:35:00Z,example-open-model-8b,1515,267,0,0,1,School A,coding,US-NC,on-prem,,,,success,t337,1
+2026-10-24T23:20:00Z,example-open-model-70b,2877,308,0,0,1,School B,research,US-NC,on-prem,,,,success,t338,1
+2026-10-23T22:16:00Z,example-open-model-70b,2814,662,0,0,1,School A,summarize,US-NC,on-prem,,,,success,t339,1
+2026-10-28T04:48:00Z,example-open-model-70b,3665,580,0,0,1,School B,research,US-NC,on-prem,,,,success,t340,1
+2026-10-07T16:59:00Z,claude-haiku-5-5,300,529,0,0,1,School A,coding,,cloud,,,,success,t341,1
+2026-10-13T19:45:00Z,claude-haiku-5-5,3216,296,0,0,1,Admin Unit C,writing,,cloud,,,,success,t342,1
+2026-10-20T07:11:00Z,example-open-model-70b,2873,144,0,0,1,School A,coding,US-NC,on-prem,,,,success,t343,1
+2026-10-16T13:34:00Z,claude-haiku-5-5,1446,122,0,0,1,School A,coding,,cloud,,,,failure,t344,1
+2026-10-16T13:34:00Z,claude-haiku-5-5,3673,713,0,0,1,School A,coding,,cloud,,,,success,t344,2
+2026-10-12T09:53:00Z,gpt-6-2-sol,1660,227,0,0,1,Admin Unit C,research,,cloud,,,,success,t345,1
+2026-10-12T16:02:00Z,claude-haiku-5-5,1155,773,0,0,1,School B,research,,cloud,,,,success,t346,1
+2026-10-08T18:44:00Z,example-open-model-8b,2473,677,0,0,1,School B,summarize,US-NC,on-prem,,,,success,t347,1
+2026-10-13T22:15:00Z,claude-haiku-5-5,213,435,0,0,1,School A,summarize,,cloud,,,,success,t348,1
+2026-10-23T15:06:00Z,claude-haiku-5-5,2864,468,0,0,1,Admin Unit C,writing,,cloud,,,,success,t349,1
+2026-10-19T05:53:00Z,example-open-model-70b,2788,662,0,0,1,Admin Unit C,research,US-NC,on-prem,,,,success,t350,1
+2026-10-15T12:58:00Z,claude-haiku-5-5,2826,226,0,0,1,School A,writing,,cloud,,,,success,t351,1
+2026-10-03T06:55:00Z,example-open-model-70b,3476,131,0,0,1,School B,research,US-NC,on-prem,,,,failure,t352,1
+2026-10-03T06:55:00Z,example-open-model-70b,3595,488,0,0,1,School B,research,US-NC,on-prem,,,,success,t352,2
+2026-10-29T19:36:00Z,example-open-model-70b,2473,139,0,0,1,School B,coding,US-NC,on-prem,,,,success,t353,1
+2026-10-07T21:27:00Z,example-open-model-70b,2260,595,0,0,1,School B,research,US-NC,on-prem,,,,success,t354,1
+2026-10-21T07:15:00Z,gpt-6-2-sol,3956,211,0,0,1,School A,coding,,cloud,,,,success,t355,1
+2026-10-14T13:09:00Z,example-open-model-8b,3537,567,0,0,1,Admin Unit C,summarize,US-NC,on-prem,,,,success,t356,1
+2026-10-03T00:16:00Z,gpt-6-2-sol,2296,753,0,0,1,Admin Unit C,coding,,cloud,,,,failure,t357,1
+2026-10-30T07:43:00Z,gpt-6-2-sol,854,192,0,0,1,School B,research,,cloud,,,,success,t358,1
+2026-10-15T03:17:00Z,gpt-6-2-sol,3373,856,0,0,1,School B,research,,cloud,,,,success,t359,1
+2026-10-03T15:58:00Z,gpt-6-2-sol,1815,884,0,0,1,Admin Unit C,coding,,cloud,,,,success,t360,1
+2026-10-23T11:17:00Z,example-open-model-70b,1774,808,0,0,1,Admin Unit C,summarize,US-NC,on-prem,,,,success,t361,1
+2026-10-08T07:53:00Z,gpt-6-2-sol,1145,749,0,0,1,School A,writing,,cloud,,,,success,t362,1
+2026-10-24T11:25:00Z,example-open-model-70b,3029,271,0,0,1,Admin Unit C,coding,US-NC,on-prem,,,,success,t363,1
+2026-10-05T16:47:00Z,example-open-model-70b,3933,107,0,0,1,Admin Unit C,summarize,US-NC,on-prem,,,,success,t364,1
+2026-10-22T02:58:00Z,gpt-6-2-sol,1344,302,0,0,1,Admin Unit C,summarize,,cloud,,,,success,t365,1
+2026-10-05T09:35:00Z,claude-haiku-5-5,2137,854,0,0,1,School A,writing,,cloud,,,,success,t366,1
+2026-10-27T10:22:00Z,example-open-model-8b,1831,151,0,0,1,School B,coding,US-NC,on-prem,,,,success,t367,1
+2026-10-14T10:52:00Z,gpt-6-2-sol,2819,624,0,0,1,School A,summarize,,cloud,,,,success,t368,1
+2026-10-11T17:06:00Z,claude-haiku-5-5,523,204,0,0,1,School A,research,,cloud,,,,success,t369,1
+2026-10-19T22:18:00Z,claude-haiku-5-5,2826,592,0,0,1,School B,research,,cloud,,,,success,t370,1
+2026-10-01T13:22:00Z,gpt-6-2-sol,3337,138,0,0,1,Admin Unit C,research,,cloud,,,,success,t371,1
+2026-10-27T14:36:00Z,example-open-model-8b,3341,896,0,0,1,School A,summarize,US-NC,on-prem,,,,success,t372,1
+2026-10-21T18:45:00Z,example-open-model-70b,636,566,0,0,1,Admin Unit C,writing,US-NC,on-prem,,,,failure,t373,1
+2026-10-21T18:45:00Z,example-open-model-70b,1234,137,0,0,1,Admin Unit C,writing,US-NC,on-prem,,,,success,t373,2
+2026-10-22T03:43:00Z,example-open-model-70b,723,515,0,0,1,School A,summarize,US-NC,on-prem,,,,success,t374,1
+2026-10-19T08:12:00Z,claude-haiku-5-5,3736,710,0,0,1,Admin Unit C,coding,,cloud,,,,success,t375,1
+2026-10-26T16:01:00Z,claude-haiku-5-5,424,664,0,0,1,School A,writing,,cloud,,,,failure,t376,1
+2026-10-26T16:01:00Z,claude-haiku-5-5,268,472,0,0,1,School A,writing,,cloud,,,,success,t376,2
+2026-10-22T07:47:00Z,example-open-model-70b,1204,839,0,0,1,Admin Unit C,research,US-NC,on-prem,,,,success,t377,1
+2026-10-30T00:55:00Z,claude-haiku-5-5,1445,102,0,0,1,Admin Unit C,summarize,,cloud,,,,failure,t378,1
+2026-10-30T00:55:00Z,claude-haiku-5-5,3745,818,0,0,1,Admin Unit C,summarize,,cloud,,,,success,t378,2
+2026-10-09T17:15:00Z,claude-haiku-5-5,3100,354,0,0,1,Admin Unit C,research,,cloud,,,,success,t379,1
+2026-10-20T21:09:00Z,claude-haiku-5-5,1065,718,0,0,1,School A,summarize,,cloud,,,,success,t380,1
+2026-10-29T07:25:00Z,example-open-model-70b,2139,720,0,0,1,School B,summarize,US-NC,on-prem,,,,success,t381,1
+2026-10-23T23:04:00Z,claude-haiku-5-5,1844,767,0,0,1,Admin Unit C,research,,cloud,,,,success,t382,1
+2026-10-14T11:35:00Z,example-open-model-70b,2649,751,0,0,1,Admin Unit C,coding,US-NC,on-prem,,,,success,t383,1
+2026-10-30T17:41:00Z,claude-haiku-5-5,548,632,0,0,1,School B,coding,,cloud,,,,success,t384,1
+2026-10-01T18:16:00Z,gpt-6-2-sol,1947,345,0,0,1,Admin Unit C,research,,cloud,,,,success,t385,1
+2026-10-11T01:17:00Z,example-open-model-70b,1005,845,0,0,1,Admin Unit C,research,US-NC,on-prem,,,,success,t386,1
+2026-10-27T12:46:00Z,claude-haiku-5-5,1082,747,0,0,1,School A,research,,cloud,,,,failure,t387,1
+2026-10-27T12:46:00Z,claude-haiku-5-5,2618,809,0,0,1,School A,research,,cloud,,,,success,t387,2
+2026-10-27T08:19:00Z,gpt-6-2-sol,2989,654,0,0,1,Admin Unit C,summarize,,cloud,,,,success,t388,1
+2026-10-02T03:35:00Z,claude-haiku-5-5,3397,678,0,0,1,Admin Unit C,coding,,cloud,,,,failure,t389,1
+2026-10-02T03:35:00Z,claude-haiku-5-5,3176,601,0,0,1,Admin Unit C,coding,,cloud,,,,success,t389,2
+2026-10-25T01:02:00Z,example-open-model-70b,3978,720,0,0,1,School B,summarize,US-NC,on-prem,,,,success,t390,1
+2026-10-14T03:49:00Z,claude-haiku-5-5,2968,228,0,0,1,Admin Unit C,research,,cloud,,,,success,t391,1
+2026-10-21T22:50:00Z,example-open-model-70b,2000,663,0,0,1,Admin Unit C,writing,US-NC,on-prem,,,,success,t392,1
+2026-10-20T16:30:00Z,example-open-model-70b,1430,639,0,0,1,School B,summarize,US-NC,on-prem,,,,success,t393,1
+2026-10-10T19:56:00Z,example-open-model-8b,1668,672,0,0,1,Admin Unit C,summarize,US-NC,on-prem,,,,success,t394,1
+2026-10-19T02:31:00Z,example-open-model-70b,1474,721,0,0,1,Admin Unit C,summarize,US-NC,on-prem,,,,success,t395,1
+2026-10-02T03:46:00Z,example-open-model-8b,551,732,0,0,1,School A,coding,US-NC,on-prem,,,,failure,t396,1
+2026-10-02T03:46:00Z,example-open-model-8b,3226,275,0,0,1,School A,coding,US-NC,on-prem,,,,success,t396,2
+2026-10-03T14:51:00Z,gpt-6-2-sol,3554,378,0,0,1,School A,research,,cloud,,,,failure,t397,1
+2026-10-15T15:17:00Z,gpt-6-2-sol,1094,565,0,0,1,School A,summarize,,cloud,,,,success,t398,1
+2026-10-26T22:33:00Z,gpt-6-2-sol,1671,308,0,0,1,School A,research,,cloud,,,,success,t399,1
+2026-10-07T20:05:00Z,example-open-model-8b,3427,530,0,0,1,Admin Unit C,summarize,US-NC,on-prem,,,,success,t400,1
+2026-10-27T23:20:00Z,claude-haiku-5-5,1654,699,0,0,1,School A,coding,,cloud,,,,success,t401,1
+2026-10-11T07:23:00Z,gpt-6-2-sol,2219,815,0,0,1,School A,summarize,,cloud,,,,success,t402,1
+2026-10-25T17:22:00Z,example-open-model-70b,1527,125,0,0,1,Admin Unit C,writing,US-NC,on-prem,,,,failure,t403,1
+2026-10-03T20:25:00Z,gpt-6-2-sol,3922,793,0,0,1,School B,research,,cloud,,,,success,t404,1
+2026-10-02T23:49:00Z,example-open-model-8b,1520,135,0,0,1,Admin Unit C,summarize,US-NC,on-prem,,,,success,t405,1
+2026-10-26T13:07:00Z,claude-haiku-5-5,1222,448,0,0,1,School B,coding,,cloud,,,,failure,t406,1
+2026-10-26T13:07:00Z,claude-haiku-5-5,3983,379,0,0,1,School B,coding,,cloud,,,,failure,t406,2
+2026-10-01T17:43:00Z,gpt-6-2-sol,906,355,0,0,1,School B,writing,,cloud,,,,success,t407,1
+2026-10-05T09:06:00Z,example-open-model-8b,1477,638,0,0,1,School A,coding,US-NC,on-prem,,,,success,t408,1
+2026-10-19T19:16:00Z,claude-haiku-5-5,1287,559,0,0,1,Admin Unit C,coding,,cloud,,,,success,t409,1
+2026-10-13T23:19:00Z,claude-haiku-5-5,1433,481,0,0,1,Admin Unit C,coding,,cloud,,,,failure,t410,1
+2026-10-13T23:19:00Z,claude-haiku-5-5,3461,120,0,0,1,Admin Unit C,coding,,cloud,,,,failure,t410,2
+2026-10-17T17:23:00Z,claude-haiku-5-5,3000,553,0,0,1,School B,coding,,cloud,,,,success,t411,1
+2026-10-05T02:51:00Z,gpt-6-2-sol,3806,674,0,0,1,Admin Unit C,research,,cloud,,,,success,t412,1
+2026-10-12T05:42:00Z,example-open-model-8b,1947,607,0,0,1,School A,writing,US-NC,on-prem,,,,success,t413,1
+2026-10-24T12:29:00Z,gpt-6-2-sol,2378,195,0,0,1,School A,summarize,,cloud,,,,success,t414,1
+2026-10-30T02:30:00Z,example-open-model-70b,3869,525,0,0,1,School A,research,US-NC,on-prem,,,,success,t415,1
+2026-10-04T02:56:00Z,example-open-model-70b,2961,591,0,0,1,Admin Unit C,coding,US-NC,on-prem,,,,success,t416,1
+2026-10-27T07:04:00Z,example-open-model-8b,250,305,0,0,1,School B,summarize,US-NC,on-prem,,,,success,t417,1
+2026-10-12T01:10:00Z,example-open-model-8b,3850,652,0,0,1,Admin Unit C,writing,US-NC,on-prem,,,,success,t418,1
+2026-10-12T22:27:00Z,example-open-model-70b,1116,856,0,0,1,Admin Unit C,coding,US-NC,on-prem,,,,success,t419,1
+2026-10-02T13:22:00Z,example-open-model-8b,3439,286,0,0,1,School A,summarize,US-NC,on-prem,,,,success,t420,1
+2026-10-22T13:17:00Z,example-open-model-70b,3497,345,0,0,1,Admin Unit C,coding,US-NC,on-prem,,,,success,t421,1
+2026-10-28T23:56:00Z,example-open-model-8b,3002,124,0,0,1,School B,writing,US-NC,on-prem,,,,failure,t422,1
+2026-10-28T23:56:00Z,example-open-model-8b,1445,472,0,0,1,School B,writing,US-NC,on-prem,,,,success,t422,2
+2026-10-19T21:42:00Z,gpt-6-2-sol,1182,685,0,0,1,School B,coding,,cloud,,,,success,t423,1
+2026-10-04T18:35:00Z,gpt-6-2-sol,963,791,0,0,1,School B,coding,,cloud,,,,failure,t424,1
+2026-10-04T18:35:00Z,gpt-6-2-sol,1387,761,0,0,1,School B,coding,,cloud,,,,success,t424,2
+2026-10-15T13:27:00Z,example-open-model-70b,2215,682,0,0,1,Admin Unit C,research,US-NC,on-prem,,,,success,t425,1
+2026-10-03T05:14:00Z,claude-haiku-5-5,1673,703,0,0,1,School A,summarize,,cloud,,,,failure,t426,1
+2026-10-03T05:14:00Z,claude-haiku-5-5,1551,478,0,0,1,School A,summarize,,cloud,,,,success,t426,2
+2026-10-10T06:45:00Z,example-open-model-8b,3336,739,0,0,1,Admin Unit C,coding,US-NC,on-prem,,,,success,t427,1
+2026-10-23T01:11:00Z,example-open-model-8b,3741,114,0,0,1,School B,coding,US-NC,on-prem,,,,success,t428,1
+2026-10-22T06:57:00Z,example-open-model-8b,1738,843,0,0,1,School A,research,US-NC,on-prem,,,,success,t429,1
+2026-10-16T23:05:00Z,example-open-model-8b,864,709,0,0,1,School B,writing,US-NC,on-prem,,,,success,t430,1
+2026-10-30T10:53:00Z,example-open-model-70b,391,222,0,0,1,School A,coding,US-NC,on-prem,,,,success,t431,1
+2026-10-27T23:15:00Z,gpt-6-2-sol,1374,264,0,0,1,Admin Unit C,writing,,cloud,,,,failure,t432,1
+2026-10-27T23:15:00Z,gpt-6-2-sol,659,527,0,0,1,Admin Unit C,writing,,cloud,,,,success,t432,2
+2026-10-04T05:09:00Z,example-open-model-8b,1738,499,0,0,1,School A,coding,US-NC,on-prem,,,,success,t433,1
+2026-10-18T15:49:00Z,example-open-model-8b,1459,120,0,0,1,School B,writing,US-NC,on-prem,,,,failure,t434,1
+2026-10-18T15:49:00Z,example-open-model-8b,315,278,0,0,1,School B,writing,US-NC,on-prem,,,,success,t434,2
+2026-10-27T17:50:00Z,gpt-6-2-sol,1371,760,0,0,1,School A,research,,cloud,,,,success,t435,1
+2026-10-17T22:26:00Z,example-open-model-8b,2874,121,0,0,1,School A,research,US-NC,on-prem,,,,success,t436,1
+2026-10-14T07:49:00Z,gpt-6-2-sol,606,796,0,0,1,School B,summarize,,cloud,,,,success,t437,1
+2026-10-16T13:17:00Z,example-open-model-8b,694,838,0,0,1,Admin Unit C,research,US-NC,on-prem,,,,success,t438,1
+2026-10-27T21:06:00Z,claude-haiku-5-5,3877,670,0,0,1,Admin Unit C,summarize,,cloud,,,,success,t439,1
+2026-10-30T20:21:00Z,gpt-6-2-sol,1263,493,0,0,1,School A,research,,cloud,,,,success,t440,1
+2026-10-06T23:45:00Z,claude-haiku-5-5,1978,723,0,0,1,Admin Unit C,writing,,cloud,,,,success,t441,1
+2026-10-28T14:49:00Z,gpt-6-2-sol,2935,110,0,0,1,School A,summarize,,cloud,,,,success,t442,1
+2026-10-24T00:50:00Z,gpt-6-2-sol,3677,349,0,0,1,School A,summarize,,cloud,,,,success,t443,1
+2026-10-01T01:11:00Z,example-open-model-8b,3016,82,0,0,1,School B,summarize,US-NC,on-prem,,,,failure,t444,1
+2026-10-01T01:11:00Z,example-open-model-8b,2826,361,0,0,1,School B,summarize,US-NC,on-prem,,,,success,t444,2
+2026-10-03T23:16:00Z,claude-haiku-5-5,3482,573,0,0,1,Admin Unit C,writing,,cloud,,,,success,t445,1
+2026-10-22T13:55:00Z,example-open-model-8b,1501,655,0,0,1,Admin Unit C,research,US-NC,on-prem,,,,success,t446,1
+2026-10-22T01:41:00Z,claude-haiku-5-5,3947,881,0,0,1,School A,summarize,,cloud,,,,success,t447,1
+2026-10-02T14:35:00Z,example-open-model-8b,2434,828,0,0,1,School A,coding,US-NC,on-prem,,,,success,t448,1
+2026-10-30T09:53:00Z,example-open-model-8b,602,116,0,0,1,Admin Unit C,summarize,US-NC,on-prem,,,,failure,t449,1
+2026-10-30T09:53:00Z,example-open-model-8b,2970,342,0,0,1,Admin Unit C,summarize,US-NC,on-prem,,,,success,t449,2
+2026-10-17T22:29:00Z,gpt-6-2-sol,2854,106,0,0,1,Admin Unit C,research,,cloud,,,,success,t450,1
+2026-10-02T08:32:00Z,claude-haiku-5-5,856,624,0,0,1,School A,writing,,cloud,,,,success,t451,1
+2026-10-28T11:06:00Z,gpt-6-2-sol,3962,203,0,0,1,School A,writing,,cloud,,,,success,t452,1
+2026-10-20T09:27:00Z,gpt-6-2-sol,3735,135,0,0,1,Admin Unit C,summarize,,cloud,,,,success,t453,1
+2026-10-14T00:26:00Z,gpt-6-2-sol,244,531,0,0,1,School B,research,,cloud,,,,success,t454,1
+2026-10-28T09:01:00Z,claude-haiku-5-5,1290,140,0,0,1,School B,research,,cloud,,,,success,t455,1
+2026-10-05T09:49:00Z,example-open-model-8b,1388,155,0,0,1,School B,summarize,US-NC,on-prem,,,,success,t456,1
+2026-10-13T17:16:00Z,claude-haiku-5-5,2182,487,0,0,1,Admin Unit C,research,,cloud,,,,success,t457,1
+2026-10-06T08:34:00Z,claude-haiku-5-5,1836,626,0,0,1,School B,writing,,cloud,,,,failure,t458,1
+2026-10-06T08:34:00Z,claude-haiku-5-5,2976,234,0,0,1,School B,writing,,cloud,,,,success,t458,2
+2026-10-05T11:09:00Z,claude-haiku-5-5,2020,745,0,0,1,School A,research,,cloud,,,,success,t459,1
+2026-10-18T11:13:00Z,gpt-6-2-sol,246,83,0,0,1,School B,summarize,,cloud,,,,success,t460,1
+2026-10-07T00:29:00Z,example-open-model-8b,3792,847,0,0,1,School B,coding,US-NC,on-prem,,,,success,t461,1
+2026-10-10T17:34:00Z,example-open-model-70b,408,368,0,0,1,Admin Unit C,coding,US-NC,on-prem,,,,success,t462,1
+2026-10-20T07:58:00Z,example-open-model-70b,352,747,0,0,1,School B,coding,US-NC,on-prem,,,,success,t463,1
+2026-10-10T09:32:00Z,gpt-6-2-sol,931,561,0,0,1,School B,research,,cloud,,,,success,t464,1
+2026-10-20T00:27:00Z,claude-haiku-5-5,501,509,0,0,1,School B,summarize,,cloud,,,,success,t465,1
+2026-10-15T13:55:00Z,example-open-model-8b,1906,893,0,0,1,School B,coding,US-NC,on-prem,,,,failure,t466,1
+2026-10-15T13:55:00Z,example-open-model-8b,3544,596,0,0,1,School B,coding,US-NC,on-prem,,,,success,t466,2
+2026-10-12T07:45:00Z,example-open-model-8b,3782,252,0,0,1,School A,summarize,US-NC,on-prem,,,,success,t467,1
+2026-10-20T02:58:00Z,gpt-6-2-sol,1117,554,0,0,1,School A,summarize,,cloud,,,,success,t468,1
+2026-10-11T12:24:00Z,example-open-model-70b,2232,739,0,0,1,School A,writing,US-NC,on-prem,,,,success,t469,1
+2026-10-17T18:58:00Z,claude-haiku-5-5,1122,701,0,0,1,School B,coding,,cloud,,,,failure,t470,1
+2026-10-17T18:58:00Z,claude-haiku-5-5,726,172,0,0,1,School B,coding,,cloud,,,,success,t470,2
+2026-10-30T12:10:00Z,claude-haiku-5-5,3402,454,0,0,1,School B,coding,,cloud,,,,success,t471,1
+2026-10-17T01:01:00Z,example-open-model-70b,1299,898,0,0,1,Admin Unit C,summarize,US-NC,on-prem,,,,success,t472,1
+2026-10-30T05:57:00Z,example-open-model-8b,1774,402,0,0,1,School B,research,US-NC,on-prem,,,,failure,t473,1
+2026-10-30T05:57:00Z,example-open-model-8b,3470,257,0,0,1,School B,research,US-NC,on-prem,,,,success,t473,2
+2026-10-29T22:55:00Z,gpt-6-2-sol,782,733,0,0,1,Admin Unit C,research,,cloud,,,,failure,t474,1
+2026-10-29T22:55:00Z,gpt-6-2-sol,2778,165,0,0,1,Admin Unit C,research,,cloud,,,,success,t474,2
+2026-10-05T07:07:00Z,gpt-6-2-sol,2139,286,0,0,1,School B,coding,,cloud,,,,success,t475,1
+2026-10-14T21:40:00Z,gpt-6-2-sol,2816,663,0,0,1,School B,summarize,,cloud,,,,failure,t476,1
+2026-10-01T12:59:00Z,gpt-6-2-sol,517,164,0,0,1,School B,coding,,cloud,,,,failure,t477,1
+2026-10-01T12:59:00Z,gpt-6-2-sol,2670,647,0,0,1,School B,coding,,cloud,,,,success,t477,2
+2026-10-22T06:29:00Z,example-open-model-70b,342,608,0,0,1,School A,research,US-NC,on-prem,,,,success,t478,1
+2026-10-12T17:37:00Z,claude-haiku-5-5,3978,855,0,0,1,School B,summarize,,cloud,,,,success,t479,1
+2026-10-29T15:34:00Z,example-open-model-70b,2482,751,0,0,1,School A,summarize,US-NC,on-prem,,,,failure,t480,1
+2026-10-29T15:34:00Z,example-open-model-70b,579,263,0,0,1,School A,summarize,US-NC,on-prem,,,,success,t480,2
+2026-10-14T14:47:00Z,claude-haiku-5-5,3874,381,0,0,1,Admin Unit C,coding,,cloud,,,,success,t481,1
+2026-10-22T12:37:00Z,example-open-model-70b,1480,765,0,0,1,School B,writing,US-NC,on-prem,,,,failure,t482,1
+2026-10-22T12:37:00Z,example-open-model-70b,2326,622,0,0,1,School B,writing,US-NC,on-prem,,,,success,t482,2
+2026-10-05T04:53:00Z,claude-haiku-5-5,3729,244,0,0,1,Admin Unit C,research,,cloud,,,,success,t483,1
+2026-10-07T09:03:00Z,gpt-6-2-sol,1344,723,0,0,1,School A,research,,cloud,,,,success,t484,1
+2026-10-20T01:23:00Z,gpt-6-2-sol,2443,467,0,0,1,School A,summarize,,cloud,,,,failure,t485,1
+2026-10-20T01:23:00Z,gpt-6-2-sol,3820,296,0,0,1,School A,summarize,,cloud,,,,success,t485,2
+2026-10-30T11:49:00Z,example-open-model-70b,2931,266,0,0,1,School B,summarize,US-NC,on-prem,,,,success,t486,1
+2026-10-20T11:29:00Z,claude-haiku-5-5,2966,556,0,0,1,School B,coding,,cloud,,,,success,t487,1
+2026-10-28T03:24:00Z,example-open-model-70b,2582,581,0,0,1,Admin Unit C,coding,US-NC,on-prem,,,,success,t488,1
+2026-10-29T12:26:00Z,example-open-model-70b,2002,262,0,0,1,School A,research,US-NC,on-prem,,,,success,t489,1
+2026-10-30T09:27:00Z,claude-haiku-5-5,873,517,0,0,1,Admin Unit C,coding,,cloud,,,,failure,t490,1
+2026-10-30T09:27:00Z,claude-haiku-5-5,3886,173,0,0,1,Admin Unit C,coding,,cloud,,,,success,t490,2
+2026-10-17T01:04:00Z,example-open-model-70b,1366,743,0,0,1,School B,coding,US-NC,on-prem,,,,failure,t491,1
+2026-10-17T01:04:00Z,example-open-model-70b,2402,874,0,0,1,School B,coding,US-NC,on-prem,,,,success,t491,2
+2026-10-02T05:47:00Z,gpt-6-2-sol,2064,597,0,0,1,School B,research,,cloud,,,,success,t492,1
+2026-10-08T00:17:00Z,gpt-6-2-sol,1785,656,0,0,1,Admin Unit C,coding,,cloud,,,,failure,t493,1
+2026-10-08T00:17:00Z,gpt-6-2-sol,333,643,0,0,1,Admin Unit C,coding,,cloud,,,,success,t493,2
+2026-10-16T23:06:00Z,example-open-model-70b,1497,309,0,0,1,School B,coding,US-NC,on-prem,,,,failure,t494,1
+2026-10-16T23:06:00Z,example-open-model-70b,1474,884,0,0,1,School B,coding,US-NC,on-prem,,,,success,t494,2
+2026-10-16T07:29:00Z,example-open-model-8b,262,534,0,0,1,School A,research,US-NC,on-prem,,,,success,t495,1
+2026-10-10T02:19:00Z,example-open-model-8b,3349,172,0,0,1,School A,writing,US-NC,on-prem,,,,success,t496,1
+2026-10-23T06:10:00Z,gpt-6-2-sol,3450,348,0,0,1,School A,research,,cloud,,,,success,t497,1
+2026-10-25T03:47:00Z,example-open-model-70b,1547,285,0,0,1,School B,summarize,US-NC,on-prem,,,,success,t498,1
+2026-10-14T18:37:00Z,example-open-model-8b,2605,777,0,0,1,School A,research,US-NC,on-prem,,,,success,t499,1
+2026-10-19T21:53:00Z,gpt-6-2-sol,407,382,0,0,1,School A,writing,,cloud,,,,success,t500,1
+2026-10-19T03:22:00Z,gpt-6-2-sol,3557,505,0,0,1,School B,research,,cloud,,,,success,t501,1
+2026-10-19T08:57:00Z,example-open-model-70b,1131,591,0,0,1,School B,coding,US-NC,on-prem,,,,success,t502,1
+2026-10-19T18:23:00Z,example-open-model-70b,3989,658,0,0,1,School A,summarize,US-NC,on-prem,,,,success,t503,1
+2026-10-21T18:08:00Z,gpt-6-2-sol,2212,895,0,0,1,School B,writing,,cloud,,,,success,t504,1
+2026-10-29T08:00:00Z,claude-haiku-5-5,1414,856,0,0,1,School A,summarize,,cloud,,,,failure,t505,1
+2026-10-29T08:00:00Z,claude-haiku-5-5,670,323,0,0,1,School A,summarize,,cloud,,,,success,t505,2
+2026-10-02T07:08:00Z,example-open-model-70b,2353,246,0,0,1,School B,writing,US-NC,on-prem,,,,success,t506,1
+2026-10-19T06:55:00Z,example-open-model-70b,2220,179,0,0,1,School B,writing,US-NC,on-prem,,,,success,t507,1
+2026-10-23T21:33:00Z,gpt-6-2-sol,3057,886,0,0,1,School B,summarize,,cloud,,,,success,t508,1
+2026-10-22T00:10:00Z,example-open-model-8b,3625,617,0,0,1,Admin Unit C,summarize,US-NC,on-prem,,,,success,t509,1
+2026-10-28T06:34:00Z,example-open-model-70b,2579,248,0,0,1,Admin Unit C,writing,US-NC,on-prem,,,,success,t510,1
+2026-10-06T02:51:00Z,gpt-6-2-sol,3818,521,0,0,1,School A,research,,cloud,,,,success,t511,1
+2026-10-18T05:35:00Z,example-open-model-70b,1326,162,0,0,1,School B,coding,US-NC,on-prem,,,,success,t512,1
+2026-10-03T18:10:00Z,claude-haiku-5-5,515,114,0,0,1,Admin Unit C,research,,cloud,,,,success,t513,1
+2026-10-16T09:22:00Z,claude-haiku-5-5,1762,553,0,0,1,School B,coding,,cloud,,,,success,t514,1
+2026-10-13T10:37:00Z,example-open-model-70b,945,421,0,0,1,School B,coding,US-NC,on-prem,,,,success,t515,1
+2026-10-24T21:11:00Z,claude-haiku-5-5,277,833,0,0,1,School B,research,,cloud,,,,success,t516,1
+2026-10-10T00:18:00Z,example-open-model-8b,2683,800,0,0,1,Admin Unit C,coding,US-NC,on-prem,,,,success,t517,1
+2026-10-15T05:10:00Z,gpt-6-2-sol,1057,828,0,0,1,Admin Unit C,summarize,,cloud,,,,success,t518,1
+2026-10-05T12:54:00Z,example-open-model-70b,3876,349,0,0,1,Admin Unit C,coding,US-NC,on-prem,,,,success,t519,1
+2026-10-27T10:06:00Z,example-open-model-70b,3343,601,0,0,1,School B,summarize,US-NC,on-prem,,,,success,t520,1
+2026-10-30T02:16:00Z,gpt-6-2-sol,1254,296,0,0,1,Admin Unit C,summarize,,cloud,,,,failure,t521,1
+2026-10-30T02:16:00Z,gpt-6-2-sol,3247,198,0,0,1,Admin Unit C,summarize,,cloud,,,,success,t521,2
+2026-10-30T20:05:00Z,example-open-model-70b,504,829,0,0,1,Admin Unit C,research,US-NC,on-prem,,,,success,t522,1
+2026-10-03T18:57:00Z,example-open-model-70b,394,678,0,0,1,School A,research,US-NC,on-prem,,,,success,t523,1
+2026-10-15T10:23:00Z,claude-haiku-5-5,2819,149,0,0,1,Admin Unit C,coding,,cloud,,,,success,t524,1
+2026-10-22T00:54:00Z,claude-haiku-5-5,2011,776,0,0,1,Admin Unit C,research,,cloud,,,,success,t525,1
+2026-10-19T02:28:00Z,example-open-model-70b,761,306,0,0,1,School A,writing,US-NC,on-prem,,,,success,t526,1
+2026-10-01T22:36:00Z,claude-haiku-5-5,910,829,0,0,1,Admin Unit C,coding,,cloud,,,,success,t527,1
+2026-10-17T02:57:00Z,gpt-6-2-sol,2818,153,0,0,1,Admin Unit C,coding,,cloud,,,,failure,t528,1
+2026-10-17T02:57:00Z,gpt-6-2-sol,421,777,0,0,1,Admin Unit C,coding,,cloud,,,,success,t528,2
+2026-10-28T14:08:00Z,example-open-model-70b,3974,552,0,0,1,Admin Unit C,research,US-NC,on-prem,,,,success,t529,1
+2026-10-28T20:38:00Z,claude-haiku-5-5,2841,411,0,0,1,School A,coding,,cloud,,,,success,t530,1
+2026-10-02T13:38:00Z,claude-haiku-5-5,2093,729,0,0,1,School B,coding,,cloud,,,,success,t531,1
+2026-10-26T05:16:00Z,claude-haiku-5-5,2534,484,0,0,1,Admin Unit C,writing,,cloud,,,,success,t532,1
+2026-10-05T10:15:00Z,gpt-6-2-sol,3247,207,0,0,1,School B,writing,,cloud,,,,success,t533,1
+2026-10-17T05:49:00Z,example-open-model-70b,3000,280,0,0,1,Admin Unit C,research,US-NC,on-prem,,,,success,t534,1
+2026-10-01T15:34:00Z,gpt-6-2-sol,3018,378,0,0,1,School A,summarize,,cloud,,,,success,t535,1
+2026-10-25T08:11:00Z,gpt-6-2-sol,3861,371,0,0,1,School B,summarize,,cloud,,,,success,t536,1
+2026-10-03T12:21:00Z,example-open-model-8b,595,627,0,0,1,School B,research,US-NC,on-prem,,,,success,t537,1
+2026-10-29T09:53:00Z,example-open-model-8b,1769,400,0,0,1,Admin Unit C,writing,US-NC,on-prem,,,,success,t538,1
+2026-10-18T12:17:00Z,gpt-6-2-sol,293,345,0,0,1,School A,research,,cloud,,,,success,t539,1
+2026-10-14T18:27:00Z,example-open-model-70b,3670,760,0,0,1,School A,coding,US-NC,on-prem,,,,success,t540,1
+2026-10-17T06:39:00Z,example-open-model-8b,2582,157,0,0,1,Admin Unit C,summarize,US-NC,on-prem,,,,failure,t541,1
+2026-10-17T06:39:00Z,example-open-model-8b,2299,785,0,0,1,Admin Unit C,summarize,US-NC,on-prem,,,,success,t541,2
+2026-10-06T23:25:00Z,example-open-model-8b,3831,868,0,0,1,School A,writing,US-NC,on-prem,,,,failure,t542,1
+2026-10-06T23:25:00Z,example-open-model-8b,2232,537,0,0,1,School A,writing,US-NC,on-prem,,,,success,t542,2
+2026-10-13T05:34:00Z,claude-haiku-5-5,2354,84,0,0,1,School A,research,,cloud,,,,failure,t543,1
+2026-10-13T05:34:00Z,claude-haiku-5-5,2977,199,0,0,1,School A,research,,cloud,,,,success,t543,2
+2026-10-19T20:44:00Z,gpt-6-2-sol,2570,209,0,0,1,Admin Unit C,coding,,cloud,,,,success,t544,1
+2026-10-14T01:39:00Z,claude-haiku-5-5,550,869,0,0,1,Admin Unit C,summarize,,cloud,,,,success,t545,1
+2026-10-09T15:51:00Z,claude-haiku-5-5,573,849,0,0,1,School B,coding,,cloud,,,,success,t546,1
+2026-10-08T10:21:00Z,claude-haiku-5-5,1568,716,0,0,1,School A,research,,cloud,,,,success,t547,1
+2026-10-11T14:48:00Z,claude-haiku-5-5,274,230,0,0,1,School B,summarize,,cloud,,,,failure,t548,1
+2026-10-11T14:48:00Z,claude-haiku-5-5,854,585,0,0,1,School B,summarize,,cloud,,,,success,t548,2
+2026-10-25T22:32:00Z,claude-haiku-5-5,3587,273,0,0,1,School B,summarize,,cloud,,,,success,t549,1
+2026-10-02T08:19:00Z,claude-haiku-5-5,2308,131,0,0,1,School A,research,,cloud,,,,success,t550,1
+2026-10-11T13:55:00Z,example-open-model-8b,3507,824,0,0,1,Admin Unit C,coding,US-NC,on-prem,,,,success,t551,1
+2026-10-08T02:26:00Z,example-open-model-8b,637,301,0,0,1,School A,summarize,US-NC,on-prem,,,,success,t552,1
+2026-10-10T20:04:00Z,claude-haiku-5-5,1409,778,0,0,1,School A,summarize,,cloud,,,,failure,t553,1
+2026-10-10T20:04:00Z,claude-haiku-5-5,3806,442,0,0,1,School A,summarize,,cloud,,,,failure,t553,2
+2026-10-10T06:31:00Z,example-open-model-70b,3694,753,0,0,1,School B,writing,US-NC,on-prem,,,,success,t554,1
+2026-10-25T07:41:00Z,example-open-model-8b,606,837,0,0,1,School A,summarize,US-NC,on-prem,,,,success,t555,1
+2026-10-12T02:35:00Z,gpt-6-2-sol,1286,83,0,0,1,School B,writing,,cloud,,,,success,t556,1
+2026-10-21T10:21:00Z,claude-haiku-5-5,1115,283,0,0,1,Admin Unit C,coding,,cloud,,,,success,t557,1
+2026-10-11T04:04:00Z,example-open-model-70b,3042,432,0,0,1,School B,summarize,US-NC,on-prem,,,,success,t558,1
+2026-10-03T08:14:00Z,claude-haiku-5-5,3809,817,0,0,1,School A,writing,,cloud,,,,success,t559,1
+2026-10-03T20:31:00Z,claude-haiku-5-5,1054,84,0,0,1,School A,coding,,cloud,,,,success,t560,1
+2026-10-04T19:16:00Z,example-open-model-8b,3607,567,0,0,1,School A,research,US-NC,on-prem,,,,success,t561,1
+2026-10-07T05:31:00Z,claude-haiku-5-5,1247,738,0,0,1,School A,writing,,cloud,,,,failure,t562,1
+2026-10-21T13:07:00Z,example-open-model-8b,2211,614,0,0,1,Admin Unit C,summarize,US-NC,on-prem,,,,failure,t563,1
+2026-10-21T13:07:00Z,example-open-model-8b,3753,243,0,0,1,Admin Unit C,summarize,US-NC,on-prem,,,,failure,t563,2
+2026-10-10T19:55:00Z,claude-haiku-5-5,2023,862,0,0,1,School A,research,,cloud,,,,success,t564,1
+2026-10-07T04:03:00Z,claude-haiku-5-5,3748,379,0,0,1,School B,research,,cloud,,,,success,t565,1
+2026-10-29T01:40:00Z,example-open-model-8b,3838,663,0,0,1,School B,summarize,US-NC,on-prem,,,,success,t566,1
+2026-10-17T16:12:00Z,example-open-model-8b,1909,571,0,0,1,Admin Unit C,writing,US-NC,on-prem,,,,success,t567,1
+2026-10-18T05:17:00Z,example-open-model-8b,425,888,0,0,1,Admin Unit C,writing,US-NC,on-prem,,,,success,t568,1
+2026-10-07T14:34:00Z,example-open-model-70b,762,202,0,0,1,Admin Unit C,research,US-NC,on-prem,,,,success,t569,1
+2026-10-05T22:29:00Z,example-open-model-70b,3588,159,0,0,1,Admin Unit C,research,US-NC,on-prem,,,,failure,t570,1
+2026-10-05T22:29:00Z,example-open-model-70b,3750,535,0,0,1,Admin Unit C,research,US-NC,on-prem,,,,success,t570,2
+2026-10-02T00:33:00Z,example-open-model-8b,3657,847,0,0,1,School B,writing,US-NC,on-prem,,,,success,t571,1
+2026-10-12T19:24:00Z,example-open-model-8b,1611,498,0,0,1,Admin Unit C,writing,US-NC,on-prem,,,,success,t572,1
+2026-10-10T15:35:00Z,example-open-model-8b,317,174,0,0,1,School B,coding,US-NC,on-prem,,,,failure,t573,1
+2026-10-10T15:35:00Z,example-open-model-8b,3768,490,0,0,1,School B,coding,US-NC,on-prem,,,,success,t573,2
+2026-10-16T23:21:00Z,example-open-model-8b,2717,285,0,0,1,Admin Unit C,writing,US-NC,on-prem,,,,success,t574,1
+2026-10-12T22:57:00Z,gpt-6-2-sol,3761,774,0,0,1,Admin Unit C,summarize,,cloud,,,,success,t575,1
+2026-10-08T16:16:00Z,example-open-model-8b,1253,895,0,0,1,Admin Unit C,summarize,US-NC,on-prem,,,,success,t576,1
+2026-10-02T19:20:00Z,example-open-model-70b,473,182,0,0,1,School B,writing,US-NC,on-prem,,,,success,t577,1
+2026-10-22T06:42:00Z,example-open-model-8b,204,723,0,0,1,Admin Unit C,coding,US-NC,on-prem,,,,success,t578,1
+2026-10-29T07:56:00Z,example-open-model-8b,610,468,0,0,1,Admin Unit C,coding,US-NC,on-prem,,,,success,t579,1
+2026-10-08T13:30:00Z,gpt-6-2-sol,313,328,0,0,1,School A,research,,cloud,,,,success,t580,1
+2026-10-07T04:25:00Z,gpt-6-2-sol,2321,700,0,0,1,School A,research,,cloud,,,,success,t581,1
+2026-10-26T09:08:00Z,example-open-model-70b,1399,206,0,0,1,Admin Unit C,coding,US-NC,on-prem,,,,success,t582,1
+2026-10-14T08:15:00Z,claude-haiku-5-5,1823,610,0,0,1,School B,writing,,cloud,,,,failure,t583,1
+2026-10-14T08:15:00Z,claude-haiku-5-5,2130,262,0,0,1,School B,writing,,cloud,,,,success,t583,2
+2026-10-13T16:22:00Z,example-open-model-70b,2908,161,0,0,1,Admin Unit C,coding,US-NC,on-prem,,,,failure,t584,1
+2026-10-27T15:09:00Z,example-open-model-8b,2758,882,0,0,1,Admin Unit C,coding,US-NC,on-prem,,,,success,t585,1
+2026-10-14T10:53:00Z,claude-haiku-5-5,2355,300,0,0,1,School B,coding,,cloud,,,,success,t586,1
+2026-10-27T15:28:00Z,gpt-6-2-sol,1302,642,0,0,1,Admin Unit C,writing,,cloud,,,,success,t587,1
+2026-10-17T22:55:00Z,example-open-model-8b,3851,816,0,0,1,School B,summarize,US-NC,on-prem,,,,success,t588,1
+2026-10-23T22:30:00Z,example-open-model-8b,2744,240,0,0,1,School B,coding,US-NC,on-prem,,,,success,t589,1
+2026-10-06T10:29:00Z,claude-haiku-5-5,2621,850,0,0,1,School B,writing,,cloud,,,,failure,t590,1
+2026-10-06T10:29:00Z,claude-haiku-5-5,2722,315,0,0,1,School B,writing,,cloud,,,,success,t590,2
+2026-10-28T11:40:00Z,claude-haiku-5-5,1681,763,0,0,1,Admin Unit C,research,,cloud,,,,success,t591,1
+2026-10-20T11:23:00Z,gpt-6-2-sol,3248,250,0,0,1,School A,writing,,cloud,,,,success,t592,1
+2026-10-14T13:36:00Z,claude-haiku-5-5,925,809,0,0,1,Admin Unit C,summarize,,cloud,,,,success,t593,1
+2026-10-14T07:05:00Z,example-open-model-8b,3718,542,0,0,1,School A,coding,US-NC,on-prem,,,,failure,t594,1
+2026-10-14T07:05:00Z,example-open-model-8b,1018,539,0,0,1,School A,coding,US-NC,on-prem,,,,failure,t594,2
+2026-10-08T10:51:00Z,example-open-model-70b,1371,884,0,0,1,Admin Unit C,research,US-NC,on-prem,,,,success,t595,1
+2026-10-26T03:49:00Z,example-open-model-70b,2512,693,0,0,1,Admin Unit C,research,US-NC,on-prem,,,,failure,t596,1
+2026-10-26T03:49:00Z,example-open-model-70b,971,693,0,0,1,Admin Unit C,research,US-NC,on-prem,,,,success,t596,2
+2026-10-30T11:41:00Z,gpt-6-2-sol,2222,243,0,0,1,School B,writing,,cloud,,,,success,t597,1
+2026-10-20T21:54:00Z,claude-haiku-5-5,3838,356,0,0,1,School A,coding,,cloud,,,,success,t598,1
+2026-10-29T21:55:00Z,claude-haiku-5-5,1171,714,0,0,1,Admin Unit C,research,,cloud,,,,success,t599,1
+2026-10-20T18:30:00Z,gpt-6-2-sol,3000,342,0,0,1,School B,summarize,,cloud,,,,success,t600,1
