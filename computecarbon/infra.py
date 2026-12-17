@@ -142,3 +142,10 @@ def regions() -> list[dict]:
                     "wue": eff["wue"].get("value"), "wue_status": eff["wue"].get("status"),
                     "wue_scope": eff["wue"].get("scope_used"), "wue_period": eff["wue"].get("period")})
     return out
+
+
+@lru_cache
+def datacenters() -> dict:
+    """Data center intelligence database (scripts/build_datacenter_db.py): sites with PUE/WUE/grid, and how each AI
+    service option constrains where inference runs (location-evidence levels 1-5)."""
+    return json.loads((DATA / "infra" / "datacenters.json").read_text())

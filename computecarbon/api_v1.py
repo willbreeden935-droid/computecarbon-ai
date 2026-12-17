@@ -387,3 +387,19 @@ class DukeReceiptIn(BaseModel):
 def duke_receipt(r: DukeReceiptIn):
     """Environmental receipt from usage a gateway or Open WebUI reported (token counts only, no text)."""
     return duke_gateway.receipt(r.model, r.usage, headers={"x-litellm-model-api-base": r.api_base} if r.api_base else None)
+
+
+@router.get("/infrastructure/datacenters")
+def datacenters(provider: str | None = None):
+    """Published data center campuses / cloud regions / geographies with PUE, WUE, grid factor and a map point
+    (the named town, never a building)."""
+    d = infra.datacenters()
+    sites = [s for s in d["sites"] if provider is None or s["provider"] == provider]
+    return {"version": d["version"], "rules": d["rules"], "map_source": d["map_source"], "sites": sites}
+
+
+@router.get("/infrastructure/processing")
+def processing():
+    """How each AI service or deployment option constrains where inference runs, as location-evidence levels."""
+    d = infra.datacenters()
+    return {"levels": d["levels"], "modes": d["processing"]}

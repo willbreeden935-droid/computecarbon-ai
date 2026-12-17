@@ -61,6 +61,12 @@ input[type=checkbox]{width:20px;min-height:20px;accent-color:var(--em2)}
 .seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08),0 6px 16px -8px rgba(10,20,16,.35)}
 .btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:700;font-size:15px;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid transparent;cursor:pointer;text-decoration:none}
 .btn-em{background:#10b981;color:#04130d}
+.flow{list-style:none;padding:0;margin:14px 0;max-width:none;width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;counter-reset:f}
+.flow li{position:relative;background:#fff;border:1.5px solid #9cb6c0;border-radius:14px;padding:12px 14px;counter-increment:f}
+.flow li b{display:block;font-size:15px}.flow li b::before{content:counter(f) ". ";color:#0072B2}
+.flow li span{display:block;font-size:13px;color:#24414c;margin:4px 0}.flow li em{display:block;font-style:normal;font-size:12px;color:#38525d}
+.flow li:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:42%;font-size:16px;color:#0b5c73}
+#dc-map text{font-size:9px;fill:#0f2530;paint-order:stroke;stroke:#fff;stroke-width:2.5px}
 .hero-acts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}.hero-acts .ghost{background:#fff;border:1px solid #9cb6c0;color:#0f2530}
 .xsteps{counter-reset:s;list-style:none;padding:0}.xsteps li{counter-increment:s;position:relative;padding:4px 0 10px 40px}.xsteps li:before{content:counter(s);position:absolute;left:0;top:2px;width:28px;height:28px;border-radius:50%;background:#0b5c73;color:#fff;display:grid;place-items:center;font-weight:700}
 .xmeter{max-width:360px;background:#fff;border:1.5px solid #0b5c73;border-radius:14px;padding:12px 14px;box-shadow:0 8px 30px rgba(10,40,60,.15);font-size:14px}.xmeter .r{display:flex;justify-content:space-between;gap:10px;margin:3px 0}.xmeter .r b{font-variant-numeric:tabular-nums;text-align:right}
@@ -317,7 +323,7 @@ footer{background:#eef3f9;color:var(--ink2);border-top:1px solid var(--line)}foo
   <path d="M25 40l9-9" stroke="#06100d" stroke-width="2" stroke-linecap="round"/>
 </svg></span>ComputeCarbon AI</a>
 <nav aria-label="Sections">
-<a href="#home">Overview</a><a href="#extension">Extension</a><a href="#router">Best AI</a><a href="#lab">Lab</a><a href="#research">Research</a><a href="#dukegpt">DukeGPT</a><a href="#trace">Trace</a><a href="#compare">Compare</a><a href="#savings">Savings</a><a href="#credits">Credits</a><a href="#workflow">Workflows</a><a href="#regions">Regions</a><a href="#feed">Updates</a><a href="#method">Method</a>
+<a href="#home">Overview</a><a href="#extension">Extension</a><a href="#router">Best AI</a><a href="#lab">Lab</a><a href="#research">Research</a><a href="#dukegpt">DukeGPT</a><a href="#trace">Trace</a><a href="#compare">Compare</a><a href="#savings">Savings</a><a href="#credits">Credits</a><a href="#workflow">Workflows</a><a href="#regions">Regions</a><a href="#datacenters">Data centers</a><a href="#feed">Updates</a><a href="#method">Method</a>
 </nav></div></header>
 
 <main>
@@ -703,6 +709,38 @@ python -m computecarbon.duke_gateway compare</pre>
 <p class="note">Country factors: EcoLogits electricity-mix table. Cloud regions: Google's published region carbon data as packaged in CodeCarbon. Hourly variation is not shown; non-urgent jobs can often move to cleaner hours with a live grid feed such as Electricity Maps or WattTime.</p>
 </div></section>
 
+<section class="view band" id="v-datacenters"><div class="wrap">
+<span class="eyebrow"><i></i>Data center intelligence</span>
+<h1>From an AI answer to electricity, carbon and water</h1>
+<p class="lede">Every AI answer runs on servers in a data center. How much electricity, carbon and water it causes depends on the building’s efficiency, the local grid and how it is cooled. Here is what providers publish, what they keep private, and how sure anyone can be about where an answer ran.</p>
+<h2>How an answer becomes an environmental footprint</h2>
+<ol class="flow" id="dc-flow">
+<li><b>Your request</b><span>Words in and out are counted as tokens.</span><em>● reported by some services · ▲ estimated from text elsewhere</em></li>
+<li><b>Servers run the model</b><span>Chips (GPUs or TPUs) use electricity in proportion to model size and tokens: the <i>IT energy</i>.</span><em>▲ modeled (no provider publishes it per answer)</em></li>
+<li><b>× PUE: the building</b><span>Cooling, power conversion and lighting add overhead. Facility energy = IT energy × PUE.</span><em>◆ published per campus or region · ■ assumed if not</em></li>
+<li><b>× grid: carbon</b><span>Carbon = facility energy × the carbon intensity of the local electricity.</span><em>◆ public grid data, once the location is known</em></li>
+<li><b>Water</b><span>On-site cooling water (WUE × IT energy) plus water used to generate the electricity.</span><em>◆ published by some providers · ○ unavailable, never zero</em></li>
+</ol>
+<p class="note">PUE is applied once. Our per-answer estimates already include a provider-average PUE, so they are never multiplied by a site PUE again.</p>
+
+<h2 style="margin-top:32px">Compare sites: 1 kWh of server electricity</h2>
+<div class="panel">
+<div class="lab-ctl"><div><label for="dc-site">Data center or cloud region</label><select id="dc-site"></select></div></div>
+<div id="dc-calc" class="lab-kpis" aria-live="polite"></div>
+<p class="note" id="dc-calc-note"></p>
+</div>
+
+<h2 style="margin-top:32px">Published data centers and cloud regions</h2>
+<p class="note">◯ Google campus (Google names the town or county) · ▢ AWS cloud region (several buildings in one area) · Microsoft publishes only regional averages (table below). Each mark is the town or area the provider names, from GeoNames, <b>not a building</b>. Darker fill = dirtier grid.</p>
+<div class="lab-ctl"><div><label for="dc-prov">Show</label><select id="dc-prov"><option value="">All providers</option><option value="google">Google campuses</option><option value="aws">AWS regions</option><option value="microsoft">Microsoft geographies</option></select></div></div>
+<svg id="dc-map" role="img" aria-label="Map of published data center campuses and cloud regions" style="width:100%;height:auto;background:#f4f8fa;border-radius:14px;margin-top:10px"></svg>
+<div class="scroll" style="margin-top:14px"><table class="stack" id="dc-table"></table></div>
+
+<h2 style="margin-top:32px">How sure can anyone be where an AI answer ran?</h2>
+<p class="note">Levels: <b>1</b> verified building · <b>2</b> verified cloud region · <b>3</b> contract limits it to a region or geography · <b>4</b> provider lists the possible regions · <b>5</b> unknown. Only the provider’s documentation or logs set the level. Your location, IP address or response speed never do.</p>
+<div class="scroll"><table class="stack" id="dc-proc"></table></div>
+<p class="note" id="dc-src"></p>
+</div></section>
 <section class="view band" id="v-feed"><div class="wrap">
 <span class="eyebrow"><i></i>Model and price watch</span>
 <h1>What changed, and how it moves the recommendations</h1>
@@ -1991,6 +2029,45 @@ rxModels(); drawLab();
   if (D.ext_zip) $('#x-size').textContent = D.ext_zip;
   const est = $('#go-est'); if (est) est.addEventListener('click', e => { e.preventDefault(); const a = $('#a-task'); if (a) { a.scrollIntoView({behavior: 'smooth', block: 'center'}); a.focus(); } });
 })();
+
+function drawDC(){
+  const DC = D.dc; if (!DC) return;
+  const lab = p => ({google: 'Google', aws: 'AWS', microsoft: 'Microsoft'})[p] || p;
+  const pv = s => { const v = (s.pue || []).filter(x => x && x.value != null); return v.length ? v : (s.geography_pue ? [s.geography_pue] : []); };
+  const pueTxt = s => { const v = (s.pue || []).filter(x => x && x.value != null); if (v.length) return v.map(x => x.original || x.value).join(' / ') + ` (${v[0].period})`; return s.geography_pue ? `○ not published · area average ${s.geography_pue.value} (${s.geography_pue.period})` : '○ not published'; };
+  const wueTxt = s => s.wue ? (s.wue.status === 'reported' ? `${s.wue.value} L/kWh ${s.wue.water_type === 'withdrawal' ? 'withdrawn' : 'on-site'} (${s.wue.period})` : `○ ${s.wue.original || s.wue.status}`) : '○ not published';
+  const shade = g => g == null ? '#ffffff' : `hsl(205,70%,${Math.round(88 - Math.min(1, g / 0.8) * 62)}%)`;
+  const sel = $('#dc-site'); if (!sel.options.length) {
+    sel.innerHTML = DC.sites.map((s, i) => `<option value="${i}">${lab(s.provider)}: ${esc(s.name)}</option>`).join('');
+    sel.value = String(DC.sites.findIndex(s => s.id === 'google:lenoir-north-carolina'));
+    sel.onchange = calc; $('#dc-prov').onchange = map;
+    $('#dc-proc').innerHTML = `<thead><tr><th>Service</th><th>Option</th><th>Level</th><th>Where it can run</th><th>Proof after the request</th></tr></thead><tbody>${DC.processing.map(m =>
+      `<tr><td>${esc(m.service)}</td><td>${esc(m.option)}</td><td><b>${m.level}</b> · ${esc(DC.levels[m.level])}</td><td>${esc(m.scope)}${m.url ? ` · <a href="${m.url}" rel="noopener">source</a>` : ''}<br><span class="note">${esc(m.summary)}</span></td><td>${esc(m.evidence_after_request || 'none')}</td></tr>`).join('')}</tbody>`;
+    $('#dc-src').innerHTML = `Data ${DC.version}. Efficiency: ${Object.values(DC.sources).map(x => `<a href="${x.url}" rel="noopener">${esc(x.publisher)}</a>`).join(', ')}. Grid: EPA eGRID 2023 (US states), EcoLogits country mixes. Map points: ${esc(DC.map_source)}.`;
+  }
+  function calc(){
+    const s = DC.sites[+sel.value], p = pv(s)[0], g = s.kg_per_kwh;
+    const k = (t, v, n) => `<div class="kpi"><span>${t}</span><b>${v}</b><span>${n}</span></div>`;
+    $('#dc-calc').innerHTML = k('Facility electricity', p ? `${(+p.value).toFixed(2)} kWh` : '○ unavailable', p ? `PUE ${p.value} ◆ ${s.pue && s.pue.some(x => x && x.value != null) ? 'published for this site' : 'area average'}` : 'no PUE published')
+      + k('Carbon (CO₂e)', p && g != null ? `${(p.value * g).toFixed(2)} kg` : '○ unavailable', g != null ? `grid ${g.toFixed(3)} kg/kWh ◆ location-based` : 'grid unknown (Microsoft gives no location)')
+      + k('On-site water', s.wue && s.wue.status === 'reported' ? `${s.wue.value} L` : '○ unavailable', s.wue && s.wue.status === 'reported' ? (s.wue.water_type === 'withdrawal' ? 'withdrawn (AWS definition)' : 'used for cooling and humidity') : 'not published here, not zero');
+    $('#dc-calc-note').textContent = `${s.location_meaning}. ${s.map ? `Map point: ${s.map.place} (${s.map.basis}).` : ''} Generation water for the electricity is extra and not shown here.`;
+  }
+  function map(){
+    const land = D.land, f = $('#dc-prov').value, pts = DC.sites.filter(s => s.map && (!f || s.provider === f));
+    const P = s => [(s.map.lon + 180) / 360 * land.w, (90 - s.map.lat) / 180 * land.h];
+    $('#dc-map').setAttribute('viewBox', `0 ${land.h * 0.08} ${land.w} ${land.h * 0.72}`);
+    const r = land.w / 260;
+    $('#dc-map').innerHTML = `<path class="land" d="${land.d}" fill="#d6e4dd" stroke="#b7cdc3" stroke-width=".4"/>` + pts.map(s => { const [x, y] = P(s);
+      const t = `<title>${lab(s.provider)}: ${esc(s.name)}. PUE ${esc(pueTxt(s))}. Grid ${s.kg_per_kwh != null ? s.kg_per_kwh.toFixed(3) + ' kg/kWh' : 'n/a'}. Point = ${esc(s.map.place)}, not a building.</title>`;
+      return s.provider === 'aws' ? `<rect x="${x - r}" y="${y - r}" width="${2 * r}" height="${2 * r}" fill="${shade(s.kg_per_kwh)}" stroke="#0f2530" stroke-width="${r / 3}">${t}</rect>`
+        : `<circle cx="${x}" cy="${y}" r="${r}" fill="${shade(s.kg_per_kwh)}" stroke="#0072B2" stroke-width="${r / 3}">${t}</circle>`; }).join('');
+    const rows = DC.sites.filter(s => !f || s.provider === f);
+    $('#dc-table').innerHTML = `<thead><tr><th>Provider</th><th>Site</th><th>PUE (period)</th><th>Water (WUE)</th><th>Grid, kg CO₂e/kWh</th></tr></thead><tbody>${rows.map(s =>
+      `<tr><td>${lab(s.provider)} ${s.provider === 'aws' ? '▢' : s.provider === 'google' ? '◯' : '◇'}</td><td>${esc(s.name)}${s.region_code ? ` <code>${s.region_code}</code>` : ''}</td><td>${esc(pueTxt(s))}</td><td>${esc(wueTxt(s))}</td><td>${s.kg_per_kwh != null ? s.kg_per_kwh.toFixed(3) : '○ n/a'}</td></tr>`).join('')}</tbody>`;
+  }
+  calc(); map();
+}
 function show(){
   const id = (location.hash || '#home').slice(1);
   const v = document.getElementById('v-' + id) ? id : 'home';
@@ -1999,6 +2076,7 @@ function show(){
   const cur = document.querySelector('nav a[aria-current]'); if (cur) { const n = cur.parentElement; n.scrollLeft = cur.offsetLeft - n.offsetLeft - (n.clientWidth - cur.offsetWidth)/2; }
   if (v === 'trace') requestAnimationFrame(() => drawMap(trace().sc));
   if (v === 'lab') requestAnimationFrame(drawLab);
+  if (v === 'datacenters') requestAnimationFrame(drawDC);
 }
 { let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (location.hash === '#trace') drawMap(trace().sc); if (location.hash === '#lab') drawLab(); }, 150); }); }
 addEventListener('hashchange', () => { show(); scrollTo(0,0); });

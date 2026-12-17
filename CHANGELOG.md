@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.0 (2026-12-17) ComputeCarbon 2.0, phase 2: data center intelligence
+### Added
+- `computecarbon/data/infra/datacenters.json` (built by `scripts/build_datacenter_db.py`): 30 Google campuses, 24 AWS regions and 4 Microsoft geographies with latest published PUE/WUE, location-based grid factor and a GeoNames map point (the named town, never a building).
+- `computecarbon/data/infra/ai_processing.json`: 15 AI service / deployment options (Bedrock in-Region, geographic and global profiles; Azure Standard, Data Zone, Global; Vertex regional and global; OpenAI data residency; Anthropic inference_geo; consumer apps; DukeGPT) with location-evidence level 1-5 and provider documentation links.
+- API: `/api/v1/infrastructure/datacenters`, `/api/v1/infrastructure/processing`.
+- Website Data centers page: request-to-environment flow, per-site 1 kWh comparison, map and table, location-evidence table.
+
 ## 0.7.0 (2026-12-17) DukeGPT integration
 ### Added
 - Extension v0.2: DukeGPT (chat.ai.duke.edu, Open WebUI) adapter. Reads the model name and the token usage Open WebUI reports per answer (labeled provider-reported). Duke models matched by name (EcoLogits), by parameter count (PUE 1.1-1.8 assumed, water unavailable), or a wide assumed range. Water can now be "not available" (never zero) across meter, history and dashboard. Dashboard DukeGPT section.

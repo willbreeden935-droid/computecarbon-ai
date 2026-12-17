@@ -168,5 +168,14 @@ if _ext.exists():
     data["ext"] = json.loads(_ext.read_text())
     _zip = ROOT / "docs" / "extension" / "computecarbon-extension-0.2.0.zip"
     data["ext_zip"] = f"{_zip.stat().st_size / 1e6:.1f} MB" if _zip.exists() else None
+_dc = ROOT / "computecarbon" / "data" / "infra" / "datacenters.json"
+if _dc.exists():
+    _d = json.loads(_dc.read_text())
+    _src = {v["id"]: {"publisher": v["publisher"], "url": v["url"]} for v in _d["sources"].values()}
+    data["dc"] = {"version": _d["version"], "levels": _d["levels"], "rules": _d["rules"], "map_source": _d["map_source"],
+                  "sources": _src, "processing": _d["processing"],
+                  "sites": [{k: s.get(k) for k in ("id", "provider", "kind", "name", "region_code", "country", "facilities", "pue", "wue",
+                                                   "wue_note", "pue_note", "geography_pue", "kg_per_kwh", "grid_source", "map",
+                                                   "location_meaning")} for s in _d["sites"]]}
 (ROOT / "web" / "data.json").write_text(json.dumps(data, separators=(",", ":")))
 print("wrote web/data.json", len(json.dumps(data)) // 1024, "KB")

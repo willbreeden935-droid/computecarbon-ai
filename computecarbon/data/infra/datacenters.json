@@ -1,0 +1,2614 @@
+{
+ "version": "2026-12-17",
+ "levels": {
+  "1": "Verified execution facility",
+  "2": "Verified execution region",
+  "3": "Contractually constrained region or geography",
+  "4": "Documented possible processing regions",
+  "5": "Unknown processing location"
+ },
+ "sources": {
+  "aws": {
+   "id": "aws-sustainability-pue-wue",
+   "publisher": "Amazon Web Services",
+   "url": "https://sustainability.aboutamazon.com/products-services/aws-cloud",
+   "file_url": "https://sustainability.aboutamazon.com/content/dam/sustainability-marketing-site/12-the-cloud/aws-pue-wue.csv",
+   "methodology_url": "https://sustainability.aboutamazon.com/pue-methodology.pdf",
+   "passage": "average PUE and WUE ratings for data center regions operated by AWS between January 1 and December 31 of each year. Data is not available (—) where AWS operated data centers less than 12 months or (N/A) where we did not use any water to cool data centers we operate.",
+   "wue_definition": "liters of water withdrawn per kWh of IT load (withdrawal, onsite)",
+   "pue_definition": "total facility energy / IT equipment energy, annual average (AWS methodology PDF)"
+  },
+  "google": {
+   "id": "google-datacenters-efficiency",
+   "publisher": "Google",
+   "url": "https://datacenters.google/efficiency/",
+   "passage": "Quarterly and trailing-twelve-month (TTM) PUE by campus, 2026 Q2.",
+   "pue_definition": "Google comprehensive PUE (includes all overheads, measured continuously); TTM = trailing twelve months"
+  },
+  "microsoft": {
+   "id": "microsoft-datacenters-efficiency",
+   "publisher": "Microsoft",
+   "url": "https://datacenters.microsoft.com/sustainability/efficiency/",
+   "passage": "PUE and WUE for fully owned data centers operating at least 12 months, by fiscal year (FY24 = Jul 2023-Jun 2024, FY25 = Jul 2024-Jun 2025).",
+   "wue_definition": "liters of water for humidification and cooling per kWh of IT load (onsite)",
+   "pue_definition": "total facility energy / IT equipment energy, fiscal-year average"
+  }
+ },
+ "map_source": "GeoNames (CC BY 4.0) via geonamescache 3.0.2",
+ "sites": [
+  {
+   "id": "google:berkeley-county-south-carolina",
+   "provider": "google",
+   "kind": "campus",
+   "name": "Berkeley County, South Carolina",
+   "facilities": [
+    "Berkeley County, South Carolina"
+   ],
+   "country": "US",
+   "pue": [
+    {
+     "value": 1.1,
+     "status": "reported",
+     "unit": "ratio",
+     "period": "TTM-2026Q2",
+     "water_type": null,
+     "definition": "Google comprehensive PUE (includes all overheads, measured continuously); TTM = trailing twelve months",
+     "source_id": "google-datacenters-efficiency",
+     "original": "1.10"
+    }
+   ],
+   "wue": null,
+   "wue_note": "Google does not publish WUE per campus on its efficiency page (not zero).",
+   "grid_zone": "US-SC",
+   "kg_per_kwh": 0.25418,
+   "grid_source": "EPA eGRID 2023 state average (location-based)",
+   "map": {
+    "lat": 33.196,
+    "lon": -80.014,
+    "geonames_id": 4587511,
+    "place": "Moncks Corner, SC",
+    "basis": "county seat of the county named in the campus name"
+   },
+   "location_meaning": "Google-published campus location (Level 1 site, but no public link from any AI request to it)"
+  },
+  {
+   "id": "google:bristow-virginia",
+   "provider": "google",
+   "kind": "campus",
+   "name": "Bristow, Virginia",
+   "facilities": [
+    "Bristow, Virginia"
+   ],
+   "country": "US",
+   "pue": [
+    {
+     "value": 1.09,
+     "status": "reported",
+     "unit": "ratio",
+     "period": "TTM-2026Q2",
+     "water_type": null,
+     "definition": "Google comprehensive PUE (includes all overheads, measured continuously); TTM = trailing twelve months",
+     "source_id": "google-datacenters-efficiency",
+     "original": "1.09"
+    }
+   ],
+   "wue": null,
+   "wue_note": "Google does not publish WUE per campus on its efficiency page (not zero).",
+   "grid_zone": "US-VA",
+   "kg_per_kwh": 0.24476,
+   "grid_source": "EPA eGRID 2023 state average (location-based)",
+   "map": {
+    "lat": 38.751,
+    "lon": -77.475,
+    "geonames_id": 4771401,
+    "place": "Manassas, VA",
+    "basis": "nearest GeoNames city (Bristow is not in the GeoNames 500+ table)"
+   },
+   "location_meaning": "Google-published campus location (Level 1 site, but no public link from any AI request to it)"
+  },
+  {
+   "id": "google:changhua-county-taiwan",
+   "provider": "google",
+   "kind": "campus",
+   "name": "Changhua County, Taiwan",
+   "facilities": [
+    "Changhua County, Taiwan"
+   ],
+   "country": "TW",
+   "pue": [
+    {
+     "value": 1.13,
+     "status": "reported",
+     "unit": "ratio",
+     "period": "TTM-2026Q2",
+     "water_type": null,
+     "definition": "Google comprehensive PUE (includes all overheads, measured continuously); TTM = trailing twelve months",
+     "source_id": "google-datacenters-efficiency",
+     "original": "1.13"
+    }
+   ],
+   "wue": null,
+   "wue_note": "Google does not publish WUE per campus on its efficiency page (not zero).",
+   "grid_zone": "TWN",
+   "kg_per_kwh": 0.63321,
+   "grid_source": "EcoLogits 0.12 electricity mix (ADEME Base Empreinte-derived), country annual average",
+   "map": {
+    "lat": 24.069,
+    "lon": 120.551,
+    "geonames_id": 1993459,
+    "place": "Changhua, TW",
+    "basis": "county seat of the county named in the campus name"
+   },
+   "location_meaning": "Google-published campus location (Level 1 site, but no public link from any AI request to it)"
+  },
+  {
+   "id": "google:columbus-ohio",
+   "provider": "google",
+   "kind": "campus",
+   "name": "Columbus, Ohio",
+   "facilities": [
+    "Columbus, Ohio"
+   ],
+   "country": "US",
+   "pue": [
+    {
+     "value": 1.06,
+     "status": "reported",
+     "unit": "ratio",
+     "period": "TTM-2026Q2",
+     "water_type": null,
+     "definition": "Google comprehensive PUE (includes all overheads, measured continuously); TTM = trailing twelve months",
+     "source_id": "google-datacenters-efficiency",
+     "original": "1.06"
+    }
+   ],
+   "wue": null,
+   "wue_note": "Google does not publish WUE per campus on its efficiency page (not zero).",
+   "grid_zone": "US-OH",
+   "kg_per_kwh": 0.48457,
+   "grid_source": "EPA eGRID 2023 state average (location-based)",
+   "map": {
+    "lat": 39.961,
+    "lon": -82.999,
+    "geonames_id": 4509177,
+    "place": "Columbus, OH",
+    "basis": "town named in the campus name"
+   },
+   "location_meaning": "Google-published campus location (Level 1 site, but no public link from any AI request to it)"
+  },
+  {
+   "id": "google:council-bluffs-iowa",
+   "provider": "google",
+   "kind": "campus",
+   "name": "Council Bluffs, Iowa",
+   "facilities": [
+    "Council Bluffs, Iowa",
+    "Council Bluffs, Iowa (2nd facility)"
+   ],
+   "country": "US",
+   "pue": [
+    {
+     "value": 1.11,
+     "status": "reported",
+     "unit": "ratio",
+     "period": "TTM-2026Q2",
+     "water_type": null,
+     "definition": "Google comprehensive PUE (includes all overheads, measured continuously); TTM = trailing twelve months",
+     "source_id": "google-datacenters-efficiency",
+     "original": "1.11"
+    },
+    {
+     "value": 1.08,
+     "status": "reported",
+     "unit": "ratio",
+     "period": "TTM-2026Q2",
+     "water_type": null,
+     "definition": "Google comprehensive PUE (includes all overheads, measured continuously); TTM = trailing twelve months",
+     "source_id": "google-datacenters-efficiency",
+     "original": "1.08"
+    }
+   ],
+   "wue": null,
+   "wue_note": "Google does not publish WUE per campus on its efficiency page (not zero).",
+   "grid_zone": "US-IA",
+   "kg_per_kwh": 0.28765,
+   "grid_source": "EPA eGRID 2023 state average (location-based)",
+   "map": {
+    "lat": 41.262,
+    "lon": -95.861,
+    "geonames_id": 4852832,
+    "place": "Council Bluffs, IA",
+    "basis": "town named in the campus name"
+   },
+   "location_meaning": "Google-published campus location (Level 1 site, but no public link from any AI request to it)"
+  },
+  {
+   "id": "google:douglas-county-georgia",
+   "provider": "google",
+   "kind": "campus",
+   "name": "Douglas County, Georgia",
+   "facilities": [
+    "Douglas County, Georgia"
+   ],
+   "country": "US",
+   "pue": [
+    {
+     "value": 1.09,
+     "status": "reported",
+     "unit": "ratio",
+     "period": "TTM-2026Q2",
+     "water_type": null,
+     "definition": "Google comprehensive PUE (includes all overheads, measured continuously); TTM = trailing twelve months",
+     "source_id": "google-datacenters-efficiency",
+     "original": "1.09"
+    }
+   ],
+   "wue": null,
+   "wue_note": "Google does not publish WUE per campus on its efficiency page (not zero).",
+   "grid_zone": "US-GA",
+   "kg_per_kwh": 0.32543,
+   "grid_source": "EPA eGRID 2023 state average (location-based)",
+   "map": {
+    "lat": 33.752,
+    "lon": -84.748,
+    "geonames_id": 4191955,
+    "place": "Douglasville, GA",
+    "basis": "county seat of the county named in the campus name"
+   },
+   "location_meaning": "Google-published campus location (Level 1 site, but no public link from any AI request to it)"
+  },
+  {
+   "id": "google:dublin-ireland",
+   "provider": "google",
+   "kind": "campus",
+   "name": "Dublin, Ireland",
+   "facilities": [
+    "Dublin, Ireland"
+   ],
+   "country": "IE",
+   "pue": [
+    {
+     "value": 1.08,
+     "status": "reported",
+     "unit": "ratio",
+     "period": "TTM-2026Q2",
+     "water_type": null,
+     "definition": "Google comprehensive PUE (includes all overheads, measured continuously); TTM = trailing twelve months",
+     "source_id": "google-datacenters-efficiency",
+     "original": "1.08"
+    }
+   ],
+   "wue": null,
+   "wue_note": "Google does not publish WUE per campus on its efficiency page (not zero).",
+   "grid_zone": "IRL",
+   "kg_per_kwh": 0.25654,
+   "grid_source": "EcoLogits 0.12 electricity mix (ADEME Base Empreinte-derived), country annual average",
+   "map": {
+    "lat": 53.333,
+    "lon": -6.249,
+    "geonames_id": 2964574,
+    "place": "Dublin, IE",
+    "basis": "town named in the campus name"
+   },
+   "location_meaning": "Google-published campus location (Level 1 site, but no public link from any AI request to it)"
+  },
+  {
+   "id": "google:eemshaven-netherlands",
+   "provider": "google",
+   "kind": "campus",
+   "name": "Eemshaven, Netherlands",
+   "facilities": [
+    "Eemshaven, Netherlands"
+   ],
+   "country": "NL",
+   "pue": [
+    {
+     "value": 1.07,
+     "status": "reported",
+     "unit": "ratio",
+     "period": "TTM-2026Q2",
+     "water_type": null,
+     "definition": "Google comprehensive PUE (includes all overheads, measured continuously); TTM = trailing twelve months",
+     "source_id": "google-datacenters-efficiency",
+     "original": "1.07"
+    }
+   ],
+   "wue": null,
+   "wue_note": "Google does not publish WUE per campus on its efficiency page (not zero).",
+   "grid_zone": "NLD",
+   "kg_per_kwh": 0.25356,
+   "grid_source": "EcoLogits 0.12 electricity mix (ADEME Base Empreinte-derived), country annual average",
+   "map": {
+    "lat": 53.33,
+    "lon": 6.918,
+    "geonames_id": 2757340,
+    "place": "Delfzijl, NL",
+    "basis": "nearest GeoNames town to the place named (Eemshaven is a port, not a town)"
+   },
+   "location_meaning": "Google-published campus location (Level 1 site, but no public link from any AI request to it)"
+  },
+  {
+   "id": "google:fort-wayne-indiana",
+   "provider": "google",
+   "kind": "campus",
+   "name": "Fort Wayne, Indiana",
+   "facilities": [
+    "Fort Wayne, Indiana"
+   ],
+   "country": "US",
+   "pue": [
+    {
+     "value": null,
+     "status": "not_reported",
+     "unit": "ratio",
+     "period": "TTM-2026Q2",
+     "water_type": null,
+     "definition": "Google comprehensive PUE (includes all overheads, measured continuously); TTM = trailing twelve months",
+     "source_id": "google-datacenters-efficiency",
+     "original": ""
+    }
+   ],
+   "wue": null,
+   "wue_note": "Google does not publish WUE per campus on its efficiency page (not zero).",
+   "grid_zone": "US-IN",
+   "kg_per_kwh": 0.66475,
+   "grid_source": "EPA eGRID 2023 state average (location-based)",
+   "map": {
+    "lat": 41.131,
+    "lon": -85.129,
+    "geonames_id": 4920423,
+    "place": "Fort Wayne, IN",
+    "basis": "town named in the campus name"
+   },
+   "location_meaning": "Google-published campus location (Level 1 site, but no public link from any AI request to it)"
+  },
+  {
+   "id": "google:fredericia-denmark",
+   "provider": "google",
+   "kind": "campus",
+   "name": "Fredericia, Denmark",
+   "facilities": [
+    "Fredericia, Denmark"
+   ],
+   "country": "DK",
+   "pue": [
+    {
+     "value": 1.06,
+     "status": "reported",
+     "unit": "ratio",
+     "period": "TTM-2026Q2",
+     "water_type": null,
+     "definition": "Google comprehensive PUE (includes all overheads, measured continuously); TTM = trailing twelve months",
+     "source_id": "google-datacenters-efficiency",
+     "original": "1.06"
+    }
+   ],
+   "wue": null,
+   "wue_note": "Google does not publish WUE per campus on its efficiency page (not zero).",
+   "grid_zone": "DNK",
+   "kg_per_kwh": 0.11441,
+   "grid_source": "EcoLogits 0.12 electricity mix (ADEME Base Empreinte-derived), country annual average",
+   "map": {
+    "lat": 55.566,
+    "lon": 9.753,
+    "geonames_id": 2621951,
+    "place": "Fredericia, DK",
+    "basis": "town named in the campus name"
+   },
+   "location_meaning": "Google-published campus location (Level 1 site, but no public link from any AI request to it)"
+  },
+  {
+   "id": "google:hamina-finland",
+   "provider": "google",
+   "kind": "campus",
+   "name": "Hamina, Finland",
+   "facilities": [
+    "Hamina, Finland"
+   ],
+   "country": "FI",
+   "pue": [
+    {
+     "value": 1.09,
+     "status": "reported",
+     "unit": "ratio",
+     "period": "TTM-2026Q2",
+     "water_type": null,
+     "definition": "Google comprehensive PUE (includes all overheads, measured continuously); TTM = trailing twelve months",
+     "source_id": "google-datacenters-efficiency",
+     "original": "1.09"
+    }
+   ],
+   "wue": null,
+   "wue_note": "Google does not publish WUE per campus on its efficiency page (not zero).",
+   "grid_zone": "FIN",
+   "kg_per_kwh": 0.05747,
+   "grid_source": "EcoLogits 0.12 electricity mix (ADEME Base Empreinte-derived), country annual average",
+   "map": {
+    "lat": 60.57,
+    "lon": 27.198,
+    "geonames_id": 659169,
+    "place": "Hamina, FI",
+    "basis": "town named in the campus name"
+   },
+   "location_meaning": "Google-published campus location (Level 1 site, but no public link from any AI request to it)"
+  },
+  {
+   "id": "google:henderson-nevada",
+   "provider": "google",
+   "kind": "campus",
+   "name": "Henderson, Nevada",
+   "facilities": [
+    "Henderson, Nevada"
+   ],
+   "country": "US",
+   "pue": [
+    {
+     "value": 1.09,
+     "status": "reported",
+     "unit": "ratio",
+     "period": "TTM-2026Q2",
+     "water_type": null,
+     "definition": "Google comprehensive PUE (includes all overheads, measured continuously); TTM = trailing twelve months",
+     "source_id": "google-datacenters-efficiency",
+     "original": "1.09"
+    }
+   ],
+   "wue": null,
+   "wue_note": "Google does not publish WUE per campus on its efficiency page (not zero).",
+   "grid_zone": "US-NV",
+   "kg_per_kwh": 0.29205,
+   "grid_source": "EPA eGRID 2023 state average (location-based)",
+   "map": {
+    "lat": 36.04,
+    "lon": -114.982,
+    "geonames_id": 5505411,
+    "place": "Henderson, NV",
+    "basis": "town named in the campus name"
+   },
+   "location_meaning": "Google-published campus location (Level 1 site, but no public link from any AI request to it)"
+  },
+  {
+   "id": "google:inzai-japan",
+   "provider": "google",
+   "kind": "campus",
+   "name": "Inzai, Japan",
+   "facilities": [
+    "Inzai, Japan"
+   ],
+   "country": "JP",
+   "pue": [
+    {
+     "value": 1.1,
+     "status": "reported",
+     "unit": "ratio",
+     "period": "TTM-2026Q2",
+     "water_type": null,
+     "definition": "Google comprehensive PUE (includes all overheads, measured continuously); TTM = trailing twelve months",
+     "source_id": "google-datacenters-efficiency",
+     "original": "1.10"
+    }
+   ],
+   "wue": null,
+   "wue_note": "Google does not publish WUE per campus on its efficiency page (not zero).",
+   "grid_zone": "JPN",
+   "kg_per_kwh": 0.47726,
+   "grid_source": "EcoLogits 0.12 electricity mix (ADEME Base Empreinte-derived), country annual average",
+   "map": {
+    "lat": 35.835,
+    "lon": 140.164,
+    "geonames_id": 6822179,
+    "place": "Inzai, JP",
+    "basis": "town named in the campus name"
+   },
+   "location_meaning": "Google-published campus location (Level 1 site, but no public link from any AI request to it)"
+  },
+  {
+   "id": "google:jackson-county-alabama",
+   "provider": "google",
+   "kind": "campus",
+   "name": "Jackson County, Alabama",
+   "facilities": [
+    "Jackson County, Alabama"
+   ],
+   "country": "US",
+   "pue": [
+    {
+     "value": 1.11,
+     "status": "reported",
+     "unit": "ratio",
+     "period": "TTM-2026Q2",
+     "water_type": null,
+     "definition": "Google comprehensive PUE (includes all overheads, measured continuously); TTM = trailing twelve months",
+     "source_id": "google-datacenters-efficiency",
+     "original": "1.11"
+    }
+   ],
+   "wue": null,
+   "wue_note": "Google does not publish WUE per campus on its efficiency page (not zero).",
+   "grid_zone": "US-AL",
+   "kg_per_kwh": 0.32386,
+   "grid_source": "EPA eGRID 2023 state average (location-based)",
+   "map": {
+    "lat": 34.672,
+    "lon": -86.034,
+    "geonames_id": 4088916,
+    "place": "Scottsboro, AL",
+    "basis": "county seat of the county named in the campus name"
+   },
+   "location_meaning": "Google-published campus location (Level 1 site, but no public link from any AI request to it)"
+  },
+  {
+   "id": "google:lancaster-ohio",
+   "provider": "google",
+   "kind": "campus",
+   "name": "Lancaster, Ohio",
+   "facilities": [
+    "Lancaster, Ohio"
+   ],
+   "country": "US",
+   "pue": [
+    {
+     "value": 1.04,
+     "status": "reported",
+     "unit": "ratio",
+     "period": "TTM-2026Q2",
+     "water_type": null,
+     "definition": "Google comprehensive PUE (includes all overheads, measured continuously); TTM = trailing twelve months",
+     "source_id": "google-datacenters-efficiency",
+     "original": "1.04"
+    }
+   ],
+   "wue": null,
+   "wue_note": "Google does not publish WUE per campus on its efficiency page (not zero).",
+   "grid_zone": "US-OH",
+   "kg_per_kwh": 0.48457,
+   "grid_source": "EPA eGRID 2023 state average (location-based)",
+   "map": {
+    "lat": 39.714,
+    "lon": -82.599,
+    "geonames_id": 4516233,
+    "place": "Lancaster, OH",
+    "basis": "town named in the campus name"
+   },
+   "location_meaning": "Google-published campus location (Level 1 site, but no public link from any AI request to it)"
+  },
+  {
+   "id": "google:lenoir-north-carolina",
+   "provider": "google",
+   "kind": "campus",
+   "name": "Lenoir, North Carolina",
+   "facilities": [
+    "Lenoir, North Carolina"
+   ],
+   "country": "US",
+   "pue": [
+    {
+     "value": 1.1,
+     "status": "reported",
+     "unit": "ratio",
+     "period": "TTM-2026Q2",
+     "water_type": null,
+     "definition": "Google comprehensive PUE (includes all overheads, measured continuously); TTM = trailing twelve months",
+     "source_id": "google-datacenters-efficiency",
+     "original": "1.10"
+    }
+   ],
+   "wue": null,
+   "wue_note": "Google does not publish WUE per campus on its efficiency page (not zero).",
+   "grid_zone": "US-NC",
+   "kg_per_kwh": 0.28415,
+   "grid_source": "EPA eGRID 2023 state average (location-based)",
+   "map": {
+    "lat": 35.914,
+    "lon": -81.539,
+    "geonames_id": 4475640,
+    "place": "Lenoir, NC",
+    "basis": "town named in the campus name"
+   },
+   "location_meaning": "Google-published campus location (Level 1 site, but no public link from any AI request to it)"
+  },
+  {
+   "id": "google:loudoun-county-virginia",
+   "provider": "google",
+   "kind": "campus",
+   "name": "Loudoun County, Virginia",
+   "facilities": [
+    "Loudoun County, Virginia",
+    "Loudoun County, Virginia (2nd facility)"
+   ],
+   "country": "US",
+   "pue": [
+    {
+     "value": 1.08,
+     "status": "reported",
+     "unit": "ratio",
+     "period": "TTM-2026Q2",
+     "water_type": null,
+     "definition": "Google comprehensive PUE (includes all overheads, measured continuously); TTM = trailing twelve months",
+     "source_id": "google-datacenters-efficiency",
+     "original": "1.08"
+    },
+    {
+     "value": 1.08,
+     "status": "reported",
+     "unit": "ratio",
+     "period": "TTM-2026Q2",
+     "water_type": null,
+     "definition": "Google comprehensive PUE (includes all overheads, measured continuously); TTM = trailing twelve months",
+     "source_id": "google-datacenters-efficiency",
+     "original": "1.08"
+    }
+   ],
+   "wue": null,
+   "wue_note": "Google does not publish WUE per campus on its efficiency page (not zero).",
+   "grid_zone": "US-VA",
+   "kg_per_kwh": 0.24476,
+   "grid_source": "EPA eGRID 2023 state average (location-based)",
+   "map": {
+    "lat": 39.044,
+    "lon": -77.487,
+    "geonames_id": 4744870,
+    "place": "Ashburn, VA",
+    "basis": "a GeoNames town inside the county named (the county seat is not in the table)"
+   },
+   "location_meaning": "Google-published campus location (Level 1 site, but no public link from any AI request to it)"
+  },
+  {
+   "id": "google:mayes-county-oklahoma",
+   "provider": "google",
+   "kind": "campus",
+   "name": "Mayes County, Oklahoma",
+   "facilities": [
+    "Mayes County, Oklahoma"
+   ],
+   "country": "US",
+   "pue": [
+    {
+     "value": 1.11,
+     "status": "reported",
+     "unit": "ratio",
+     "period": "TTM-2026Q2",
+     "water_type": null,
+     "definition": "Google comprehensive PUE (includes all overheads, measured continuously); TTM = trailing twelve months",
+     "source_id": "google-datacenters-efficiency",
+     "original": "1.11"
+    }
+   ],
+   "wue": null,
+   "wue_note": "Google does not publish WUE per campus on its efficiency page (not zero).",
+   "grid_zone": "US-OK",
+   "kg_per_kwh": 0.29431,
+   "grid_source": "EPA eGRID 2023 state average (location-based)",
+   "map": {
+    "lat": 36.308,
+    "lon": -95.317,
+    "geonames_id": 4548516,
+    "place": "Pryor, OK",
+    "basis": "county seat of the county named in the campus name (Pryor Creek)"
+   },
+   "location_meaning": "Google-published campus location (Level 1 site, but no public link from any AI request to it)"
+  },
+  {
+   "id": "google:mesa-arizona",
+   "provider": "google",
+   "kind": "campus",
+   "name": "Mesa, Arizona",
+   "facilities": [
+    "Mesa, Arizona"
+   ],
+   "country": "US",
+   "pue": [
+    {
+     "value": null,
+     "status": "not_reported",
+     "unit": "ratio",
+     "period": "TTM-2026Q2",
+     "water_type": null,
+     "definition": "Google comprehensive PUE (includes all overheads, measured continuously); TTM = trailing twelve months",
+     "source_id": "google-datacenters-efficiency",
+     "original": ""
+    }
+   ],
+   "wue": null,
+   "wue_note": "Google does not publish WUE per campus on its efficiency page (not zero).",
+   "grid_zone": "US-AZ",
+   "kg_per_kwh": 0.31258,
+   "grid_source": "EPA eGRID 2023 state average (location-based)",
+   "map": {
+    "lat": 33.422,
+    "lon": -111.823,
+    "geonames_id": 5304391,
+    "place": "Mesa, AZ",
+    "basis": "town named in the campus name"
+   },
+   "location_meaning": "Google-published campus location (Level 1 site, but no public link from any AI request to it)"
+  },
+  {
+   "id": "google:midlothian-texas",
+   "provider": "google",
+   "kind": "campus",
+   "name": "Midlothian, Texas",
+   "facilities": [
+    "Midlothian, Texas"
+   ],
+   "country": "US",
+   "pue": [
+    {
+     "value": 1.11,
+     "status": "reported",
+     "unit": "ratio",
+     "period": "TTM-2026Q2",
+     "water_type": null,
+     "definition": "Google comprehensive PUE (includes all overheads, measured continuously); TTM = trailing twelve months",
+     "source_id": "google-datacenters-efficiency",
+     "original": "1.11"
+    }
+   ],
+   "wue": null,
+   "wue_note": "Google does not publish WUE per campus on its efficiency page (not zero).",
+   "grid_zone": "US-TX",
+   "kg_per_kwh": 0.34981,
+   "grid_source": "EPA eGRID 2023 state average (location-based)",
+   "map": {
+    "lat": 32.482,
+    "lon": -96.994,
+    "geonames_id": 4711156,
+    "place": "Midlothian, TX",
+    "basis": "town named in the campus name"
+   },
+   "location_meaning": "Google-published campus location (Level 1 site, but no public link from any AI request to it)"
+  },
+  {
+   "id": "google:montgomery-county-tennessee",
+   "provider": "google",
+   "kind": "campus",
+   "name": "Montgomery County, Tennessee",
+   "facilities": [
+    "Montgomery County, Tennessee"
+   ],
+   "country": "US",
+   "pue": [
+    {
+     "value": 1.09,
+     "status": "reported",
+     "unit": "ratio",
+     "period": "TTM-2026Q2",
+     "water_type": null,
+     "definition": "Google comprehensive PUE (includes all overheads, measured continuously); TTM = trailing twelve months",
+     "source_id": "google-datacenters-efficiency",
+     "original": "1.09"
+    }
+   ],
+   "wue": null,
+   "wue_note": "Google does not publish WUE per campus on its efficiency page (not zero).",
+   "grid_zone": "US-TN",
+   "kg_per_kwh": 0.2999,
+   "grid_source": "EPA eGRID 2023 state average (location-based)",
+   "map": {
+    "lat": 36.53,
+    "lon": -87.359,
+    "geonames_id": 4613868,
+    "place": "Clarksville, TN",
+    "basis": "county seat of the county named in the campus name"
+   },
+   "location_meaning": "Google-published campus location (Level 1 site, but no public link from any AI request to it)"
+  },
+  {
+   "id": "google:new-albany-ohio",
+   "provider": "google",
+   "kind": "campus",
+   "name": "New Albany, Ohio",
+   "facilities": [
+    "New Albany, Ohio"
+   ],
+   "country": "US",
+   "pue": [
+    {
+     "value": 1.07,
+     "status": "reported",
+     "unit": "ratio",
+     "period": "TTM-2026Q2",
+     "water_type": null,
+     "definition": "Google comprehensive PUE (includes all overheads, measured continuously); TTM = trailing twelve months",
+     "source_id": "google-datacenters-efficiency",
+     "original": "1.07"
+    }
+   ],
+   "wue": null,
+   "wue_note": "Google does not publish WUE per campus on its efficiency page (not zero).",
+   "grid_zone": "US-OH",
+   "kg_per_kwh": 0.48457,
+   "grid_source": "EPA eGRID 2023 state average (location-based)",
+   "map": {
+    "lat": 40.081,
+    "lon": -82.809,
+    "geonames_id": 5164202,
+    "place": "New Albany, OH",
+    "basis": "town named in the campus name"
+   },
+   "location_meaning": "Google-published campus location (Level 1 site, but no public link from any AI request to it)"
+  },
+  {
+   "id": "google:omaha-nebraska",
+   "provider": "google",
+   "kind": "campus",
+   "name": "Omaha, Nebraska",
+   "facilities": [
+    "Omaha, Nebraska"
+   ],
+   "country": "US",
+   "pue": [
+    {
+     "value": 1.05,
+     "status": "reported",
+     "unit": "ratio",
+     "period": "TTM-2026Q2",
+     "water_type": null,
+     "definition": "Google comprehensive PUE (includes all overheads, measured continuously); TTM = trailing twelve months",
+     "source_id": "google-datacenters-efficiency",
+     "original": "1.05"
+    }
+   ],
+   "wue": null,
+   "wue_note": "Google does not publish WUE per campus on its efficiency page (not zero).",
+   "grid_zone": "US-NE",
+   "kg_per_kwh": 0.46531,
+   "grid_source": "EPA eGRID 2023 state average (location-based)",
+   "map": {
+    "lat": 41.256,
+    "lon": -95.94,
+    "geonames_id": 5074472,
+    "place": "Omaha, NE",
+    "basis": "town named in the campus name"
+   },
+   "location_meaning": "Google-published campus location (Level 1 site, but no public link from any AI request to it)"
+  },
+  {
+   "id": "google:papillion-nebraska",
+   "provider": "google",
+   "kind": "campus",
+   "name": "Papillion, Nebraska",
+   "facilities": [
+    "Papillion, Nebraska"
+   ],
+   "country": "US",
+   "pue": [
+    {
+     "value": 1.09,
+     "status": "reported",
+     "unit": "ratio",
+     "period": "TTM-2026Q2",
+     "water_type": null,
+     "definition": "Google comprehensive PUE (includes all overheads, measured continuously); TTM = trailing twelve months",
+     "source_id": "google-datacenters-efficiency",
+     "original": "1.09"
+    }
+   ],
+   "wue": null,
+   "wue_note": "Google does not publish WUE per campus on its efficiency page (not zero).",
+   "grid_zone": "US-NE",
+   "kg_per_kwh": 0.46531,
+   "grid_source": "EPA eGRID 2023 state average (location-based)",
+   "map": {
+    "lat": 41.154,
+    "lon": -96.042,
+    "geonames_id": 5074792,
+    "place": "Papillion, NE",
+    "basis": "town named in the campus name"
+   },
+   "location_meaning": "Google-published campus location (Level 1 site, but no public link from any AI request to it)"
+  },
+  {
+   "id": "google:quilicura-chile",
+   "provider": "google",
+   "kind": "campus",
+   "name": "Quilicura, Chile",
+   "facilities": [
+    "Quilicura, Chile"
+   ],
+   "country": "CL",
+   "pue": [
+    {
+     "value": 1.08,
+     "status": "reported",
+     "unit": "ratio",
+     "period": "TTM-2026Q2",
+     "water_type": null,
+     "definition": "Google comprehensive PUE (includes all overheads, measured continuously); TTM = trailing twelve months",
+     "source_id": "google-datacenters-efficiency",
+     "original": "1.08"
+    }
+   ],
+   "wue": null,
+   "wue_note": "Google does not publish WUE per campus on its efficiency page (not zero).",
+   "grid_zone": "CHL",
+   "kg_per_kwh": 0.28949,
+   "grid_source": "EcoLogits 0.12 electricity mix (ADEME Base Empreinte-derived), country annual average",
+   "map": {
+    "lat": -33.368,
+    "lon": -70.714,
+    "geonames_id": 3874212,
+    "place": "Quilicura, CL",
+    "basis": "town named in the campus name"
+   },
+   "location_meaning": "Google-published campus location (Level 1 site, but no public link from any AI request to it)"
+  },
+  {
+   "id": "google:red-oak-texas",
+   "provider": "google",
+   "kind": "campus",
+   "name": "Red Oak, Texas",
+   "facilities": [
+    "Red Oak, Texas"
+   ],
+   "country": "US",
+   "pue": [
+    {
+     "value": null,
+     "status": "not_reported",
+     "unit": "ratio",
+     "period": "TTM-2026Q2",
+     "water_type": null,
+     "definition": "Google comprehensive PUE (includes all overheads, measured continuously); TTM = trailing twelve months",
+     "source_id": "google-datacenters-efficiency",
+     "original": ""
+    }
+   ],
+   "wue": null,
+   "wue_note": "Google does not publish WUE per campus on its efficiency page (not zero).",
+   "grid_zone": "US-TX",
+   "kg_per_kwh": 0.34981,
+   "grid_source": "EPA eGRID 2023 state average (location-based)",
+   "map": {
+    "lat": 32.518,
+    "lon": -96.804,
+    "geonames_id": 4721921,
+    "place": "Red Oak, TX",
+    "basis": "town named in the campus name"
+   },
+   "location_meaning": "Google-published campus location (Level 1 site, but no public link from any AI request to it)"
+  },
+  {
+   "id": "google:singapore",
+   "provider": "google",
+   "kind": "campus",
+   "name": "Singapore",
+   "facilities": [
+    "Singapore",
+    "Singapore (2nd facility)"
+   ],
+   "country": "SG",
+   "pue": [
+    {
+     "value": 1.12,
+     "status": "reported",
+     "unit": "ratio",
+     "period": "TTM-2026Q2",
+     "water_type": null,
+     "definition": "Google comprehensive PUE (includes all overheads, measured continuously); TTM = trailing twelve months",
+     "source_id": "google-datacenters-efficiency",
+     "original": "1.12"
+    },
+    {
+     "value": 1.15,
+     "status": "reported",
+     "unit": "ratio",
+     "period": "TTM-2026Q2",
+     "water_type": null,
+     "definition": "Google comprehensive PUE (includes all overheads, measured continuously); TTM = trailing twelve months",
+     "source_id": "google-datacenters-efficiency",
+     "original": "1.15"
+    }
+   ],
+   "wue": null,
+   "wue_note": "Google does not publish WUE per campus on its efficiency page (not zero).",
+   "grid_zone": "SGP",
+   "kg_per_kwh": 0.49709,
+   "grid_source": "EcoLogits 0.12 electricity mix (ADEME Base Empreinte-derived), country annual average",
+   "map": {
+    "lat": 1.29,
+    "lon": 103.85,
+    "geonames_id": 1880252,
+    "place": "Singapore, SG",
+    "basis": "town named in the campus name"
+   },
+   "location_meaning": "Google-published campus location (Level 1 site, but no public link from any AI request to it)"
+  },
+  {
+   "id": "google:st-ghislain-belgium",
+   "provider": "google",
+   "kind": "campus",
+   "name": "St. Ghislain, Belgium",
+   "facilities": [
+    "St. Ghislain, Belgium"
+   ],
+   "country": "BE",
+   "pue": [
+    {
+     "value": 1.08,
+     "status": "reported",
+     "unit": "ratio",
+     "period": "TTM-2026Q2",
+     "water_type": null,
+     "definition": "Google comprehensive PUE (includes all overheads, measured continuously); TTM = trailing twelve months",
+     "source_id": "google-datacenters-efficiency",
+     "original": "1.08"
+    }
+   ],
+   "wue": null,
+   "wue_note": "Google does not publish WUE per campus on its efficiency page (not zero).",
+   "grid_zone": "BEL",
+   "kg_per_kwh": 0.14982,
+   "grid_source": "EcoLogits 0.12 electricity mix (ADEME Base Empreinte-derived), country annual average",
+   "map": {
+    "lat": 50.448,
+    "lon": 3.819,
+    "geonames_id": 2787416,
+    "place": "Saint-Ghislain, BE",
+    "basis": "town named in the campus name"
+   },
+   "location_meaning": "Google-published campus location (Level 1 site, but no public link from any AI request to it)"
+  },
+  {
+   "id": "google:storey-county-nevada",
+   "provider": "google",
+   "kind": "campus",
+   "name": "Storey County, Nevada",
+   "facilities": [
+    "Storey County, Nevada"
+   ],
+   "country": "US",
+   "pue": [
+    {
+     "value": 1.15,
+     "status": "reported",
+     "unit": "ratio",
+     "period": "TTM-2026Q2",
+     "water_type": null,
+     "definition": "Google comprehensive PUE (includes all overheads, measured continuously); TTM = trailing twelve months",
+     "source_id": "google-datacenters-efficiency",
+     "original": "1.15"
+    }
+   ],
+   "wue": null,
+   "wue_note": "Google does not publish WUE per campus on its efficiency page (not zero).",
+   "grid_zone": "US-NV",
+   "kg_per_kwh": 0.29205,
+   "grid_source": "EPA eGRID 2023 state average (location-based)",
+   "map": {
+    "lat": 39.53,
+    "lon": -119.814,
+    "geonames_id": 5511077,
+    "place": "Reno, NV",
+    "basis": "nearest GeoNames city to Storey County (its seat is below the table's size limit)"
+   },
+   "location_meaning": "Google-published campus location (Level 1 site, but no public link from any AI request to it)"
+  },
+  {
+   "id": "google:the-dalles-oregon",
+   "provider": "google",
+   "kind": "campus",
+   "name": "The Dalles, Oregon",
+   "facilities": [
+    "The Dalles, Oregon",
+    "The Dalles, Oregon (2nd facility)",
+    "The Dalles, Oregon (3rd facility)"
+   ],
+   "country": "US",
+   "pue": [
+    {
+     "value": 1.1,
+     "status": "reported",
+     "unit": "ratio",
+     "period": "TTM-2026Q2",
+     "water_type": null,
+     "definition": "Google comprehensive PUE (includes all overheads, measured continuously); TTM = trailing twelve months",
+     "source_id": "google-datacenters-efficiency",
+     "original": "1.10"
+    },
+    {
+     "value": 1.06,
+     "status": "reported",
+     "unit": "ratio",
+     "period": "TTM-2026Q2",
+     "water_type": null,
+     "definition": "Google comprehensive PUE (includes all overheads, measured continuously); TTM = trailing twelve months",
+     "source_id": "google-datacenters-efficiency",
+     "original": "1.06"
+    },
+    {
+     "value": 1.08,
+     "status": "reported",
+     "unit": "ratio",
+     "period": "TTM-2026Q2",
+     "water_type": null,
+     "definition": "Google comprehensive PUE (includes all overheads, measured continuously); TTM = trailing twelve months",
+     "source_id": "google-datacenters-efficiency",
+     "original": "1.08"
+    }
+   ],
+   "wue": null,
+   "wue_note": "Google does not publish WUE per campus on its efficiency page (not zero).",
+   "grid_zone": "US-OR",
+   "kg_per_kwh": 0.16555,
+   "grid_source": "EPA eGRID 2023 state average (location-based)",
+   "map": {
+    "lat": 45.595,
+    "lon": -121.179,
+    "geonames_id": 5756304,
+    "place": "The Dalles, OR",
+    "basis": "town named in the campus name"
+   },
+   "location_meaning": "Google-published campus location (Level 1 site, but no public link from any AI request to it)"
+  },
+  {
+   "id": "aws:us-east-1",
+   "provider": "aws",
+   "kind": "cloud_region",
+   "name": "US East (N. Virginia)",
+   "region_code": "us-east-1",
+   "geography": "North America",
+   "country": "US",
+   "pue": [
+    {
+     "value": 1.15,
+     "status": "reported",
+     "unit": "ratio",
+     "period": "CY2025",
+     "water_type": null,
+     "definition": "total facility energy / IT equipment energy, annual average (AWS methodology PDF)",
+     "source_id": "aws-sustainability-pue-wue",
+     "original": "1.15"
+    }
+   ],
+   "wue": {
+    "value": 0.06,
+    "status": "reported",
+    "unit": "L/kWh_IT",
+    "period": "CY2025",
+    "water_type": "withdrawal",
+    "definition": "liters of water withdrawn per kWh of IT load (withdrawal, onsite)",
+    "source_id": "aws-sustainability-pue-wue",
+    "original": "0.06"
+   },
+   "pue_note": null,
+   "geography_pue": {
+    "value": 1.14,
+    "status": "reported",
+    "unit": "ratio",
+    "period": "CY2025",
+    "water_type": null,
+    "definition": "total facility energy / IT equipment energy, annual average (AWS methodology PDF)",
+    "source_id": "aws-sustainability-pue-wue",
+    "original": "1.14"
+   },
+   "grid_zone": "US-VA",
+   "kg_per_kwh": 0.24476,
+   "grid_source": "EPA eGRID 2023 state average (location-based)",
+   "map": {
+    "lat": 39.044,
+    "lon": -77.487,
+    "geonames_id": 4744870,
+    "place": "Ashburn, VA",
+    "basis": "AWS names only a state or country; marker at a city in that area, for the map only (Northern Virginia)"
+   },
+   "location_meaning": "A cloud region is several data centers in one metro or area; AWS does not say which building runs a request"
+  },
+  {
+   "id": "aws:us-east-2",
+   "provider": "aws",
+   "kind": "cloud_region",
+   "name": "US East (Ohio)",
+   "region_code": "us-east-2",
+   "geography": "North America",
+   "country": "US",
+   "pue": [
+    {
+     "value": 1.12,
+     "status": "reported",
+     "unit": "ratio",
+     "period": "CY2025",
+     "water_type": null,
+     "definition": "total facility energy / IT equipment energy, annual average (AWS methodology PDF)",
+     "source_id": "aws-sustainability-pue-wue",
+     "original": "1.12"
+    }
+   ],
+   "wue": {
+    "value": 0.06,
+    "status": "reported",
+    "unit": "L/kWh_IT",
+    "period": "CY2025",
+    "water_type": "withdrawal",
+    "definition": "liters of water withdrawn per kWh of IT load (withdrawal, onsite)",
+    "source_id": "aws-sustainability-pue-wue",
+    "original": "0.06"
+   },
+   "pue_note": null,
+   "geography_pue": {
+    "value": 1.14,
+    "status": "reported",
+    "unit": "ratio",
+    "period": "CY2025",
+    "water_type": null,
+    "definition": "total facility energy / IT equipment energy, annual average (AWS methodology PDF)",
+    "source_id": "aws-sustainability-pue-wue",
+    "original": "1.14"
+   },
+   "grid_zone": "US-OH",
+   "kg_per_kwh": 0.48457,
+   "grid_source": "EPA eGRID 2023 state average (location-based)",
+   "map": {
+    "lat": 39.961,
+    "lon": -82.999,
+    "geonames_id": 4509177,
+    "place": "Columbus, OH",
+    "basis": "AWS names only a state or country; marker at a city in that area, for the map only"
+   },
+   "location_meaning": "A cloud region is several data centers in one metro or area; AWS does not say which building runs a request"
+  },
+  {
+   "id": "aws:us-west-1",
+   "provider": "aws",
+   "kind": "cloud_region",
+   "name": "US West (N. California)",
+   "region_code": "us-west-1",
+   "geography": "North America",
+   "country": "US",
+   "pue": [
+    {
+     "value": 1.18,
+     "status": "reported",
+     "unit": "ratio",
+     "period": "CY2025",
+     "water_type": null,
+     "definition": "total facility energy / IT equipment energy, annual average (AWS methodology PDF)",
+     "source_id": "aws-sustainability-pue-wue",
+     "original": "1.18"
+    }
+   ],
+   "wue": {
+    "value": 0.39,
+    "status": "reported",
+    "unit": "L/kWh_IT",
+    "period": "CY2025",
+    "water_type": "withdrawal",
+    "definition": "liters of water withdrawn per kWh of IT load (withdrawal, onsite)",
+    "source_id": "aws-sustainability-pue-wue",
+    "original": "0.39"
+   },
+   "pue_note": null,
+   "geography_pue": {
+    "value": 1.14,
+    "status": "reported",
+    "unit": "ratio",
+    "period": "CY2025",
+    "water_type": null,
+    "definition": "total facility energy / IT equipment energy, annual average (AWS methodology PDF)",
+    "source_id": "aws-sustainability-pue-wue",
+    "original": "1.14"
+   },
+   "grid_zone": "US-CA",
+   "kg_per_kwh": 0.17907,
+   "grid_source": "EPA eGRID 2023 state average (location-based)",
+   "map": {
+    "lat": 37.339,
+    "lon": -121.895,
+    "geonames_id": 5392171,
+    "place": "San Jose, CA",
+    "basis": "AWS names only a state or country; marker at a city in that area, for the map only (Northern California)"
+   },
+   "location_meaning": "A cloud region is several data centers in one metro or area; AWS does not say which building runs a request"
+  },
+  {
+   "id": "aws:us-west-2",
+   "provider": "aws",
+   "kind": "cloud_region",
+   "name": "US West (Oregon)",
+   "region_code": "us-west-2",
+   "geography": "North America",
+   "country": "US",
+   "pue": [
+    {
+     "value": 1.12,
+     "status": "reported",
+     "unit": "ratio",
+     "period": "CY2025",
+     "water_type": null,
+     "definition": "total facility energy / IT equipment energy, annual average (AWS methodology PDF)",
+     "source_id": "aws-sustainability-pue-wue",
+     "original": "1.12"
+    }
+   ],
+   "wue": {
+    "value": 0.12,
+    "status": "reported",
+    "unit": "L/kWh_IT",
+    "period": "CY2025",
+    "water_type": "withdrawal",
+    "definition": "liters of water withdrawn per kWh of IT load (withdrawal, onsite)",
+    "source_id": "aws-sustainability-pue-wue",
+    "original": "0.12"
+   },
+   "pue_note": null,
+   "geography_pue": {
+    "value": 1.14,
+    "status": "reported",
+    "unit": "ratio",
+    "period": "CY2025",
+    "water_type": null,
+    "definition": "total facility energy / IT equipment energy, annual average (AWS methodology PDF)",
+    "source_id": "aws-sustainability-pue-wue",
+    "original": "1.14"
+   },
+   "grid_zone": "US-OR",
+   "kg_per_kwh": 0.16555,
+   "grid_source": "EPA eGRID 2023 state average (location-based)",
+   "map": {
+    "lat": 45.523,
+    "lon": -122.676,
+    "geonames_id": 5746545,
+    "place": "Portland, OR",
+    "basis": "AWS names only a state or country; marker at a city in that area, for the map only"
+   },
+   "location_meaning": "A cloud region is several data centers in one metro or area; AWS does not say which building runs a request"
+  },
+  {
+   "id": "aws:ca-central-1",
+   "provider": "aws",
+   "kind": "cloud_region",
+   "name": "Canada (Central)",
+   "region_code": "ca-central-1",
+   "geography": "North America",
+   "country": "CA",
+   "pue": [
+    {
+     "value": 1.19,
+     "status": "reported",
+     "unit": "ratio",
+     "period": "CY2025",
+     "water_type": null,
+     "definition": "total facility energy / IT equipment energy, annual average (AWS methodology PDF)",
+     "source_id": "aws-sustainability-pue-wue",
+     "original": "1.19"
+    }
+   ],
+   "wue": {
+    "value": 0.06,
+    "status": "reported",
+    "unit": "L/kWh_IT",
+    "period": "CY2025",
+    "water_type": "withdrawal",
+    "definition": "liters of water withdrawn per kWh of IT load (withdrawal, onsite)",
+    "source_id": "aws-sustainability-pue-wue",
+    "original": "0.06"
+   },
+   "pue_note": null,
+   "geography_pue": {
+    "value": 1.14,
+    "status": "reported",
+    "unit": "ratio",
+    "period": "CY2025",
+    "water_type": null,
+    "definition": "total facility energy / IT equipment energy, annual average (AWS methodology PDF)",
+    "source_id": "aws-sustainability-pue-wue",
+    "original": "1.14"
+   },
+   "grid_zone": "CAN",
+   "kg_per_kwh": 0.19072,
+   "grid_source": "EcoLogits 0.12 electricity mix (ADEME Base Empreinte-derived), country annual average",
+   "map": {
+    "lat": 45.509,
+    "lon": -73.588,
+    "geonames_id": 6077243,
+    "place": "Montréal, CA",
+    "basis": "AWS names only a state or country; marker at a city in that area, for the map only (AWS: Canada Central)"
+   },
+   "location_meaning": "A cloud region is several data centers in one metro or area; AWS does not say which building runs a request"
+  },
+  {
+   "id": "aws:ca-west-1",
+   "provider": "aws",
+   "kind": "cloud_region",
+   "name": "Canada West (Calgary)",
+   "region_code": "ca-west-1",
+   "geography": "North America",
+   "country": "CA",
+   "pue": [
+    {
+     "value": 1.13,
+     "status": "reported",
+     "unit": "ratio",
+     "period": "CY2025",
+     "water_type": null,
+     "definition": "total facility energy / IT equipment energy, annual average (AWS methodology PDF)",
+     "source_id": "aws-sustainability-pue-wue",
+     "original": "1.13"
+    }
+   ],
+   "wue": {
+    "value": 0.04,
+    "status": "reported",
+    "unit": "L/kWh_IT",
+    "period": "CY2025",
+    "water_type": "withdrawal",
+    "definition": "liters of water withdrawn per kWh of IT load (withdrawal, onsite)",
+    "source_id": "aws-sustainability-pue-wue",
+    "original": "0.04"
+   },
+   "pue_note": null,
+   "geography_pue": {
+    "value": 1.14,
+    "status": "reported",
+    "unit": "ratio",
+    "period": "CY2025",
+    "water_type": null,
+    "definition": "total facility energy / IT equipment energy, annual average (AWS methodology PDF)",
+    "source_id": "aws-sustainability-pue-wue",
+    "original": "1.14"
+   },
+   "grid_zone": "CAN",
+   "kg_per_kwh": 0.19072,
+   "grid_source": "EcoLogits 0.12 electricity mix (ADEME Base Empreinte-derived), country annual average",
+   "map": {
+    "lat": 51.05,
+    "lon": -114.085,
+    "geonames_id": 5913490,
+    "place": "Calgary, CA",
+    "basis": "city named by AWS"
+   },
+   "location_meaning": "A cloud region is several data centers in one metro or area; AWS does not say which building runs a request"
+  },
+  {
+   "id": "aws:sa-east-1",
+   "provider": "aws",
+   "kind": "cloud_region",
+   "name": "South America (São Paulo)",
+   "region_code": "sa-east-1",
+   "geography": "Central/South America",
+   "country": "BR",
+   "pue": [],
+   "wue": null,
+   "pue_note": "AWS did not publish a PUE for this region (shown as unavailable, see geography value).",
+   "geography_pue": {
+    "value": 1.14,
+    "status": "reported",
+    "unit": "ratio",
+    "period": "CY2025",
+    "water_type": null,
+    "definition": "total facility energy / IT equipment energy, annual average (AWS methodology PDF)",
+    "source_id": "aws-sustainability-pue-wue",
+    "original": "1.14"
+   },
+   "grid_zone": "BRA",
+   "kg_per_kwh": 0.10995,
+   "grid_source": "EcoLogits 0.12 electricity mix (ADEME Base Empreinte-derived), country annual average",
+   "map": {
+    "lat": -23.547,
+    "lon": -46.636,
+    "geonames_id": 3448439,
+    "place": "São Paulo, BR",
+    "basis": "city named by AWS"
+   },
+   "location_meaning": "A cloud region is several data centers in one metro or area; AWS does not say which building runs a request"
+  },
+  {
+   "id": "aws:eu-central-1",
+   "provider": "aws",
+   "kind": "cloud_region",
+   "name": "Europe (Frankfurt)",
+   "region_code": "eu-central-1",
+   "geography": "Europe",
+   "country": "DE",
+   "pue": [
+    {
+     "value": 1.24,
+     "status": "reported",
+     "unit": "ratio",
+     "period": "CY2025",
+     "water_type": null,
+     "definition": "total facility energy / IT equipment energy, annual average (AWS methodology PDF)",
+     "source_id": "aws-sustainability-pue-wue",
+     "original": "1.24"
+    }
+   ],
+   "wue": {
+    "value": 0.17,
+    "status": "reported",
+    "unit": "L/kWh_IT",
+    "period": "CY2025",
+    "water_type": "withdrawal",
+    "definition": "liters of water withdrawn per kWh of IT load (withdrawal, onsite)",
+    "source_id": "aws-sustainability-pue-wue",
+    "original": "0.17"
+   },
+   "pue_note": null,
+   "geography_pue": {
+    "value": 1.11,
+    "status": "reported",
+    "unit": "ratio",
+    "period": "CY2025",
+    "water_type": null,
+    "definition": "total facility energy / IT equipment energy, annual average (AWS methodology PDF)",
+    "source_id": "aws-sustainability-pue-wue",
+    "original": "1.11"
+   },
+   "grid_zone": "DEU",
+   "kg_per_kwh": 0.32965,
+   "grid_source": "EcoLogits 0.12 electricity mix (ADEME Base Empreinte-derived), country annual average",
+   "map": {
+    "lat": 50.116,
+    "lon": 8.684,
+    "geonames_id": 2925533,
+    "place": "Frankfurt am Main, DE",
+    "basis": "city named by AWS"
+   },
+   "location_meaning": "A cloud region is several data centers in one metro or area; AWS does not say which building runs a request"
+  },
+  {
+   "id": "aws:eu-west-1",
+   "provider": "aws",
+   "kind": "cloud_region",
+   "name": "Europe (Ireland)",
+   "region_code": "eu-west-1",
+   "geography": "Europe",
+   "country": "IE",
+   "pue": [
+    {
+     "value": 1.1,
+     "status": "reported",
+     "unit": "ratio",
+     "period": "CY2025",
+     "water_type": null,
+     "definition": "total facility energy / IT equipment energy, annual average (AWS methodology PDF)",
+     "source_id": "aws-sustainability-pue-wue",
+     "original": "1.10"
+    }
+   ],
+   "wue": {
+    "value": 0.02,
+    "status": "reported",
+    "unit": "L/kWh_IT",
+    "period": "CY2025",
+    "water_type": "withdrawal",
+    "definition": "liters of water withdrawn per kWh of IT load (withdrawal, onsite)",
+    "source_id": "aws-sustainability-pue-wue",
+    "original": "0.02"
+   },
+   "pue_note": null,
+   "geography_pue": {
+    "value": 1.11,
+    "status": "reported",
+    "unit": "ratio",
+    "period": "CY2025",
+    "water_type": null,
+    "definition": "total facility energy / IT equipment energy, annual average (AWS methodology PDF)",
+    "source_id": "aws-sustainability-pue-wue",
+    "original": "1.11"
+   },
+   "grid_zone": "IRL",
+   "kg_per_kwh": 0.25654,
+   "grid_source": "EcoLogits 0.12 electricity mix (ADEME Base Empreinte-derived), country annual average",
+   "map": {
+    "lat": 53.333,
+    "lon": -6.249,
+    "geonames_id": 2964574,
+    "place": "Dublin, IE",
+    "basis": "AWS names only a state or country; marker at a city in that area, for the map only (Ireland)"
+   },
+   "location_meaning": "A cloud region is several data centers in one metro or area; AWS does not say which building runs a request"
+  },
+  {
+   "id": "aws:eu-west-2",
+   "provider": "aws",
+   "kind": "cloud_region",
+   "name": "Europe (London)",
+   "region_code": "eu-west-2",
+   "geography": "Europe",
+   "country": "GB",
+   "pue": [
+    {
+     "value": 1.23,
+     "status": "reported",
+     "unit": "ratio",
+     "period": "CY2025",
+     "water_type": null,
+     "definition": "total facility energy / IT equipment energy, annual average (AWS methodology PDF)",
+     "source_id": "aws-sustainability-pue-wue",
+     "original": "1.23"
+    }
+   ],
+   "wue": {
+    "value": 0.14,
+    "status": "reported",
+    "unit": "L/kWh_IT",
+    "period": "CY2025",
+    "water_type": "withdrawal",
+    "definition": "liters of water withdrawn per kWh of IT load (withdrawal, onsite)",
+    "source_id": "aws-sustainability-pue-wue",
+    "original": "0.14"
+   },
+   "pue_note": null,
+   "geography_pue": {
+    "value": 1.11,
+    "status": "reported",
+    "unit": "ratio",
+    "period": "CY2025",
+    "water_type": null,
+    "definition": "total facility energy / IT equipment energy, annual average (AWS methodology PDF)",
+    "source_id": "aws-sustainability-pue-wue",
+    "original": "1.11"
+   },
+   "grid_zone": "GBR",
+   "kg_per_kwh": 0.21741,
+   "grid_source": "EcoLogits 0.12 electricity mix (ADEME Base Empreinte-derived), country annual average",
+   "map": {
+    "lat": 51.509,
+    "lon": -0.126,
+    "geonames_id": 2643743,
+    "place": "London, GB",
+    "basis": "city named by AWS"
+   },
+   "location_meaning": "A cloud region is several data centers in one metro or area; AWS does not say which building runs a request"
+  },
+  {
+   "id": "aws:eu-west-3",
+   "provider": "aws",
+   "kind": "cloud_region",
+   "name": "Europe (Paris)",
+   "region_code": "eu-west-3",
+   "geography": "Europe",
+   "country": "FR",
+   "pue": [],
+   "wue": null,
+   "pue_note": "AWS did not publish a PUE for this region (shown as unavailable, see geography value).",
+   "geography_pue": {
+    "value": 1.11,
+    "status": "reported",
+    "unit": "ratio",
+    "period": "CY2025",
+    "water_type": null,
+    "definition": "total facility energy / IT equipment energy, annual average (AWS methodology PDF)",
+    "source_id": "aws-sustainability-pue-wue",
+    "original": "1.11"
+   },
+   "grid_zone": "FRA",
+   "kg_per_kwh": 0.04144,
+   "grid_source": "EcoLogits 0.12 electricity mix (ADEME Base Empreinte-derived), country annual average",
+   "map": {
+    "lat": 48.853,
+    "lon": 2.349,
+    "geonames_id": 2988507,
+    "place": "Paris, FR",
+    "basis": "city named by AWS"
+   },
+   "location_meaning": "A cloud region is several data centers in one metro or area; AWS does not say which building runs a request"
+  },
+  {
+   "id": "aws:eu-north-1",
+   "provider": "aws",
+   "kind": "cloud_region",
+   "name": "Europe (Stockholm)",
+   "region_code": "eu-north-1",
+   "geography": "Europe",
+   "country": "SE",
+   "pue": [],
+   "wue": null,
+   "pue_note": "AWS did not publish a PUE for this region (shown as unavailable, see geography value).",
+   "geography_pue": {
+    "value": 1.11,
+    "status": "reported",
+    "unit": "ratio",
+    "period": "CY2025",
+    "water_type": null,
+    "definition": "total facility energy / IT equipment energy, annual average (AWS methodology PDF)",
+    "source_id": "aws-sustainability-pue-wue",
+    "original": "1.11"
+   },
+   "grid_zone": "SWE",
+   "kg_per_kwh": 0.03526,
+   "grid_source": "EcoLogits 0.12 electricity mix (ADEME Base Empreinte-derived), country annual average",
+   "map": {
+    "lat": 59.329,
+    "lon": 18.069,
+    "geonames_id": 2673730,
+    "place": "Stockholm, SE",
+    "basis": "city named by AWS"
+   },
+   "location_meaning": "A cloud region is several data centers in one metro or area; AWS does not say which building runs a request"
+  },
+  {
+   "id": "aws:af-south-1",
+   "provider": "aws",
+   "kind": "cloud_region",
+   "name": "Africa (Cape Town)",
+   "region_code": "af-south-1",
+   "geography": "Africa",
+   "country": "ZA",
+   "pue": [
+    {
+     "value": 1.19,
+     "status": "reported",
+     "unit": "ratio",
+     "period": "CY2025",
+     "water_type": null,
+     "definition": "total facility energy / IT equipment energy, annual average (AWS methodology PDF)",
+     "source_id": "aws-sustainability-pue-wue",
+     "original": "1.19"
+    }
+   ],
+   "wue": {
+    "value": null,
+    "status": "not_applicable",
+    "unit": "L/kWh_IT",
+    "period": "CY2025",
+    "water_type": "withdrawal",
+    "definition": "liters of water withdrawn per kWh of IT load (withdrawal, onsite)",
+    "source_id": "aws-sustainability-pue-wue",
+    "original": "N/A"
+   },
+   "pue_note": null,
+   "geography_pue": {
+    "value": 1.19,
+    "status": "reported",
+    "unit": "ratio",
+    "period": "CY2025",
+    "water_type": null,
+    "definition": "total facility energy / IT equipment energy, annual average (AWS methodology PDF)",
+    "source_id": "aws-sustainability-pue-wue",
+    "original": "1.19"
+   },
+   "grid_zone": "ZAF",
+   "kg_per_kwh": 0.69929,
+   "grid_source": "EcoLogits 0.12 electricity mix (ADEME Base Empreinte-derived), country annual average",
+   "map": {
+    "lat": -33.926,
+    "lon": 18.423,
+    "geonames_id": 3369157,
+    "place": "Cape Town, ZA",
+    "basis": "city named by AWS"
+   },
+   "location_meaning": "A cloud region is several data centers in one metro or area; AWS does not say which building runs a request"
+  },
+  {
+   "id": "aws:ap-south-1",
+   "provider": "aws",
+   "kind": "cloud_region",
+   "name": "Asia Pacific (Mumbai)",
+   "region_code": "ap-south-1",
+   "geography": "Asia Pacific",
+   "country": "IN",
+   "pue": [
+    {
+     "value": 1.4,
+     "status": "reported",
+     "unit": "ratio",
+     "period": "CY2025",
+     "water_type": null,
+     "definition": "total facility energy / IT equipment energy, annual average (AWS methodology PDF)",
+     "source_id": "aws-sustainability-pue-wue",
+     "original": "1.40"
+    }
+   ],
+   "wue": {
+    "value": null,
+    "status": "not_applicable",
+    "unit": "L/kWh_IT",
+    "period": "CY2025",
+    "water_type": "withdrawal",
+    "definition": "liters of water withdrawn per kWh of IT load (withdrawal, onsite)",
+    "source_id": "aws-sustainability-pue-wue",
+    "original": "N/A"
+   },
+   "pue_note": null,
+   "geography_pue": {
+    "value": 1.25,
+    "status": "reported",
+    "unit": "ratio",
+    "period": "CY2025",
+    "water_type": null,
+    "definition": "total facility energy / IT equipment energy, annual average (AWS methodology PDF)",
+    "source_id": "aws-sustainability-pue-wue",
+    "original": "1.25"
+   },
+   "grid_zone": "IND",
+   "kg_per_kwh": 0.67013,
+   "grid_source": "EcoLogits 0.12 electricity mix (ADEME Base Empreinte-derived), country annual average",
+   "map": {
+    "lat": 19.073,
+    "lon": 72.883,
+    "geonames_id": 1275339,
+    "place": "Mumbai, IN",
+    "basis": "city named by AWS"
+   },
+   "location_meaning": "A cloud region is several data centers in one metro or area; AWS does not say which building runs a request"
+  },
+  {
+   "id": "aws:ap-south-2",
+   "provider": "aws",
+   "kind": "cloud_region",
+   "name": "Asia Pacific (Hyderabad)",
+   "region_code": "ap-south-2",
+   "geography": "Asia Pacific",
+   "country": "IN",
+   "pue": [
+    {
+     "value": 1.43,
+     "status": "reported",
+     "unit": "ratio",
+     "period": "CY2025",
+     "water_type": null,
+     "definition": "total facility energy / IT equipment energy, annual average (AWS methodology PDF)",
+     "source_id": "aws-sustainability-pue-wue",
+     "original": "1.43"
+    }
+   ],
+   "wue": {
+    "value": null,
+    "status": "not_applicable",
+    "unit": "L/kWh_IT",
+    "period": "CY2025",
+    "water_type": "withdrawal",
+    "definition": "liters of water withdrawn per kWh of IT load (withdrawal, onsite)",
+    "source_id": "aws-sustainability-pue-wue",
+    "original": "N/A"
+   },
+   "pue_note": null,
+   "geography_pue": {
+    "value": 1.25,
+    "status": "reported",
+    "unit": "ratio",
+    "period": "CY2025",
+    "water_type": null,
+    "definition": "total facility energy / IT equipment energy, annual average (AWS methodology PDF)",
+    "source_id": "aws-sustainability-pue-wue",
+    "original": "1.25"
+   },
+   "grid_zone": "IND",
+   "kg_per_kwh": 0.67013,
+   "grid_source": "EcoLogits 0.12 electricity mix (ADEME Base Empreinte-derived), country annual average",
+   "map": {
+    "lat": 17.384,
+    "lon": 78.456,
+    "geonames_id": 1269843,
+    "place": "Hyderabad, IN",
+    "basis": "city named by AWS"
+   },
+   "location_meaning": "A cloud region is several data centers in one metro or area; AWS does not say which building runs a request"
+  },
+  {
+   "id": "aws:ap-southeast-1",
+   "provider": "aws",
+   "kind": "cloud_region",
+   "name": "Asia Pacific (Singapore)",
+   "region_code": "ap-southeast-1",
+   "geography": "Asia Pacific",
+   "country": "SG",
+   "pue": [
+    {
+     "value": 1.3,
+     "status": "reported",
+     "unit": "ratio",
+     "period": "CY2025",
+     "water_type": null,
+     "definition": "total facility energy / IT equipment energy, annual average (AWS methodology PDF)",
+     "source_id": "aws-sustainability-pue-wue",
+     "original": "1.30"
+    }
+   ],
+   "wue": {
+    "value": 1.57,
+    "status": "reported",
+    "unit": "L/kWh_IT",
+    "period": "CY2025",
+    "water_type": "withdrawal",
+    "definition": "liters of water withdrawn per kWh of IT load (withdrawal, onsite)",
+    "source_id": "aws-sustainability-pue-wue",
+    "original": "1.57"
+   },
+   "pue_note": null,
+   "geography_pue": {
+    "value": 1.25,
+    "status": "reported",
+    "unit": "ratio",
+    "period": "CY2025",
+    "water_type": null,
+    "definition": "total facility energy / IT equipment energy, annual average (AWS methodology PDF)",
+    "source_id": "aws-sustainability-pue-wue",
+    "original": "1.25"
+   },
+   "grid_zone": "SGP",
+   "kg_per_kwh": 0.49709,
+   "grid_source": "EcoLogits 0.12 electricity mix (ADEME Base Empreinte-derived), country annual average",
+   "map": {
+    "lat": 1.29,
+    "lon": 103.85,
+    "geonames_id": 1880252,
+    "place": "Singapore, SG",
+    "basis": "city named by AWS"
+   },
+   "location_meaning": "A cloud region is several data centers in one metro or area; AWS does not say which building runs a request"
+  },
+  {
+   "id": "aws:ap-southeast-2",
+   "provider": "aws",
+   "kind": "cloud_region",
+   "name": "Asia Pacific (Sydney)",
+   "region_code": "ap-southeast-2",
+   "geography": "Asia Pacific",
+   "country": "AU",
+   "pue": [
+    {
+     "value": 1.14,
+     "status": "reported",
+     "unit": "ratio",
+     "period": "CY2025",
+     "water_type": null,
+     "definition": "total facility energy / IT equipment energy, annual average (AWS methodology PDF)",
+     "source_id": "aws-sustainability-pue-wue",
+     "original": "1.14"
+    }
+   ],
+   "wue": {
+    "value": 0.1,
+    "status": "reported",
+    "unit": "L/kWh_IT",
+    "period": "CY2025",
+    "water_type": "withdrawal",
+    "definition": "liters of water withdrawn per kWh of IT load (withdrawal, onsite)",
+    "source_id": "aws-sustainability-pue-wue",
+    "original": "0.10"
+   },
+   "pue_note": null,
+   "geography_pue": {
+    "value": 1.25,
+    "status": "reported",
+    "unit": "ratio",
+    "period": "CY2025",
+    "water_type": null,
+    "definition": "total facility energy / IT equipment energy, annual average (AWS methodology PDF)",
+    "source_id": "aws-sustainability-pue-wue",
+    "original": "1.25"
+   },
+   "grid_zone": "AUS",
+   "kg_per_kwh": 0.52518,
+   "grid_source": "EcoLogits 0.12 electricity mix (ADEME Base Empreinte-derived), country annual average",
+   "map": {
+    "lat": -33.868,
+    "lon": 151.207,
+    "geonames_id": 2147714,
+    "place": "Sydney, AU",
+    "basis": "city named by AWS"
+   },
+   "location_meaning": "A cloud region is several data centers in one metro or area; AWS does not say which building runs a request"
+  },
+  {
+   "id": "aws:ap-southeast-3",
+   "provider": "aws",
+   "kind": "cloud_region",
+   "name": "Asia Pacific (Jakarta)",
+   "region_code": "ap-southeast-3",
+   "geography": "Asia Pacific",
+   "country": "ID",
+   "pue": [
+    {
+     "value": 1.29,
+     "status": "reported",
+     "unit": "ratio",
+     "period": "CY2025",
+     "water_type": null,
+     "definition": "total facility energy / IT equipment energy, annual average (AWS methodology PDF)",
+     "source_id": "aws-sustainability-pue-wue",
+     "original": "1.29"
+    }
+   ],
+   "wue": {
+    "value": 2.85,
+    "status": "reported",
+    "unit": "L/kWh_IT",
+    "period": "CY2025",
+    "water_type": "withdrawal",
+    "definition": "liters of water withdrawn per kWh of IT load (withdrawal, onsite)",
+    "source_id": "aws-sustainability-pue-wue",
+    "original": "2.85"
+   },
+   "pue_note": null,
+   "geography_pue": {
+    "value": 1.25,
+    "status": "reported",
+    "unit": "ratio",
+    "period": "CY2025",
+    "water_type": null,
+    "definition": "total facility energy / IT equipment energy, annual average (AWS methodology PDF)",
+    "source_id": "aws-sustainability-pue-wue",
+    "original": "1.25"
+   },
+   "grid_zone": "IDN",
+   "kg_per_kwh": 0.68025,
+   "grid_source": "EcoLogits 0.12 electricity mix (ADEME Base Empreinte-derived), country annual average",
+   "map": {
+    "lat": -6.215,
+    "lon": 106.845,
+    "geonames_id": 1642911,
+    "place": "Jakarta, ID",
+    "basis": "city named by AWS"
+   },
+   "location_meaning": "A cloud region is several data centers in one metro or area; AWS does not say which building runs a request"
+  },
+  {
+   "id": "aws:ap-southeast-4",
+   "provider": "aws",
+   "kind": "cloud_region",
+   "name": "Asia Pacific (Melbourne)",
+   "region_code": "ap-southeast-4",
+   "geography": "Asia Pacific",
+   "country": "AU",
+   "pue": [
+    {
+     "value": 1.07,
+     "status": "reported",
+     "unit": "ratio",
+     "period": "CY2025",
+     "water_type": null,
+     "definition": "total facility energy / IT equipment energy, annual average (AWS methodology PDF)",
+     "source_id": "aws-sustainability-pue-wue",
+     "original": "1.07"
+    }
+   ],
+   "wue": {
+    "value": 0.06,
+    "status": "reported",
+    "unit": "L/kWh_IT",
+    "period": "CY2025",
+    "water_type": "withdrawal",
+    "definition": "liters of water withdrawn per kWh of IT load (withdrawal, onsite)",
+    "source_id": "aws-sustainability-pue-wue",
+    "original": "0.06"
+   },
+   "pue_note": null,
+   "geography_pue": {
+    "value": 1.25,
+    "status": "reported",
+    "unit": "ratio",
+    "period": "CY2025",
+    "water_type": null,
+    "definition": "total facility energy / IT equipment energy, annual average (AWS methodology PDF)",
+    "source_id": "aws-sustainability-pue-wue",
+    "original": "1.25"
+   },
+   "grid_zone": "AUS",
+   "kg_per_kwh": 0.52518,
+   "grid_source": "EcoLogits 0.12 electricity mix (ADEME Base Empreinte-derived), country annual average",
+   "map": {
+    "lat": -37.814,
+    "lon": 144.963,
+    "geonames_id": 2158177,
+    "place": "Melbourne, AU",
+    "basis": "city named by AWS"
+   },
+   "location_meaning": "A cloud region is several data centers in one metro or area; AWS does not say which building runs a request"
+  },
+  {
+   "id": "aws:ap-southeast-7",
+   "provider": "aws",
+   "kind": "cloud_region",
+   "name": "Asia Pacific (Thailand)",
+   "region_code": "ap-southeast-7",
+   "geography": "Asia Pacific",
+   "country": "TH",
+   "pue": [
+    {
+     "value": 1.38,
+     "status": "reported",
+     "unit": "ratio",
+     "period": "CY2025",
+     "water_type": null,
+     "definition": "total facility energy / IT equipment energy, annual average (AWS methodology PDF)",
+     "source_id": "aws-sustainability-pue-wue",
+     "original": "1.38"
+    }
+   ],
+   "wue": {
+    "value": null,
+    "status": "not_applicable",
+    "unit": "L/kWh_IT",
+    "period": "CY2025",
+    "water_type": "withdrawal",
+    "definition": "liters of water withdrawn per kWh of IT load (withdrawal, onsite)",
+    "source_id": "aws-sustainability-pue-wue",
+    "original": "N/A"
+   },
+   "pue_note": null,
+   "geography_pue": {
+    "value": 1.25,
+    "status": "reported",
+    "unit": "ratio",
+    "period": "CY2025",
+    "water_type": null,
+    "definition": "total facility energy / IT equipment energy, annual average (AWS methodology PDF)",
+    "source_id": "aws-sustainability-pue-wue",
+    "original": "1.25"
+   },
+   "grid_zone": "THA",
+   "kg_per_kwh": 0.54574,
+   "grid_source": "EcoLogits 0.12 electricity mix (ADEME Base Empreinte-derived), country annual average",
+   "map": {
+    "lat": 13.754,
+    "lon": 100.501,
+    "geonames_id": 1609350,
+    "place": "Bangkok, TH",
+    "basis": "AWS names only a state or country; marker at a city in that area, for the map only (Thailand)"
+   },
+   "location_meaning": "A cloud region is several data centers in one metro or area; AWS does not say which building runs a request"
+  },
+  {
+   "id": "aws:ap-northeast-1",
+   "provider": "aws",
+   "kind": "cloud_region",
+   "name": "Asia Pacific (Tokyo)",
+   "region_code": "ap-northeast-1",
+   "geography": "Asia Pacific",
+   "country": "JP",
+   "pue": [
+    {
+     "value": 1.25,
+     "status": "reported",
+     "unit": "ratio",
+     "period": "CY2025",
+     "water_type": null,
+     "definition": "total facility energy / IT equipment energy, annual average (AWS methodology PDF)",
+     "source_id": "aws-sustainability-pue-wue",
+     "original": "1.25"
+    }
+   ],
+   "wue": {
+    "value": 1.22,
+    "status": "reported",
+    "unit": "L/kWh_IT",
+    "period": "CY2025",
+    "water_type": "withdrawal",
+    "definition": "liters of water withdrawn per kWh of IT load (withdrawal, onsite)",
+    "source_id": "aws-sustainability-pue-wue",
+    "original": "1.22"
+   },
+   "pue_note": null,
+   "geography_pue": {
+    "value": 1.25,
+    "status": "reported",
+    "unit": "ratio",
+    "period": "CY2025",
+    "water_type": null,
+    "definition": "total facility energy / IT equipment energy, annual average (AWS methodology PDF)",
+    "source_id": "aws-sustainability-pue-wue",
+    "original": "1.25"
+   },
+   "grid_zone": "JPN",
+   "kg_per_kwh": 0.47726,
+   "grid_source": "EcoLogits 0.12 electricity mix (ADEME Base Empreinte-derived), country annual average",
+   "map": {
+    "lat": 35.69,
+    "lon": 139.692,
+    "geonames_id": 1850147,
+    "place": "Tokyo, JP",
+    "basis": "city named by AWS"
+   },
+   "location_meaning": "A cloud region is several data centers in one metro or area; AWS does not say which building runs a request"
+  },
+  {
+   "id": "aws:ap-northeast-2",
+   "provider": "aws",
+   "kind": "cloud_region",
+   "name": "Asia Pacific (Seoul)",
+   "region_code": "ap-northeast-2",
+   "geography": "Asia Pacific",
+   "country": "KR",
+   "pue": [],
+   "wue": null,
+   "pue_note": "AWS did not publish a PUE for this region (shown as unavailable, see geography value).",
+   "geography_pue": {
+    "value": 1.25,
+    "status": "reported",
+    "unit": "ratio",
+    "period": "CY2025",
+    "water_type": null,
+    "definition": "total facility energy / IT equipment energy, annual average (AWS methodology PDF)",
+    "source_id": "aws-sustainability-pue-wue",
+    "original": "1.25"
+   },
+   "grid_zone": "KOR",
+   "kg_per_kwh": 0.41706,
+   "grid_source": "EcoLogits 0.12 electricity mix (ADEME Base Empreinte-derived), country annual average",
+   "map": {
+    "lat": 37.566,
+    "lon": 126.978,
+    "geonames_id": 1835848,
+    "place": "Seoul, KR",
+    "basis": "city named by AWS"
+   },
+   "location_meaning": "A cloud region is several data centers in one metro or area; AWS does not say which building runs a request"
+  },
+  {
+   "id": "aws:ap-northeast-3",
+   "provider": "aws",
+   "kind": "cloud_region",
+   "name": "Asia Pacific (Osaka)",
+   "region_code": "ap-northeast-3",
+   "geography": "Asia Pacific",
+   "country": "JP",
+   "pue": [
+    {
+     "value": 1.46,
+     "status": "reported",
+     "unit": "ratio",
+     "period": "CY2025",
+     "water_type": null,
+     "definition": "total facility energy / IT equipment energy, annual average (AWS methodology PDF)",
+     "source_id": "aws-sustainability-pue-wue",
+     "original": "1.46"
+    }
+   ],
+   "wue": {
+    "value": null,
+    "status": "not_applicable",
+    "unit": "L/kWh_IT",
+    "period": "CY2025",
+    "water_type": "withdrawal",
+    "definition": "liters of water withdrawn per kWh of IT load (withdrawal, onsite)",
+    "source_id": "aws-sustainability-pue-wue",
+    "original": "N/A"
+   },
+   "pue_note": null,
+   "geography_pue": {
+    "value": 1.25,
+    "status": "reported",
+    "unit": "ratio",
+    "period": "CY2025",
+    "water_type": null,
+    "definition": "total facility energy / IT equipment energy, annual average (AWS methodology PDF)",
+    "source_id": "aws-sustainability-pue-wue",
+    "original": "1.25"
+   },
+   "grid_zone": "JPN",
+   "kg_per_kwh": 0.47726,
+   "grid_source": "EcoLogits 0.12 electricity mix (ADEME Base Empreinte-derived), country annual average",
+   "map": {
+    "lat": 34.694,
+    "lon": 135.501,
+    "geonames_id": 1853909,
+    "place": "Osaka, JP",
+    "basis": "city named by AWS"
+   },
+   "location_meaning": "A cloud region is several data centers in one metro or area; AWS does not say which building runs a request"
+  },
+  {
+   "id": "aws:cn-northwest-1",
+   "provider": "aws",
+   "kind": "cloud_region",
+   "name": "China (Ningxia)",
+   "region_code": "cn-northwest-1",
+   "geography": "Asia Pacific",
+   "country": "CN",
+   "pue": [
+    {
+     "value": 1.25,
+     "status": "reported",
+     "unit": "ratio",
+     "period": "CY2025",
+     "water_type": null,
+     "definition": "total facility energy / IT equipment energy, annual average (AWS methodology PDF)",
+     "source_id": "aws-sustainability-pue-wue",
+     "original": "1.25"
+    }
+   ],
+   "wue": {
+    "value": null,
+    "status": "not_applicable",
+    "unit": "L/kWh_IT",
+    "period": "CY2025",
+    "water_type": "withdrawal",
+    "definition": "liters of water withdrawn per kWh of IT load (withdrawal, onsite)",
+    "source_id": "aws-sustainability-pue-wue",
+    "original": "N/A"
+   },
+   "pue_note": null,
+   "geography_pue": {
+    "value": 1.25,
+    "status": "reported",
+    "unit": "ratio",
+    "period": "CY2025",
+    "water_type": null,
+    "definition": "total facility energy / IT equipment energy, annual average (AWS methodology PDF)",
+    "source_id": "aws-sustainability-pue-wue",
+    "original": "1.25"
+   },
+   "grid_zone": "CHN",
+   "kg_per_kwh": 0.52534,
+   "grid_source": "EcoLogits 0.12 electricity mix (ADEME Base Empreinte-derived), country annual average",
+   "map": {
+    "lat": 38.468,
+    "lon": 106.273,
+    "geonames_id": 1786657,
+    "place": "Yinchuan, CN",
+    "basis": "AWS names only a state or country; marker at a city in that area, for the map only (Ningxia)"
+   },
+   "location_meaning": "A cloud region is several data centers in one metro or area; AWS does not say which building runs a request"
+  },
+  {
+   "id": "microsoft:americas",
+   "provider": "microsoft",
+   "kind": "geography",
+   "name": "Americas",
+   "pue": [
+    {
+     "value": 1.16,
+     "status": "reported",
+     "unit": "ratio",
+     "period": "FY25",
+     "water_type": null,
+     "definition": "total facility energy / IT equipment energy, fiscal-year average",
+     "source_id": "microsoft-datacenters-efficiency",
+     "original": "1.16"
+    }
+   ],
+   "wue": {
+    "value": 0.34,
+    "status": "reported",
+    "unit": "L/kWh_IT",
+    "period": "FY25",
+    "water_type": "onsite_cooling_humidification",
+    "definition": "liters of water for humidification and cooling per kWh of IT load (onsite)",
+    "source_id": "microsoft-datacenters-efficiency",
+    "original": "0.34"
+   },
+   "map": null,
+   "location_meaning": "Microsoft publishes efficiency by geography only, not by region or campus"
+  },
+  {
+   "id": "microsoft:emea",
+   "provider": "microsoft",
+   "kind": "geography",
+   "name": "EMEA",
+   "pue": [
+    {
+     "value": 1.16,
+     "status": "reported",
+     "unit": "ratio",
+     "period": "FY25",
+     "water_type": null,
+     "definition": "total facility energy / IT equipment energy, fiscal-year average",
+     "source_id": "microsoft-datacenters-efficiency",
+     "original": "1.16"
+    }
+   ],
+   "wue": {
+    "value": 0.03,
+    "status": "reported",
+    "unit": "L/kWh_IT",
+    "period": "FY25",
+    "water_type": "onsite_cooling_humidification",
+    "definition": "liters of water for humidification and cooling per kWh of IT load (onsite)",
+    "source_id": "microsoft-datacenters-efficiency",
+    "original": "0.03"
+   },
+   "map": null,
+   "location_meaning": "Microsoft publishes efficiency by geography only, not by region or campus"
+  },
+  {
+   "id": "microsoft:asia-pacific",
+   "provider": "microsoft",
+   "kind": "geography",
+   "name": "Asia Pacific",
+   "pue": [
+    {
+     "value": 1.28,
+     "status": "reported",
+     "unit": "ratio",
+     "period": "FY25",
+     "water_type": null,
+     "definition": "total facility energy / IT equipment energy, fiscal-year average",
+     "source_id": "microsoft-datacenters-efficiency",
+     "original": "1.28"
+    }
+   ],
+   "wue": {
+    "value": 0.25,
+    "status": "reported",
+    "unit": "L/kWh_IT",
+    "period": "FY25",
+    "water_type": "onsite_cooling_humidification",
+    "definition": "liters of water for humidification and cooling per kWh of IT load (onsite)",
+    "source_id": "microsoft-datacenters-efficiency",
+    "original": "0.25"
+   },
+   "map": null,
+   "location_meaning": "Microsoft publishes efficiency by geography only, not by region or campus"
+  },
+  {
+   "id": "microsoft:global",
+   "provider": "microsoft",
+   "kind": "geography",
+   "name": "Global",
+   "pue": [
+    {
+     "value": 1.17,
+     "status": "reported",
+     "unit": "ratio",
+     "period": "FY25",
+     "water_type": null,
+     "definition": "total facility energy / IT equipment energy, fiscal-year average",
+     "source_id": "microsoft-datacenters-efficiency",
+     "original": "1.17"
+    }
+   ],
+   "wue": {
+    "value": 0.27,
+    "status": "reported",
+    "unit": "L/kWh_IT",
+    "period": "FY25",
+    "water_type": "onsite_cooling_humidification",
+    "definition": "liters of water for humidification and cooling per kWh of IT load (onsite)",
+    "source_id": "microsoft-datacenters-efficiency",
+    "original": "0.27"
+   },
+   "map": null,
+   "location_meaning": "Microsoft publishes efficiency by geography only, not by region or campus"
+  }
+ ],
+ "processing": [
+  {
+   "service": "ChatGPT, Claude and Gemini apps (consumer and team web/mobile apps)",
+   "provider": "various",
+   "option": "default",
+   "level": 5,
+   "scope": "not disclosed",
+   "evidence_after_request": null,
+   "url": null,
+   "summary": "The apps do not say where a conversation is processed. The browser meter shows Level 5 and a carbon range."
+  },
+  {
+   "service": "DukeGPT",
+   "provider": "Duke OIT",
+   "option": "default",
+   "level": 5,
+   "scope": "Duke on-premises servers or cloud (per model, not published)",
+   "evidence_after_request": null,
+   "url": "https://oit.duke.edu/service/dukegpt/",
+   "summary": "Duke states it combines on-premises open-source models with cloud models, but not which model runs where. Duke OIT could raise this to Level 2 or 1 (see pilot proposal)."
+  },
+  {
+   "service": "Amazon Bedrock",
+   "provider": "aws",
+   "option": "In-Region inference (call a model ID in one Region)",
+   "level": 2,
+   "scope": "the AWS Region you call",
+   "evidence_after_request": "the Region in the request; CloudTrail records it",
+   "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html",
+   "summary": "Without a cross-Region inference profile the request is served in the Region you call. A Region contains several data centers; AWS does not say which building."
+  },
+  {
+   "service": "Amazon Bedrock",
+   "provider": "aws",
+   "option": "Geographic cross-Region inference profile (US, EU, APAC ...)",
+   "level": 3,
+   "scope": "the Regions listed in the profile, within one geography",
+   "evidence_after_request": "CloudTrail additionalEventData.inferenceRegion gives the Region (Level 2 after the fact)",
+   "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html",
+   "summary": "Bedrock picks a commercial Region within the profile's geography. CloudTrail in the source Region logs which Region processed each request."
+  },
+  {
+   "service": "Amazon Bedrock",
+   "provider": "aws",
+   "option": "Global cross-Region inference profile",
+   "level": 4,
+   "scope": "any supported AWS commercial Region worldwide",
+   "evidence_after_request": "CloudTrail additionalEventData.inferenceRegion gives the Region (Level 2 after the fact)",
+   "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html",
+   "summary": "Bedrock may route to any supported commercial Region (AWS lists about 10% lower price). CloudTrail still records the processing Region."
+  },
+  {
+   "service": "Azure OpenAI / Microsoft Foundry models",
+   "provider": "microsoft",
+   "option": "Standard or Regional Provisioned deployment",
+   "level": 3,
+   "scope": "the customer-specified Azure geography",
+   "evidence_after_request": null,
+   "url": "https://learn.microsoft.com/azure/foundry/foundry-models/concepts/deployment-types",
+   "summary": "Prompts and responses are processed within the chosen Azure geography and may move between Regions in that geography for operational reasons."
+  },
+  {
+   "service": "Azure OpenAI / Microsoft Foundry models",
+   "provider": "microsoft",
+   "option": "Data Zone deployment (US, EU, APAC)",
+   "level": 3,
+   "scope": "the Microsoft-defined data zone",
+   "evidence_after_request": null,
+   "url": "https://learn.microsoft.com/azure/foundry/foundry-models/concepts/deployment-types",
+   "summary": "Processing stays inside the US, EU or Asia Pacific data zone."
+  },
+  {
+   "service": "Azure OpenAI / Microsoft Foundry models",
+   "provider": "microsoft",
+   "option": "Global deployment",
+   "level": 4,
+   "scope": "any Azure region",
+   "evidence_after_request": null,
+   "url": "https://learn.microsoft.com/azure/foundry/foundry-models/concepts/deployment-types",
+   "summary": "Requests may be processed in any Azure region. Data stored at rest stays in the designated Azure geography."
+  },
+  {
+   "service": "Google Vertex AI (Gemini and partner models)",
+   "provider": "google",
+   "option": "Regional or multi-region (US, EU) endpoint",
+   "level": 3,
+   "scope": "the region's jurisdiction or the multi-region",
+   "evidence_after_request": null,
+   "url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/data-residency",
+   "summary": "ML processing stays within the jurisdiction tied to the regional endpoint, or within the US or EU for multi-region endpoints (the EU endpoint excludes the UK and Switzerland)."
+  },
+  {
+   "service": "Google Vertex AI (Gemini and partner models)",
+   "provider": "google",
+   "option": "Global endpoint",
+   "level": 4,
+   "scope": "anywhere Google serves the model",
+   "evidence_after_request": null,
+   "url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/data-residency",
+   "summary": "Global endpoints may process data anywhere, with no regional isolation or residency guarantee."
+  },
+  {
+   "service": "OpenAI API",
+   "provider": "openai",
+   "option": "Default project (no data residency)",
+   "level": 5,
+   "scope": "not disclosed",
+   "evidence_after_request": null,
+   "url": "https://developers.openai.com/api/docs/guides/data-residency",
+   "summary": "Without a data residency project, OpenAI does not state where inference runs."
+  },
+  {
+   "service": "OpenAI API",
+   "provider": "openai",
+   "option": "Data residency project with regional processing (us, eu, au, jp, in, ae)",
+   "level": 3,
+   "scope": "the chosen country or region",
+   "evidence_after_request": null,
+   "url": "https://developers.openai.com/api/docs/guides/data-residency",
+   "summary": "In regions that support regional processing, inference for customer content runs in that region. Support varies by model and endpoint."
+  },
+  {
+   "service": "OpenAI API",
+   "provider": "openai",
+   "option": "Data residency project, storage-only region (ca, sg, kr, gb)",
+   "level": 5,
+   "scope": "storage in region; processing location not disclosed",
+   "evidence_after_request": null,
+   "url": "https://developers.openai.com/api/docs/guides/data-residency",
+   "summary": "Regional storage does not imply regional processing: OpenAI may process content outside the region."
+  },
+  {
+   "service": "Anthropic Claude API",
+   "provider": "anthropic",
+   "option": "inference_geo = \"global\" (default)",
+   "level": 5,
+   "scope": "any available geography (not listed)",
+   "evidence_after_request": "the response's usage.inference_geo echoes \"global\"",
+   "url": "https://platform.claude.com/docs/en/manage-claude/data-residency",
+   "summary": "Inference may run in any available geography."
+  },
+  {
+   "service": "Anthropic Claude API",
+   "provider": "anthropic",
+   "option": "inference_geo = \"us\"",
+   "level": 3,
+   "scope": "US-based infrastructure",
+   "evidence_after_request": "the response's usage.inference_geo reports \"us\"",
+   "url": "https://platform.claude.com/docs/en/manage-claude/data-residency",
+   "summary": "Inference runs only in US-based infrastructure (Claude 4.6 or later; priced at 1.1x). Not applicable on Bedrock, Vertex or Foundry, which follow those platforms' own rules."
+  }
+ ],
+ "rules": [
+  "A map point marks the town or area a provider names, never a building.",
+  "Where a request ran is decided only by what the provider documents or logs (processing table), never by the user's location, IP address, DNS, latency or traceroute.",
+  "Missing or not-applicable PUE/WUE is shown as unavailable, never zero."
+ ]
+}
