@@ -1,0 +1,34 @@
+name: probe free grid data sources
+on:
+  push:
+    branches: [data-probe]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch samples
+        run: |
+          mkdir -p probe
+          set +e
+          curl -sS -m 60 https://api.carbonintensity.org.uk/intensity -o probe/neso_intensity.json; echo "neso $?"
+          curl -sS -m 60 https://api.carbonintensity.org.uk/regional -o probe/neso_regional.json; echo "neso_reg $?"
+          curl -sS -m 60 https://api.carbonintensity.org.uk/generation -o probe/neso_generation.json; echo "neso_gen $?"
+          for f in 2026_Jul_Dec 2026_Jan_Jun; do
+            curl -sS -m 600 -L "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_${f}.csv" -o /tmp/eia_${f}.csv; echo "eia $f $? $(wc -c < /tmp/eia_${f}.csv)"
+            head -c 3000 /tmp/eia_${f}.csv > probe/eia_${f}_head.csv
+            (head -1 /tmp/eia_${f}.csv; grep -E '^"?(DUK|CPLE|PJM|CISO|ERCO)"?,' /tmp/eia_${f}.csv | tail -400) > probe/eia_${f}_sample.csv
+          done
+          curl -sS -m 300 -L https://files.ember-energy.org/public-downloads/generation/outputs/release_generation_yearly_global.csv -o /tmp/ember.csv; echo "ember $? $(wc -c < /tmp/ember.csv)"
+          (head -1 /tmp/ember.csv; grep -E 'United States|United Kingdom' /tmp/ember.csv | tail -300) > probe/ember_sample.csv
+          curl -sS -m 60 "https://zenodo.org/api/records?communities=singularity-energy&sort=mostrecent&size=3" -o probe/zenodo_oge.json; echo "zenodo $?"
+          curl -sS -m 60 -L https://singularity.energy/open-grid-emissions -o /tmp/oge.html; grep -oE 'https?://[^"]*(s3|amazonaws|zenodo|csv|zip)[^"]*' /tmp/oge.html | sort -u | head -50 > probe/oge_links.txt
+          curl -sS -m 60 -L "https://www.epa.gov/egrid/download-data" -o /tmp/egrid.html; grep -oE 'https?://[^"]*egrid[^"]*\.(xlsx|zip|pdf)' /tmp/egrid.html | sort -u | head -30 > probe/egrid_links.txt
+          curl -sS -m 60 "https://api.eia.gov/v2/electricity/rto/fuel-type-data/data/?api_key=DEMO_KEY&frequency=hourly&data[0]=value&facets[respondent][]=DUK&length=5" -o probe/eia_api_demo.json; echo "eia_api $?"
+          ls -la probe
+      - name: commit
+        run: |
+          git config user.name probe; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add probe && git commit -m "probe samples" && git push origin HEAD:data-probe
