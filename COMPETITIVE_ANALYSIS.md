@@ -64,3 +64,25 @@ Validate with ≥15 interviews and 3 design partners before committing.
 1. A FinOps lead spending over $500k/yr on LLM APIs will pay for a 2-week benchmark of their own tasks if it shows at least 20% savings at equal measured quality (test: offer a paid pilot at $5k–$15k).
 2. A sustainability lead will pay for audit-ready AI emissions estimates only if the method is accepted by their assurance provider (test: show METHODOLOGY.md to two assurance practitioners).
 3. Teams already paying for Langfuse or a gateway prefer a plug-in over a new platform (test: ask which they'd adopt; build a Langfuse/LiteLLM callback first).
+
+## 2026-12-17 update: browser-extension competitors (ComputeCarbon 2.0)
+
+Checked on each store listing on 2026-12-17; machine-readable copy in `computecarbon/data/competitors.json` (shown on the website's Extension page). "Not stated" means the listing does not say.
+
+| Tool | Sites | Energy | Carbon | Water | Ranges | Method (as listed) | Location | Users |
+|---|---|---|---|---|---|---|---|---|
+| ComputeCarbon | ChatGPT, Claude, DukeGPT | yes | yes | yes | low/central/high + labels | EcoLogits 0.12, M1-measured prefill, public code | evidence level 1-5, never guessed | not in a store yet |
+| [InferenceCarbon](https://addons.mozilla.org/en-US/firefox/addon/inferencecarbon) | ChatGPT, Claude, Gemini | not stated | yes | not stated | confidence bands | research energy data + IEA grid | not stated | 1 |
+| [AI Wattch (Antarctica)](https://addons.mozilla.org/addon/aiwattch/) | ChatGPT, Claude | yes | yes | not stated | not stated | "One-Token Methodology" | not explained; optional IP-lookup permissions | 30 |
+| [AI Footprint: Water & Energy per Prompt](https://chromewebstore.google.com/detail/camfenjbkgfpcjfhfdobhnifcbcfbiac) | ChatGPT, Claude, Gemini | yes | not stated | yes | order of magnitude | Epoch AI 2025; Li et al. 2023 | not stated | 16 |
+| [AI Impact Tracker](https://addons.mozilla.org/addon/ai-impact-tracker/) | ChatGPT, Claude, Gemini | not stated | yes | yes | disclaimer | "public data" | not stated | 16 |
+| [EcoPrompt](https://chromewebstore.google.com/detail/glhfflceejioklhefnglbnokjnldmddj) | ChatGPT, Gemini, Claude | yes | not stated | yes | "illustrative" | not described | not stated | 24 |
+| [My AI Impact](https://addons.mozilla.org/firefox/addon/my-ai-impact/) | ChatGPT | yes | yes | yes | not stated | token-based, sources not named | not stated | 1 |
+| [EcoLogits](https://ecologits.ai/) | APIs (library) | yes | yes | yes | min/max | published methodology | user-chosen zone | n/a |
+| [ML.ENERGY](https://ml.energy/) | open models (benchmark) | measured | n/a | no | measured | GPU measurement | n/a | n/a |
+
+What this means:
+- A per-prompt footprint meter is **not new**: at least six small extensions do it, all with very few users (1 to 30 on the listings checked). Awareness alone has not found a large audience.
+- Few listings disclose their method in enough detail to check; only InferenceCarbon mentions confidence bands; none of those checked explains how it handles the processing location. ComputeCarbon's honest-uncertainty labels, location-evidence levels and public data are the clearest technical difference, but they are a quality difference, not a moat.
+- The more defensible openings are the ones others do not attempt: institutional deployments (DukeGPT token usage, Open WebUI plugin, gateway connector), decision help before sending (lighter-model tip), and completed-task accounting.
+- Gaps to close: Chrome Web Store listing, Gemini support, testing on live signed-in pages.

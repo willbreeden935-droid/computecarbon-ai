@@ -1,10 +1,11 @@
 # Changelog
 
-## 0.9.0 (2026-12-17) ComputeCarbon 2.0, phase 3: Clean Energy AI
+## 0.9.0 (2026-12-17) ComputeCarbon 2.0, phases 3-4: Clean Energy AI, competitive matrix
 ### Added
 - Extension: "Before you send" tip when a draft looks like a short email or summary and the same app has a model with at least 3x lower modeled energy per token. Read locally, never stored, never switches the model; can be dismissed or turned off. Dashboard shows an EPA equivalency next to carbon.
 - `computecarbon/clean_energy.py`: hour-of-day carbon pattern per US balancing authority (last 7 days of EIA-930-based estimates; not a forecast), EPA equivalencies, cumulative simulator. API `/api/v1/clean/hours`, `/api/v1/clean/simulate`.
 - Website Clean Energy AI page: benchmark evidence by task type, cleaner-hours chart, impact simulator with EPA comparisons.
+- Competitive matrix of 6 footprint extensions plus EcoLogits and ML.ENERGY (`computecarbon/data/competitors.json`, COMPETITIVE_ANALYSIS.md, Extension page).
 
 ## 0.8.0 (2026-12-17) ComputeCarbon 2.0, phase 2: data center intelligence
 ### Added

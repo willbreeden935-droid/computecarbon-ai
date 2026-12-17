@@ -606,6 +606,10 @@ footer{background:#eef3f9;color:var(--ink2);border-top:1px solid var(--line)}foo
 <li><b>Where it ran</b>: ChatGPT, Claude and DukeGPT do not say, so the meter shows <b>Level 5: Unknown processing location</b> and carbon as a range. It never guesses a data center from your location, IP address or response speed.</li>
 </ul></div>
 </div>
+<h2 style="margin-top:28px">How it compares with other AI footprint extensions</h2>
+<p class="note">Several free extensions already estimate AI footprints. This table uses only what each listing says (checked <span id="cmp-date"></span>); “not stated” means the listing does not say, not that the feature is missing. ✓ yes · — not stated or not offered.</p>
+<div class="scroll"><table class="stack" id="cmp"></table></div>
+<p class="note">Where ComputeCarbon is different: every number is a range with a label, the processing location is never guessed, DukeGPT’s own token counts are used, and the method and data are public. Where it is behind: it is not yet in the Chrome Web Store, does not yet support Gemini, and has not been tested on live signed-in ChatGPT or Claude pages.</p>
 <h2 style="margin-top:28px" id="extension-footprint">Your private footprint page</h2>
 <p class="note">The extension keeps a history on your device (IndexedDB) with numbers only: time, site, model, task type, token counts and the estimates. It never saves what you wrote or what the AI answered. From its “My footprint” page you can see totals by day, week, month and year, by service, model and task type, pause tracking, export CSV or JSON, and delete everything. Only answers that finish while the extension is running are counted; phone apps, desktop apps and other computers are not included.</p>
 <h2 style="margin-top:28px">Try the meter <span class="tag t-assumed">simulation</span></h2>
@@ -2145,6 +2149,14 @@ function drawClean(){
   }
   hours(); sim();
 }
+
+function drawCmp(){
+  const C = D.competitors; if (!C || $('#cmp').innerHTML) return;
+  $('#cmp-date').textContent = C.checked;
+  const yn = v => v === true ? '✓' : v === false ? '—' : (v === 'not stated' ? '— not stated' : esc(String(v)));
+  $('#cmp').innerHTML = `<thead><tr><th>Tool</th><th>Sites</th><th>Electricity</th><th>Carbon</th><th>Water</th><th>Ranges</th><th>Method</th><th>Location</th><th>Users</th></tr></thead><tbody>${C.rows.map(r =>
+    `<tr><td><a href="${r.source}" rel="noopener">${esc(r.name)}</a><br><span class="note">${esc(r.kind)} · updated ${esc(r.updated)}</span></td><td>${esc(r.sites)}</td><td>${yn(r.energy)}</td><td>${yn(r.carbon)}</td><td>${yn(r.water)}</td><td>${esc(r.ranges)}</td><td>${esc(r.method)}</td><td>${esc(r.location)}</td><td>${esc(r.users)}</td></tr>`).join('')}</tbody>`;
+}
 function show(){
   const id = (location.hash || '#home').slice(1);
   const v = document.getElementById('v-' + id) ? id : 'home';
@@ -2155,6 +2167,7 @@ function show(){
   if (v === 'lab') requestAnimationFrame(drawLab);
   if (v === 'datacenters') requestAnimationFrame(drawDC);
   if (v === 'clean') requestAnimationFrame(drawClean);
+  if (v === 'extension') requestAnimationFrame(drawCmp);
 }
 { let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (location.hash === '#trace') drawMap(trace().sc); if (location.hash === '#lab') drawLab(); }, 150); }); }
 addEventListener('hashchange', () => { show(); scrollTo(0,0); });

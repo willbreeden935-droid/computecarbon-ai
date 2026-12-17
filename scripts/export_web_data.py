@@ -168,6 +168,7 @@ if _ext.exists():
     data["ext"] = json.loads(_ext.read_text())
     _zip = ROOT / "docs" / "extension" / "computecarbon-extension-0.3.0.zip"
     data["ext_zip"] = f"{_zip.stat().st_size / 1e6:.1f} MB" if _zip.exists() else None
+data["competitors"] = json.loads((ROOT / "computecarbon" / "data" / "competitors.json").read_text())
 from computecarbon import clean_energy  # noqa: E402
 _e930 = ROOT / "computecarbon" / "data" / "grid" / "eia930.json"
 if _e930.exists():

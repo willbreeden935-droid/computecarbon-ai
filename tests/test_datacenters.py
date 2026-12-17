@@ -55,3 +55,11 @@ def test_api():
     r = c.get("/api/v1/infrastructure/datacenters", params={"provider": "google"}).json()
     assert r["sites"] and all(s["provider"] == "google" for s in r["sites"])
     assert len(c.get("/api/v1/infrastructure/processing").json()["modes"]) == len(D["processing"])
+
+
+def test_competitor_matrix_is_sourced():
+    import json
+    from pathlib import Path
+    d = json.loads((Path(__file__).parents[1] / "computecarbon/data/competitors.json").read_text())
+    assert d["checked"] and len(d["rows"]) >= 6
+    assert all(r["source"].startswith("https://") for r in d["rows"])
