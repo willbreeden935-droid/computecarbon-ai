@@ -17,7 +17,7 @@ const check = (ok, msg) => { console.log(`${ok ? 'PASS' : 'FAIL'} ${msg}`); if (
 
 const ctx = await chromium.launchPersistentContext(mkdtempSync(path.join(tmpdir(), 'cc-ext-')), {
   headless: true,
-  ...((process.env.CHROMIUM || existsSync('/opt/pw-browsers/chromium')) ? { executablePath: process.env.CHROMIUM || '/opt/pw-browsers/chromium' } : {}),
+  ...((process.env.CHROMIUM || existsSync('/opt/pw-browsers/chromium')) ? { executablePath: process.env.CHROMIUM || '/opt/pw-browsers/chromium' } : { channel: 'chromium' }),
   args: [`--disable-extensions-except=${ext}`, `--load-extension=${ext}`, '--headless=new'],
   viewport: { width: 1280, height: 860 },
 });

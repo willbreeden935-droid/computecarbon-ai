@@ -29,5 +29,5 @@ jobs:
       - run: npx tsc --noEmit -p .
       - run: npm test
       - run: npm run build
-      - run: npm i --no-save playwright && npx playwright install --with-deps chromium
-      - run: xvfb-run -a npm run test:e2e
+      - run: npm i --no-save playwright && npx playwright install --with-deps chromium --no-shell
+      - run: npm run test:e2e
