@@ -321,3 +321,32 @@ def enterprise_analyze(u: UsageLogIn):
     if "error" in out:
         raise HTTPException(422, out["error"])
     return out
+
+
+# ---------------------------------------------------------------- phase 4: free grid data + DukeGPT module
+from . import dukegpt, grid_data  # noqa: E402
+
+
+@router.get("/grid/public")
+def grid_public(source: Literal["neso", "eia930", "egrid_states", "ember", "oge"] = "neso"):
+    """Cached free public grid data with its kind (basis/type/scope) and freshness. No keys needed."""
+    c = grid_data.load_cache(source)
+    if not c:
+        raise HTTPException(404, f"No cached {source} data; run scripts/fetch_grid_data.py")
+    from .monitor import GRID_MAX_AGE_DAYS
+    return {**c, "freshness": grid_data.freshness(c["meta"], GRID_MAX_AGE_DAYS[source])}
+
+
+class DukeIn(BaseModel):
+    csv_text: str = Field(..., max_length=50_000_000)
+    alt_model: str | None = None
+    alt_region: str | None = None
+
+
+@router.post("/dukegpt/analyze")
+def dukegpt_analyze(d: DukeIn):
+    """Institutional usage records -> energy/carbon per token and per completed task, scenarios, and gaps."""
+    out = dukegpt.analyze(d.csv_text, alt_model=d.alt_model, alt_region=d.alt_region)
+    if "error" in out:
+        raise HTTPException(422, out["error"])
+    return out

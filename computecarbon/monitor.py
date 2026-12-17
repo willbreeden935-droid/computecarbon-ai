@@ -144,12 +144,34 @@ def check_price_crosscheck(fetch=_get_json) -> list[dict]:
     return out
 
 
+GRID_MAX_AGE_DAYS = {"neso": 1, "eia930": 3, "egrid_states": 400, "ember": 400, "oge": 400}
+
+
+def check_grid_sources(now: dt.datetime | None = None) -> list[dict]:
+    """Flag cached public grid datasets that are stale or whose last refresh failed."""
+    from .grid_data import freshness, load_cache
+    out = []
+    for name, max_age in GRID_MAX_AGE_DAYS.items():
+        c = load_cache(name)
+        if not c:
+            out.append({"check": "grid_sources", "key": name, "finding": f"{name}: no cached data yet",
+                        "impact": "The site shows this source as unavailable."})
+            continue
+        f = freshness(c["meta"], max_age, now)
+        la = c["meta"].get("last_attempt")
+        if f["stale"] or (la and not str(la.get("status", "")).startswith("ok")):
+            out.append({"check": "grid_sources", "key": name,
+                        "finding": f"{name}: data is {f['age_days']} days old (limit {max_age})" + (f"; last refresh {la['status']}" if la else ""),
+                        "impact": "Shown as stale on the site until a refresh succeeds."})
+    return out
+
+
 def update_public_log(path: Path, fetch=_get_json, today: dt.date | None = None) -> list[dict]:
     """Append findings that are new or changed since the last run to a public JSON log."""
     today = today or dt.date.today()
     log = json.loads(path.read_text()) if path.exists() else {"entries": [], "last_state": {}}
     events = (check_model_releases() + check_price_staleness(today) + check_scheduled_prices(today) + check_grid_dataset()
-              + check_package_versions(fetch) + check_price_crosscheck(fetch))
+              + check_package_versions(fetch) + check_price_crosscheck(fetch) + check_grid_sources())
     state = log.get("last_state", {})
     new = []
     for e in events:

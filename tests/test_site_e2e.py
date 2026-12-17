@@ -11,7 +11,7 @@ import pytest
 
 pw = pytest.importorskip("playwright.sync_api")
 SITE = (Path(__file__).resolve().parents[1] / "docs" / "index.html").as_uri()
-VIEWS = ["home", "router", "lab", "research", "trace", "compare", "savings", "credits", "workflow", "regions", "feed", "method"]
+VIEWS = ["home", "router", "lab", "research", "trace", "compare", "savings", "credits", "workflow", "regions", "feed", "method", "dukegpt"]
 
 
 @pytest.fixture(scope="module")

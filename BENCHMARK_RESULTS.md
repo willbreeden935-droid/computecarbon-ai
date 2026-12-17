@@ -53,3 +53,15 @@ Labels: quality and time **measured**; electricity **modeled** (CodeCarbon CPU e
 - The held-out repeats reuse the same 30 tasks (different random seeds), so the routing pilot tests stability, not generalization to new tasks.
 - 30 tasks is small; confidence intervals are wide. The task set should grow to ~100.
 - Graders check required facts and formats strictly (for example, the email task requires the literal words "Scope 2"); they do not judge writing quality.
+
+## Held-out routing experiment (2026-12-17)
+Policy learned on a stratified 50% of the 200 tasks, scored on the other 50%, repeated over 50 splits (target success 0.8). Energy is modeled (CodeCarbon CPU estimate); success, time and tokens are measured.
+
+| Strategy | Success | Range across splits | Wh per task | Wh per success |
+|---|---|---|---|---|
+| Largest model (llama3.2-3b) | 63.8% | 58–68% | 0.0203 | 0.0318 |
+| Smallest model | 25.3% | 21–29% | 0.0061 | 0.0241 |
+| Complexity rules | 27.9% | 23–32% | 0.0117 | 0.0418 |
+| ComputeCarbon | 63.9% | 58–69% | 0.0117 | 0.0183 |
+
+ComputeCarbon matched the largest model's success with 42% less electricity per task on unseen tasks. Reproduce: `python benchmarks/split_experiment.py`.

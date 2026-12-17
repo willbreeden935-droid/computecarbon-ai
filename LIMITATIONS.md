@@ -35,3 +35,11 @@ What ComputeCarbon AI cannot tell you, and how each gap is shown on screen. Upda
 
 ## Not built yet (see ROADMAP.md)
 Automated PDF extraction of more operators' PUE/WUE with a review queue, Electricity Maps live lookup, WRI Aqueduct water stress, Supabase deployment, OpenTelemetry/Langfuse export, enterprise mode, scheduled monitors writing immutable history to the database.
+
+## Phase 4 limits (2026-12-17)
+- EIA-930 intensities are our estimates from fuel mix and documented factors, not measured stack emissions; imports are not traced (production-based). Negative or "other" generation is flagged and carries a wide range.
+- Grid data shown on the site is historical (latest hour is usually about a day old). It is never labeled live.
+- Token counts are exact only when the model's own tokenizer is available; otherwise a calibrated ratio with a p10–p90 range is used and labeled estimated. Gemini uses the Gemma tokenizer as a proxy.
+- The held-out experiment uses CPU energy modeled by CodeCarbon for four small local models; it does not show how frontier API models behave.
+- DukeGPT: no real usage data or infrastructure details are available yet; the example file is synthetic and labeled so.
+- Apple Silicon measurements (when imported) cover the SoC package (CPU+GPU+ANE), not the whole machine or a data center.

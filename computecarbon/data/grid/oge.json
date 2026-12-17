@@ -1,0 +1,722 @@
+{
+ "meta": {
+  "source": "Open Grid Emissions (Singularity Energy)",
+  "url": "https://zenodo.org/records/22052851",
+  "license": "cc-by-4.0",
+  "retrieved": "2026-12-17T00:19:28+00:00",
+  "status": "ok",
+  "kind": "HISTORICAL hourly-derived CONSUMPTION- and PRODUCTION-based average rates (kg/MWh), for-electricity, adjusted",
+  "version": "2005-2025 early release/v0.8.0",
+  "data_year": 2024,
+  "doi": "10.5281/zenodo.22052851"
+ },
+ "annual": {
+  "DUK": {
+   "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 253.07,
+   "_columns_used": [
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted"
+   ]
+  },
+  "CPLE": {
+   "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 255.65,
+   "_columns_used": [
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted"
+   ]
+  },
+  "PJM": {
+   "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 329.71,
+   "_columns_used": [
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted"
+   ]
+  },
+  "MISO": {
+   "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 422.8,
+   "_columns_used": [
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted"
+   ]
+  },
+  "SOCO": {
+   "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 360.74,
+   "_columns_used": [
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted"
+   ]
+  },
+  "TVA": {
+   "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 328.28,
+   "_columns_used": [
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted"
+   ]
+  },
+  "FPL": {
+   "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 298.5,
+   "_columns_used": [
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted"
+   ]
+  },
+  "ERCO": {
+   "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 319.55,
+   "_columns_used": [
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted"
+   ]
+  },
+  "SWPP": {
+   "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 386.89,
+   "_columns_used": [
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted"
+   ]
+  },
+  "CISO": {
+   "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 178.39,
+   "_columns_used": [
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted"
+   ]
+  },
+  "BPAT": {
+   "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 121.14,
+   "_columns_used": [
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted"
+   ]
+  },
+  "NYIS": {
+   "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 244.66,
+   "_columns_used": [
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted"
+   ]
+  },
+  "ISNE": {
+   "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 240.31,
+   "_columns_used": [
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted"
+   ]
+  },
+  "PACE": {
+   "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 580.99,
+   "_columns_used": [
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted"
+   ]
+  },
+  "AZPS": {
+   "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 404.22,
+   "_columns_used": [
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted"
+   ]
+  }
+ },
+ "monthly_mean_of_hourly": {
+  "DUK": {
+   "2024-01": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 264.42
+   },
+   "2024-02": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 217.97
+   },
+   "2024-03": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 210.71
+   },
+   "2024-04": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 204.1
+   },
+   "2024-05": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 247.82
+   },
+   "2024-06": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 276.61
+   },
+   "2024-07": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 292.16
+   },
+   "2024-08": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 268.64
+   },
+   "2024-09": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 263.9
+   },
+   "2024-10": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 242.74
+   },
+   "2024-11": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 215.91
+   },
+   "2024-12": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 244.0
+   },
+   "2025-01": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 179.08
+   }
+  },
+  "CPLE": {
+   "2024-01": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 264.88
+   },
+   "2024-02": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 222.66
+   },
+   "2024-03": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 195.62
+   },
+   "2024-04": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 230.71
+   },
+   "2024-05": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 236.45
+   },
+   "2024-06": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 288.43
+   },
+   "2024-07": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 314.87
+   },
+   "2024-08": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 277.08
+   },
+   "2024-09": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 175.48
+   },
+   "2024-10": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 157.33
+   },
+   "2024-11": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 231.53
+   },
+   "2024-12": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 300.06
+   },
+   "2025-01": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 171.07
+   }
+  },
+  "PJM": {
+   "2024-01": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 358.32
+   },
+   "2024-02": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 302.75
+   },
+   "2024-03": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 282.38
+   },
+   "2024-04": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 311.54
+   },
+   "2024-05": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 320.0
+   },
+   "2024-06": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 355.7
+   },
+   "2024-07": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 377.88
+   },
+   "2024-08": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 357.89
+   },
+   "2024-09": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 303.21
+   },
+   "2024-10": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 289.93
+   },
+   "2024-11": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 294.02
+   },
+   "2024-12": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 332.11
+   },
+   "2025-01": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 293.96
+   }
+  },
+  "MISO": {
+   "2024-01": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 491.02
+   },
+   "2024-02": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 387.5
+   },
+   "2024-03": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 356.75
+   },
+   "2024-04": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 351.42
+   },
+   "2024-05": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 402.39
+   },
+   "2024-06": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 432.91
+   },
+   "2024-07": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 473.28
+   },
+   "2024-08": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 462.85
+   },
+   "2024-09": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 432.55
+   },
+   "2024-10": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 389.62
+   },
+   "2024-11": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 394.89
+   },
+   "2024-12": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 431.63
+   },
+   "2025-01": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 352.11
+   }
+  },
+  "SOCO": {
+   "2024-01": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 372.97
+   },
+   "2024-02": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 334.76
+   },
+   "2024-03": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 315.06
+   },
+   "2024-04": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 337.08
+   },
+   "2024-05": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 340.91
+   },
+   "2024-06": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 384.11
+   },
+   "2024-07": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 392.01
+   },
+   "2024-08": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 384.87
+   },
+   "2024-09": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 374.11
+   },
+   "2024-10": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 348.69
+   },
+   "2024-11": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 334.17
+   },
+   "2024-12": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 347.2
+   },
+   "2025-01": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 327.95
+   }
+  },
+  "TVA": {
+   "2024-01": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 329.12
+   },
+   "2024-02": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 277.83
+   },
+   "2024-03": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 276.24
+   },
+   "2024-04": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 277.93
+   },
+   "2024-05": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 276.5
+   },
+   "2024-06": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 333.93
+   },
+   "2024-07": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 379.62
+   },
+   "2024-08": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 378.54
+   },
+   "2024-09": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 354.56
+   },
+   "2024-10": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 313.81
+   },
+   "2024-11": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 328.27
+   },
+   "2024-12": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 353.82
+   },
+   "2025-01": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 307.24
+   }
+  },
+  "FPL": {
+   "2024-01": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 291.67
+   },
+   "2024-02": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 262.6
+   },
+   "2024-03": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 285.12
+   },
+   "2024-04": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 273.97
+   },
+   "2024-05": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 299.71
+   },
+   "2024-06": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 309.24
+   },
+   "2024-07": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 310.58
+   },
+   "2024-08": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 312.73
+   },
+   "2024-09": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 322.94
+   },
+   "2024-10": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 314.65
+   },
+   "2024-11": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 296.64
+   },
+   "2024-12": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 272.71
+   },
+   "2025-01": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 297.64
+   }
+  },
+  "ERCO": {
+   "2024-01": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 346.85
+   },
+   "2024-02": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 251.01
+   },
+   "2024-03": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 264.03
+   },
+   "2024-04": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 267.99
+   },
+   "2024-05": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 309.6
+   },
+   "2024-06": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 316.96
+   },
+   "2024-07": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 350.83
+   },
+   "2024-08": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 360.72
+   },
+   "2024-09": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 364.31
+   },
+   "2024-10": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 321.88
+   },
+   "2024-11": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 305.03
+   },
+   "2024-12": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 318.66
+   },
+   "2025-01": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 376.42
+   }
+  },
+  "SWPP": {
+   "2024-01": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 464.29
+   },
+   "2024-02": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 301.92
+   },
+   "2024-03": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 278.84
+   },
+   "2024-04": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 287.06
+   },
+   "2024-05": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 350.34
+   },
+   "2024-06": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 385.0
+   },
+   "2024-07": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 470.05
+   },
+   "2024-08": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 469.47
+   },
+   "2024-09": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 426.86
+   },
+   "2024-10": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 359.78
+   },
+   "2024-11": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 338.49
+   },
+   "2024-12": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 389.83
+   },
+   "2025-01": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 410.03
+   }
+  },
+  "CISO": {
+   "2024-01": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 231.22
+   },
+   "2024-02": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 202.15
+   },
+   "2024-03": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 144.7
+   },
+   "2024-04": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 136.97
+   },
+   "2024-05": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 108.34
+   },
+   "2024-06": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 125.81
+   },
+   "2024-07": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 187.32
+   },
+   "2024-08": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 178.19
+   },
+   "2024-09": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 186.61
+   },
+   "2024-10": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 217.41
+   },
+   "2024-11": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 202.99
+   },
+   "2024-12": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 215.62
+   },
+   "2025-01": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 237.78
+   }
+  },
+  "BPAT": {
+   "2024-01": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 159.27
+   },
+   "2024-02": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 160.59
+   },
+   "2024-03": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 114.65
+   },
+   "2024-04": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 93.25
+   },
+   "2024-05": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 34.92
+   },
+   "2024-06": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 39.96
+   },
+   "2024-07": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 111.05
+   },
+   "2024-08": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 135.84
+   },
+   "2024-09": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 168.86
+   },
+   "2024-10": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 185.5
+   },
+   "2024-11": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 132.07
+   },
+   "2024-12": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 132.87
+   },
+   "2025-01": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 101.38
+   }
+  },
+  "NYIS": {
+   "2024-01": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 241.74
+   },
+   "2024-02": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 221.44
+   },
+   "2024-03": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 213.11
+   },
+   "2024-04": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 201.23
+   },
+   "2024-05": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 221.9
+   },
+   "2024-06": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 254.2
+   },
+   "2024-07": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 280.17
+   },
+   "2024-08": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 270.45
+   },
+   "2024-09": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 257.8
+   },
+   "2024-10": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 242.6
+   },
+   "2024-11": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 225.15
+   },
+   "2024-12": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 255.22
+   },
+   "2025-01": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 224.08
+   }
+  },
+  "ISNE": {
+   "2024-01": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 231.54
+   },
+   "2024-02": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 203.14
+   },
+   "2024-03": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 213.17
+   },
+   "2024-04": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 197.78
+   },
+   "2024-05": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 209.29
+   },
+   "2024-06": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 234.85
+   },
+   "2024-07": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 257.38
+   },
+   "2024-08": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 254.13
+   },
+   "2024-09": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 259.76
+   },
+   "2024-10": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 297.66
+   },
+   "2024-11": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 259.07
+   },
+   "2024-12": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 239.43
+   },
+   "2025-01": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 233.83
+   }
+  },
+  "PACE": {
+   "2024-01": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 643.25
+   },
+   "2024-02": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 600.12
+   },
+   "2024-03": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 551.02
+   },
+   "2024-04": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 506.37
+   },
+   "2024-05": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 485.95
+   },
+   "2024-06": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 515.93
+   },
+   "2024-07": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 620.05
+   },
+   "2024-08": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 609.12
+   },
+   "2024-09": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 613.04
+   },
+   "2024-10": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 643.81
+   },
+   "2024-11": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 611.32
+   },
+   "2024-12": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 586.44
+   },
+   "2025-01": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 701.77
+   }
+  },
+  "AZPS": {
+   "2024-01": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 471.48
+   },
+   "2024-02": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 453.51
+   },
+   "2024-03": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 334.63
+   },
+   "2024-04": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 380.88
+   },
+   "2024-05": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 360.68
+   },
+   "2024-06": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 391.52
+   },
+   "2024-07": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 436.34
+   },
+   "2024-08": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 418.0
+   },
+   "2024-09": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 417.16
+   },
+   "2024-10": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 417.84
+   },
+   "2024-11": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 349.36
+   },
+   "2024-12": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 359.15
+   },
+   "2025-01": {
+    "consumed_co2e_rate_kg_per_mwh_for_electricity_adjusted": 374.83
+   }
+  }
+ }
+}

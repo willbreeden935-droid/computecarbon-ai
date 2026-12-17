@@ -37,3 +37,14 @@ Access/licence facts were checked on 2026-12-12 where marked ✔; others should 
 ## Rules
 - No provider electricity use, hardware spec or data-center location is invented. Where unknown, EcoLogits' documented assumptions are used and shown as ranges.
 - Every catalog price has a `price_source` URL and `price_status`.
+
+## Free grid sources (added 2026-12-17, phase 4)
+Fetched daily by `.github/workflows/monitor.yml` via `scripts/fetch_grid_data.py` into `computecarbon/data/grid/`. A failed fetch keeps the previous file and records `meta.last_attempt`.
+
+| Source | What it provides | Factor type | Access / licence | Update |
+|---|---|---|---|---|
+| EIA-930 six-month bulk files | Hourly net generation by fuel for 15 US balancing authorities | production-based; operational (EIA CO2 coefficients × EPA heat rates) and lifecycle (IPCC AR5 medians), computed by us, labeled *estimated* | eia.gov, public domain, no key | hourly data, ~1 day lag |
+| EPA eGRID 2023 (rev2) | State and US average output emission rates | production-based, operational, annual | epa.gov, public domain | yearly |
+| Open Grid Emissions 2024 (Singularity, Zenodo) | Consumption-based hourly/annual rates per BA | consumption-based, operational | CC-BY-4.0 | yearly release |
+| Ember yearly electricity data | Country generation and emissions intensity | production-based, lifecycle | CC-BY-4.0 | yearly |
+| NESO Carbon Intensity API | GB half-hourly forecast and estimated actual | provider-reported estimate (not a meter reading) | CC-BY-4.0, no key | half-hourly |

@@ -8,3 +8,5 @@ ignore = ["E731", "B023", "E402", "E702", "E741", "B905"]
 "computecarbon/{calc,engine,task_interpreter}.py" = ["E501"]
 "scripts/{import_efficiency,validate_engine}.py" = ["E501"]
 "benchmarks/generate_tasks.py" = ["E501"]  # task text templates
+"computecarbon/dukegpt.py" = ["E501"]
+"tests/test_phase4.py" = ["E501"]  # CSV header fixtures

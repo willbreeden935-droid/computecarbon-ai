@@ -577,7 +577,7 @@ footer{background:#eef3f9;color:var(--ink2);border-top:1px solid var(--line)}foo
 <section class="view band" id="v-research"><div class="wrap">
 <span class="eyebrow"><i></i>Research dashboard</span>
 <h1>Does picking the model for each task really save energy without hurting quality?</h1>
-<p class="lede">We ran every task in a 200-task dataset on four open AI models, graded every answer automatically, then replayed four ways of choosing a model on those recorded results. Nothing on this page is simulated: each number comes from a real, graded run, except energy, which is modeled.</p>
+<p class="lede">We ran every task in a 200-task dataset on four open AI models, graded every answer automatically, then replayed several ways of choosing a model on those recorded results, including a held-out test where the router learns on half the tasks and is scored on the other half. Nothing on this page is simulated: each number comes from a real, graded run, except energy, which is modeled.</p>
 <div class="lab-kpis" id="rs-kpis"></div>
 <div id="rs-body"><p class="note">The 200-task run has not been published yet.</p></div>
 </div></section>
@@ -627,6 +627,13 @@ footer{background:#eef3f9;color:var(--ink2);border-top:1px solid var(--line)}foo
 <label for="g-m">on this self-hosted or open model</label><select id="g-m"></select></div>
 <h3 style="margin-top:18px">Emissions by Google Cloud region (kg CO2e)</h3><div class="rows" id="g-r"></div></div>
 </div>
+<h2 style="margin-top:36px">Recent US and UK grid data from free public sources</h2>
+<p class="note">Refreshed automatically by a daily job. Each source shows when it was fetched and whether it is out of date. ● provider-reported, ▲ our estimate from public data, ◆ official annual average. None of this is a live measurement of any data center.</p>
+<div id="g-fresh" class="lab-kpis"></div>
+<div class="scroll" style="margin-top:16px"><table class="stack" id="g-eia"></table></div>
+<p class="note" id="g-eia-note"></p>
+<h3 style="margin-top:22px">Do independent sources agree? North Carolina check</h3>
+<div class="scroll"><table class="stack" id="g-check"></table></div>
 <p class="note">Country factors: EcoLogits electricity-mix table. Cloud regions: Google's published region carbon data as packaged in CodeCarbon. Hourly variation is not shown; non-urgent jobs can often move to cleaner hours with a live grid feed such as Electricity Maps or WattTime.</p>
 </div></section>
 
@@ -648,12 +655,31 @@ footer{background:#eef3f9;color:var(--ink2);border-top:1px solid var(--line)}foo
 <p><span class="tag t-provider-reported">provider-reported</span> published by the AI company, such as prices.</p>
 <p><span class="tag t-modeled">modeled</span> calculated from public research, with a range.</p>
 <p><span class="tag t-assumed">assumed</span> a stated starting guess you should replace with your own data.</p></div>
-<div><h3>Electricity</h3><p>For API models we use EcoLogits, an open-source method that estimates GPU and server energy from a model's size and the number of words it writes, then multiplies by the data center's efficiency (PUE) once. Nobody outside OpenAI, Anthropic or Google can measure their real electricity use, so we show ranges. Input length isn't modeled yet by EcoLogits.</p></div>
+<div><h3>Electricity</h3><p>For API models we use EcoLogits, an open-source method that estimates GPU and server energy from a model's size and the number of words it writes, then multiplies by the data center's efficiency (PUE) once. Nobody outside OpenAI, Anthropic or Google can measure their real electricity use, so we show ranges. Input length isn't modeled by EcoLogits; we treat reading the input (prefill) as a separate, uncertain term below.</p></div>
 <div><h3>Carbon</h3><p>Emissions = electricity × the average carbon intensity of the local grid (location-based accounting). Hardware manufacturing emissions are reported separately. We don't claim to know which data center served a request.</p></div>
 <div><h3>Choosing a model</h3><p>The router estimates the chance each model succeeds, adds the cost of escalating to a stronger model when it fails, removes models that break your rules, then scores the rest on cost, carbon and speed by your priority.</p></div>
-<div><h3>Known limits</h3><p>No benchmark has been run yet, so success rates are assumptions. Token counts per task are typical values. Local-model energy is a stand-in until measured on your machine. Marginal (hour-by-hour) emissions need a paid grid data feed.</p></div>
+<div><h3>Known limits</h3><p>Success rates for commercial models are still assumptions: only small open models have been benchmarked (see Research). Local-model energy from the cloud runs is modeled; measured energy comes from the Mac benchmark when published. Free grid feeds give average intensity; true marginal emissions (WattTime) need an account and are only free for one California region.</p></div>
 <div><h3>Sources</h3><p id="m-src" class="note"></p></div>
-</div></div></section>
+</div>
+<h2 style="margin-top:36px">Which kind of emission factor is this?</h2>
+<p class="note">Grid numbers differ mostly because they answer different questions. Every grid figure on this site states all three.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Question</th><th>Option A</th><th>Option B</th><th>Used here</th></tr></thead><tbody>
+<tr><td><b>Whose emissions?</b></td><td>Production-based: the plants inside the area</td><td>Consumption-based: what the area’s users drew, including imports</td><td>EIA-930, eGRID and Ember: production. Open Grid Emissions: both</td></tr>
+<tr><td><b>Which kilowatt-hour?</b></td><td>Average: all generation in that hour or year</td><td>Marginal: the plant that responds to one more unit of demand</td><td>Average everywhere; marginal only with a WattTime account</td></tr>
+<tr><td><b>Which emissions?</b></td><td>Operational: smokestack CO2 when burning fuel</td><td>Lifecycle: also mining, building and decommissioning (CO2e)</td><td>EIA-930 estimates show both; eGRID is operational; Ember is lifecycle</td></tr>
+<tr><td><b>How fresh?</b></td><td>Live or forecast (NESO, hourly EIA-930, revised later)</td><td>Historical annual (eGRID 2023, Ember, Open Grid Emissions)</td><td>Each card shows its date; historical data is never labeled live</td></tr>
+</tbody></table></div>
+<h2 style="margin-top:36px">How sure are we? Uncertainty and sensitivity</h2>
+<p class="note">We pushed every uncertain input across its plausible range at once (Monte Carlo, 5,000 draws, fixed seed) and one at a time (tornado). Longer bars mean that input matters more. ▲ modeled; ranges are uniform because we do not know their true shapes.</p>
+<div class="cols" id="m-sens"></div>
+<h2 style="margin-top:36px">Reading the input vs writing the answer</h2>
+<p class="note" id="m-prefill"></p>
+<h2 style="margin-top:36px">Measurement boundaries</h2>
+<div class="cols">
+<div class="panel"><h3 style="margin-top:0">● Local hardware (measured)</h3><p class="note">On a Mac, power is read from the chip’s own counters (CPU, GPU and Neural Engine) every 150 ms with macmon or powermetrics. We subtract the idle baseline to get the extra energy the model used. Not included: screen, SSD, Wi-Fi, fans and charger losses. Model size, 4-bit quantization, batch size 1 and context length are recorded with every run.</p></div>
+<div class="panel"><h3 style="margin-top:0">▲ Commercial AI services (modeled)</h3><p class="note">Nobody outside the provider can meter their servers. EcoLogits estimates GPU and server energy from model size and answer length, assuming large batches on shared GPUs. Data-center PUE is applied once. These are never presented as measurements.</p></div>
+</div>
+</div></section>
 </main>
 
 <footer class="band"><div class="wrap"><p><b style="color:#f3faf6">ComputeCarbon AI</b> · a Duke Master of Environmental Management project prototype. Prices checked <span id="ft-date"></span>. Energy figures are ▲ modeled estimates for decision support, not audited reporting. Data: EcoLogits, CodeCarbon, Google Cloud, official provider pricing pages.</p><p style="font-size:13px;color:#7f918a">The animated network is a stylized illustration: teal and blue dots are decorative.</p></div></footer>
@@ -1795,6 +1821,14 @@ rxModels(); drawLab();
    <div class="panel"><h3>What this shows</h3><p class="note">The adaptive router got <b>${pct(fq.success_rate||0)}</b> fully correct versus <b>${pct(fr.success_rate||0)}</b> for always using the largest model, using ${fr.kwh && fq.kwh ? `<b>${pct(Math.abs(1 - fq.kwh / fr.kwh))} ${fq.kwh < fr.kwh ? 'less' : 'more'}</b>` : 'a different amount of'} electricity in total. ${fq.first_quarter_success !== undefined ? `It learns as it goes: ${pct(fq.first_quarter_success)} correct in the first quarter of tasks, ${pct(fq.last_quarter_success)} in the last quarter.` : ''} When two 95% ranges overlap, we do not claim one strategy is better. Simple complexity rules did worst: they rated ${M.complexity_counts.low} of ${run.n_tasks} tasks as easy and sent them to the smallest model, which got most of them wrong. Learning from real results beat guessing from the wording.</p></div>
    <div class="panel"><h3>Honest limits</h3><p class="note">These are small open models (0.36B to 3B parameters) on a CPU, so the results show how routing behaves, not how GPT, Claude or Gemini would score. The automatic answer checker only catches badly formatted answers (it caught <b>${pct(M.verifier_detection_rate)}</b> of wrong answers), which is why the adaptive router mainly learns from graded results. Cost is not compared: local models have no API fee. Commercial-model runs need API keys and cost money, so they have not been run.</p></div>
   </div>
+  ${R.split ? (() => { const P = R.split, SP = {'frontier': '■ Always the largest model', 'smallest': '□ Always the smallest model', 'complexity': '▲ By task complexity (fixed rules)', 'computecarbon': '● ComputeCarbon: learned on training tasks, quality target ' + pct(P.meta.target)};
+    const f = P.strategies.find(x => x.strategy === 'frontier'), c = P.strategies.find(x => x.strategy === 'computecarbon');
+    return `<h2 style="margin-top:36px">Held-out test: learn on half the tasks, score on the other half</h2>
+    <p class="note">To avoid grading the router on tasks it learned from, each category was split 50/50 into training and evaluation tasks, ${P.meta.splits} times with different random seeds. Only evaluation tasks are scored. ${tag('measured')} success, time and tokens; ${tag('modeled')} electricity; API cost does not apply to local models.</p>
+    <div class="scroll"><table class="stack"><thead><tr><th>Strategy</th><th>Fully correct (pooled 95% CI)</th><th>Range across splits</th><th>Electricity per task</th><th>Electricity per correct answer</th><th>Seconds per task</th></tr></thead><tbody>
+    ${P.strategies.map(x => `<tr><td><b>${esc(SP[x.strategy] || x.strategy)}</b></td><td><b>${pct(x.success_rate)}</b> <span class="note">(${pct(x.success_ci95_pooled[0])}–${pct(x.success_ci95_pooled[1])})</span><span class="mbar"><i style="width:${x.success_rate*100}%"></i></span></td><td>${pct(x.success_range_across_splits[0])}–${pct(x.success_range_across_splits[1])}</td><td>${fmtWh(x.kwh_per_task)}</td><td>${x.kwh_per_success ? fmtWh(x.kwh_per_success) : '—'}</td><td>${x.seconds_per_task.toFixed(2)} s</td></tr>`).join('')}
+    </tbody></table></div>
+    <p class="note"><b>Result:</b> on unseen tasks, quality-constrained routing matched the largest model’s success (${pct(c.success_rate)} vs ${pct(f.success_rate)}) while using <b>${pct(1 - c.kwh_per_task / f.kwh_per_task)} less electricity per task</b>. Caveat: training and evaluation tasks come from the same templates, so this tests new tasks of familiar kinds, not entirely new kinds of work.</p>`; })() : ''}
   <h2 style="margin-top:36px">Fully correct by model and task category</h2>
   <p class="note">Each cell shows the share of tasks answered fully correctly and how many were run. The bar repeats the number.</p>
   <div class="scroll"><table class="mat"><thead><tr><th>Model</th>${cats.map(c => `<th>${esc(CATS[c] || c)}</th>`).join('')}</tr></thead><tbody>
@@ -1805,13 +1839,48 @@ rxModels(); drawLab();
    <li><a href="${base}tasks_200.jsonl" download>tasks_200.jsonl</a>: the 200 tasks with answers and graders (${(F['tasks_200.jsonl']||{}).bytes||'?'} bytes, sha256 ${esc((F['tasks_200.jsonl']||{}).sha256||'')}…)</li>
    <li><a href="${base}runs_200.csv" download>runs_200.csv</a>: one row per graded run (${(F['runs_200.csv']||{}).bytes||'?'} bytes)</li>
    <li><a href="${base}results_200.json" download>results_200.json</a>: full results including answers</li>
-   <li><a href="${base}strategy_results.json" download>strategy_results.json</a>: the strategy comparison above</li></ul>
+   <li><a href="${base}strategy_results.json" download>strategy_results.json</a>: the strategy comparison above</li>
+   ${R.split ? `<li><a href="${base}split_results.json" download>split_results.json</a>: the held-out train/evaluation comparison</li>` : ''}</ul>
   <div class="cols" style="margin-top:18px">
    <div><h3>Models and versions</h3><ul class="note" style="padding-left:18px">${R.models.map(m => `<li><b>${esc(m.label)}</b>, ${m.params_b}B, ${esc(m.quant)}, ${esc(m.license)} · sha256 ${esc(m.sha256.slice(0,12))}…</li>`).join('')}</ul>
    <p class="note">Run ${esc(run.timestamp)} on ${esc(run.environment.cpu)} (4 CPU cores, no GPU), Python ${esc(run.environment.python)}, llama-cpp-python ${esc(run.environment.llama_cpp_python||'')}. Temperature ${run.temperature}, ${run.max_tokens} tokens max, ${run.max_retries} format retry.</p></div>
    <div><h3>How the strategies work</h3><p class="note">Complexity is scored from the task text (multi-step, code, calculation, JSON, length) into low, medium or high: ${Object.entries(M.complexity_counts).map(([k, v]) => `${v} ${k}`).join(', ')}. Fixed rules send low to the smallest model, medium to the middle one and high to the largest. The adaptive router keeps a success estimate for each model, category and complexity, tries the cheapest model likely to reach ${pct(M.target)} success, and checks the answer's format before accepting it. It is replayed over ${M.orders} random task orders.</p></div>
    <div><h3>Reproduce it</h3><p class="note"><code>python benchmarks/generate_tasks.py</code> (seed 2026) → <code>python benchmarks/run_benchmark.py --backend llamacpp --tasks benchmarks/tasks_200.jsonl --gguf name=path …</code> → <code>python benchmarks/strategy_experiment.py</code>. Code is in the <a href="https://github.com/willbreeden935-droid/computecarbon-ai/tree/main/benchmarks" target="_blank" rel="noopener">repository</a>; the same tasks also load in Inspect AI (<code>benchmarks/inspect_task.py</code>).</p></div>
   </div>`;
+})();
+
+// ---------- Method: sensitivity + prefill evidence
+(() => {
+  const S = D.sensitivity; if (!S) return;
+  const nf = v => v >= 100 ? String(Math.round(v)) : String(+v.toPrecision(2)); const gCm = g => g < 1 ? nf(g*1000) + ' mg' : g < 1000 ? nf(g) + ' g' : nf(g/1000) + ' kg';
+  const NAMES = {active_b: 'Model size (billion parameters)', output_tokens: 'Answer length (tokens)', input_tokens: 'Input length (tokens)', prefill_ratio: 'Prefill energy per input token vs output token', pue: 'Data-center overhead (PUE)', grid_kg_per_kwh: 'Grid carbon (kg/kWh)'};
+  $('#m-sens').innerHTML = Object.values(S).map(c => { const mx = Math.max(...c.tornado.map(t => Math.max(t.result_at_low, t.result_at_high))); const p = c.percentiles;
+    return `<div class="panel"><h3 style="margin-top:0">${esc(c.label)}</h3><p class="note">Middle estimate <b>${gCm(c.central*1000)}</b> CO2e per task; 95% of draws between <b>${gCm(p['2.5']*1000)}</b> and <b>${gCm(p['97.5']*1000)}</b>.</p>
+    ${c.tornado.map(t => `<div class="row"><div class="n">${esc(NAMES[t.input] || t.input)} <span class="note">(${t.range.map(v => +v.toPrecision(3)).join('–')})</span></div><div class="track"><div class="rng" style="left:${Math.min(t.result_at_low, t.result_at_high)/mx*100}%;width:${Math.max(1, Math.abs(t.result_at_high - t.result_at_low)/mx*100)}%"></div></div><div class="v">${gCm(Math.min(t.result_at_low, t.result_at_high)*1000)}–${gCm(Math.max(t.result_at_low, t.result_at_high)*1000)}</div></div>`).join('')}
+    <p class="note">Rank correlation with the result: ${Object.entries(c.spearman).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).map(([k, v]) => `${esc(NAMES[k] || k)} ${v.toFixed(2)}`).join(' · ')}</p></div>`; }).join('');
+  const E = Object.values(S)[0].prefill_evidence;
+  $('#m-prefill').innerHTML = `Answers are written one token at a time (decode), but the input is read in parallel (prefill), so each input token costs much less. On this project’s CPU runs, reading one input token took <b>${pct(E['qwen3-1.7b'])}</b> (Qwen3 1.7B) and <b>${pct(E['llama3.2-3b'])}</b> (Llama 3.2 3B) of the time needed to write one output token ${tag('measured')} (timing; energy assumed proportional). GPUs read input even faster, so we use a range of 1%–11% ${tag('assumed')} until the Mac power measurements split prefill and decode energy directly. EcoLogits leaves prefill out entirely; we add it as a separate term and never double count it.`;
+})();
+
+// ---------- free grid data with freshness
+(() => {
+  const G = D.grid || {}; if (!Object.keys(G).length) return;
+  const MAX = {neso: 1, eia930: 3, egrid_states: 400, ember: 400, oge: 400};
+  const LBL = {neso: 'NESO (Great Britain)', eia930: 'EIA-930 hourly (US)', egrid_states: 'EPA eGRID', ember: 'Ember (countries)', oge: 'Open Grid Emissions'};
+  const age = m => (Date.now() - Date.parse(m.retrieved)) / 864e5;
+  $('#g-fresh').innerHTML = Object.entries(G).map(([k, v]) => { const a = age(v.meta), stale = a > MAX[k] || v.meta.status !== 'ok'; const fail = v.meta.last_attempt && !String(v.meta.last_attempt.status).startsWith('ok');
+    return `<div><b>${stale ? '⚠ stale' : '✓ current'}</b><span>${esc(LBL[k])} · fetched ${esc(v.meta.retrieved.slice(0, 16).replace('T', ' '))} UTC${fail ? ' · last refresh failed' : ''} · <a href="${esc(v.meta.url)}" target="_blank" rel="noopener">source</a></span></div>`; }).join('');
+  const E = G.eia930, OG = G.oge, EG = G.egrid_states;
+  if (E){ const BAN = {DUK: 'Duke Energy Carolinas', CPLE: 'Duke Energy Progress East', PJM: 'PJM', MISO: 'MISO', SOCO: 'Southern Co.', TVA: 'TVA', FPL: 'Florida P&L', ERCO: 'ERCOT (Texas)', SWPP: 'SPP', CISO: 'California ISO', BPAT: 'Bonneville', NYIS: 'New York ISO', ISNE: 'ISO New England', PACE: 'PacifiCorp East', AZPS: 'Arizona Public Service'};
+    const rows = Object.entries(E.bas).sort((a, b) => a[1].mean7 - b[1].mean7), mx = Math.max(...rows.map(r => r[1].max7));
+    $('#g-eia').innerHTML = `<thead><tr><th>Balancing authority</th><th class="num">Latest hour ▲</th><th>Last 7 days (lowest to highest hour)</th><th class="num">Lifecycle ▲</th><th>Largest sources</th></tr></thead><tbody>${rows.map(([ba, v]) => `<tr><td><b>${esc(BAN[ba] || ba)}</b> <span class="note">${esc(ba)}</span></td><td class="num">${v.latest.g} g <span class="note">(${v.latest.lo}–${v.latest.hi})</span></td><td><div class="track" style="position:relative"><div class="rng" style="left:${v.min7/mx*100}%;width:${Math.max(1,(v.max7-v.min7)/mx*100)}%"></div></div><span class="note">${v.min7}–${v.max7} g, mean ${v.mean7}</span></td><td class="num">${v.lc_latest.g ?? '?'} g</td><td class="note">${v.mix ? Object.entries(v.mix).slice(0, 3).map(([f, x]) => `${esc(f)} ${pct(x)}`).join(', ') : '?'}</td></tr>`).join('')}</tbody>`;
+    $('#g-eia-note').innerHTML = `${tag('modeled')} Estimated by us: hourly net generation by fuel from EIA-930 × emission factors (operational CO2: EIA fuel coefficients × 2025 average heat rates; lifecycle CO2e: IPCC AR5 medians). Production-based average, grams per kWh. Latest hour ${esc(E.meta.latest_hour_utc)}. EIA-930 is preliminary and revised later; imports are not traced. Not live measured data.`; }
+  if (E && EG){ const r = [];
+    for (const ba of ['DUK', 'CPLE']){ const v = E.bas[ba]; if (!v) continue; const ms = Object.entries(v.monthly), yr = ms.filter(([m]) => m.startsWith(String(new Date().getFullYear())));
+      r.push([`${ba}: EIA-930 estimate, ${yr.length} months of ${new Date().getFullYear()}`, yr.length ? (yr.reduce((a, [, g]) => a + g, 0)/yr.length).toFixed(0) : '?', 'production, operational CO2', '▲ our estimate']);
+      if (OG && OG.annual[ba]) r.push([`${ba}: Open Grid Emissions ${OG.meta.data_year}`, Object.values(OG.annual[ba]).find(x => typeof x === 'number')?.toFixed(0) ?? '?', 'consumption, operational CO2e', '◆ published dataset']); }
+    if (EG.states.NC) r.push(['North Carolina: EPA eGRID 2023 state average', (EG.states.NC.kg_co2e_per_kwh*1000).toFixed(0), 'production, operational CO2e', '◆ official annual']);
+    $('#g-check').innerHTML = `<thead><tr><th>Source</th><th class="num">g per kWh</th><th>Kind</th><th>Evidence</th></tr></thead><tbody>${r.map(x => `<tr><td>${esc(x[0])}</td><td class="num"><b>${x[1]}</b></td><td>${esc(x[2])}</td><td>${esc(x[3])}</td></tr>`).join('')}</tbody>`; }
 })();
 
 function show(){

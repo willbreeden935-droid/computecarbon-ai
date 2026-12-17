@@ -70,3 +70,10 @@ The sandbox that produced the published runs has 4 CPU cores, no GPU and no read
 
 ### Daily monitor
 `.github/workflows/monitor.yml` runs every day (free on a public repository), checks PyPI releases, LiteLLM's public price list, EcoLogits model releases and scheduled price changes, and commits new findings to `docs/update_log.json` on `main`, which the site's Updates page reads. Because the bot commits to `main`, run `git merge origin/main` into `dev` before fast-forwarding `main`.
+
+## Phase 4 (2026-12-17): all optional, nothing paid
+- `EIA_API_KEY` (free registration at eia.gov/opendata) only if you want API v2 queries; the default path uses no-key bulk files.
+- Singularity academic API: application pending approval; Open Grid Emissions bulk files are used meanwhile.
+- WattTime free account for marginal signals (`WATTTIME_USERNAME`/`WATTTIME_PASSWORD`, backend only).
+- Mac energy measurement: `bash scripts/mac_benchmark.sh` (installs nothing itself; needs Ollama and ideally `macmon`, or sudo for powermetrics).
+- Keys stay in `.env` or GitHub Actions secrets, never in `docs/` or browser code.

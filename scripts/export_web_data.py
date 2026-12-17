@@ -93,6 +93,29 @@ data["dukegpt"] = {"public_facts": _dg.PUBLIC_FACTS, "data_request": _dg.DATA_RE
                    "columns": ["timestamp", "model", "input_tokens", "output_tokens", "cached_tokens", "reasoning_tokens", "requests",
                                "department", "task_category", "inference_region", "hosting", "hardware", "energy_wh", "cost_usd",
                                "status", "task_id", "attempt"]}
+_sens = ROOT / "benchmarks" / "sensitivity.json"
+data["sensitivity"] = json.loads(_sens.read_text()) if _sens.exists() else None
+_g = {}
+for _n in ("neso", "eia930", "egrid_states", "ember", "oge"):
+    _c = _lc(_n)
+    if not _c:
+        continue
+    if _n == "eia930":  # slim: per BA latest hour, 7-day stats, last 12 monthly values
+        bas = {}
+        for ba, ser in _c["hourly_last_7_days"]["operational"].items():
+            g7 = [x["g"] for x in ser]
+            lc = _c["hourly_last_7_days"]["lifecycle"].get(ba, [{}])[-1]
+            mon = _c["monthly"].get(ba, {})
+            bas[ba] = {"latest": ser[-1], "lc_latest": lc, "mean7": round(sum(g7) / len(g7), 1), "min7": min(g7), "max7": max(g7),
+                       "spark": [x["g"] for x in ser][::3],
+                       "monthly": {m: v["operational"].get("g_per_kwh") for m, v in list(mon.items())[-12:]},
+                       "mix": (list(mon.values())[-1]["operational"].get("mix_share") if mon else None)}
+        _c = {"meta": _c["meta"], "bas": bas}
+    if _n == "ember":
+        _keep = set(ZONES) | {"USA", "GBR", "FRA", "DEU", "IND", "CHN", "CAN", "BRA", "SWE", "NOR", "POL", "ZAF", "AUS", "JPN"}
+        _c = {"meta": _c["meta"], "countries": {k: v for k, v in _c["countries"].items() if k in _keep}}
+    _g[_n] = _c
+data["grid"] = _g
 data["tokcal"] = json.loads((ROOT / "computecarbon" / "data" / "token_calibration.json").read_text())
 _ul = ROOT / "docs" / "update_log.json"
 data["update_log"] = {**json.loads(_ul.read_text()), "last_state": None} if _ul.exists() else None
@@ -109,6 +132,9 @@ if R200.exists() and STRAT.exists():
     out_dir.mkdir(exist_ok=True)
     shutil.copy(ROOT / "benchmarks" / "tasks_200.jsonl", out_dir / "tasks_200.jsonl")
     shutil.copy(STRAT, out_dir / "strategy_results.json")
+    SPLIT = ROOT / "benchmarks" / "split_results.json"
+    if SPLIT.exists():
+        shutil.copy(SPLIT, out_dir / "split_results.json")
     (out_dir / "results_200.json").write_text(json.dumps(r2, indent=1))
     cols = ["model", "model_version", "task", "category", "task_type", "trial", "ok", "quality", "retries", "attempts",
             "input_tokens", "output_tokens", "seconds", "kwh", "kg_co2e", "timestamp"]
@@ -131,6 +157,7 @@ if R200.exists() and STRAT.exists():
         "matrix": [[m, c, s, n] for (m, c), (s, n) in sorted(by.items())],
         "run": {k: r2.get(k) for k in ("timestamp", "backend", "trials", "temperature", "n_tasks", "energy_method",
                                        "grid_kg_per_kwh", "max_tokens", "max_retries", "environment", "task_file")},
-        "models": bmods, "files": files}
+        "models": bmods, "files": files,
+        "split": json.loads((ROOT / "benchmarks" / "split_results.json").read_text()) if (ROOT / "benchmarks" / "split_results.json").exists() else None}
 (ROOT / "web" / "data.json").write_text(json.dumps(data, separators=(",", ":")))
 print("wrote web/data.json", len(json.dumps(data)) // 1024, "KB")

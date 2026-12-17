@@ -1,0 +1,167 @@
+{
+ "meta": {
+  "design": "stratified 50/50 train/eval split by category, repeated over seeds",
+  "splits": 50,
+  "target": 0.8,
+  "models": [
+   "smollm2-360m",
+   "gemma3-1b",
+   "qwen3-1.7b",
+   "llama3.2-3b"
+  ],
+  "fixed_map": {
+   "low": "smollm2-360m",
+   "medium": "qwen3-1.7b",
+   "high": "llama3.2-3b"
+  },
+  "rows": "results_200.json",
+  "tasks": "tasks_200.jsonl",
+  "energy_label": "modeled (CodeCarbon CPU estimate)",
+  "measured": [
+   "success",
+   "seconds",
+   "tokens"
+  ],
+  "co2e_note": "US annual average 0.3844 kg/kWh (Ember 2025, lifecycle) applied to modeled energy",
+  "computecarbon_choices_by_category": {
+   "agent": {
+    "qwen3-1.7b": 290,
+    "llama3.2-3b": 150,
+    "smollm2-360m": 60
+   },
+   "classification": {
+    "qwen3-1.7b": 150,
+    "gemma3-1b": 350
+   },
+   "coding": {
+    "qwen3-1.7b": 230,
+    "smollm2-360m": 170,
+    "gemma3-1b": 100
+   },
+   "extraction": {
+    "qwen3-1.7b": 70,
+    "llama3.2-3b": 430
+   },
+   "finance": {
+    "llama3.2-3b": 360,
+    "qwen3-1.7b": 120,
+    "smollm2-360m": 20
+   },
+   "math": {
+    "qwen3-1.7b": 500
+   },
+   "qa": {
+    "llama3.2-3b": 500
+   },
+   "summarization": {
+    "qwen3-1.7b": 500
+   },
+   "sustainability": {
+    "gemma3-1b": 90,
+    "qwen3-1.7b": 410
+   },
+   "writing": {
+    "qwen3-1.7b": 350,
+    "gemma3-1b": 150
+   }
+  }
+ },
+ "strategies": [
+  {
+   "strategy": "frontier",
+   "eval_tasks_per_split": 100,
+   "splits": 50,
+   "success_rate": 0.638,
+   "success_ci95_pooled": [
+    0.6245777810009752,
+    0.6512103254810526
+   ],
+   "success_range_across_splits": [
+    0.58,
+    0.68
+   ],
+   "kwh_per_task": 2.0269840599331165e-05,
+   "kwh_per_task_range": [
+    1.8366854280748094e-05,
+    2.2015468734477443e-05
+   ],
+   "kwh_per_success": 3.1770910030299634e-05,
+   "seconds_per_task": 2.9359786000000008,
+   "tokens_per_task": 128.8232,
+   "api_cost_usd": null,
+   "co2e_g_per_task": 0.0077917267263829
+  },
+  {
+   "strategy": "smallest",
+   "eval_tasks_per_split": 100,
+   "splits": 50,
+   "success_rate": 0.2528,
+   "success_ci95_pooled": [
+    0.24094593709516296,
+    0.2650336286848571
+   ],
+   "success_range_across_splits": [
+    0.21,
+    0.29
+   ],
+   "kwh_per_task": 6.08409003093731e-06,
+   "kwh_per_task_range": [
+    5.041397271034909e-06,
+    7.03389459089071e-06
+   ],
+   "kwh_per_success": 2.4066811831239355e-05,
+   "seconds_per_task": 0.861195,
+   "tokens_per_task": 126.31,
+   "api_cost_usd": null,
+   "co2e_g_per_task": 0.002338724207892302
+  },
+  {
+   "strategy": "complexity",
+   "eval_tasks_per_split": 100,
+   "splits": 50,
+   "success_rate": 0.2788,
+   "success_ci95_pooled": [
+    0.2665441722987813,
+    0.29139547151408446
+   ],
+   "success_range_across_splits": [
+    0.23,
+    0.32
+   ],
+   "kwh_per_task": 1.1652981945928612e-05,
+   "kwh_per_task_range": [
+    9.926724310915193e-06,
+    1.3781556842699505e-05
+   ],
+   "kwh_per_success": 4.179692233116433e-05,
+   "seconds_per_task": 1.6375554,
+   "tokens_per_task": 131.7756,
+   "api_cost_usd": null,
+   "co2e_g_per_task": 0.004479406260014958
+  },
+  {
+   "strategy": "computecarbon",
+   "eval_tasks_per_split": 100,
+   "splits": 50,
+   "success_rate": 0.6388,
+   "success_ci95_pooled": [
+    0.6253835468436657,
+    0.6520033312701419
+   ],
+   "success_range_across_splits": [
+    0.58,
+    0.69
+   ],
+   "kwh_per_task": 1.168468377904338e-05,
+   "kwh_per_task_range": [
+    8.635105421971625e-06,
+    1.4865124860846793e-05
+   ],
+   "kwh_per_success": 1.8291615183223825e-05,
+   "seconds_per_task": 1.7012454000000001,
+   "tokens_per_task": 111.7488,
+   "api_cost_usd": null,
+   "co2e_g_per_task": 0.004491592444664275
+  }
+ ]
+}

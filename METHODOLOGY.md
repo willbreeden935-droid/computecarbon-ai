@@ -75,3 +75,10 @@ Code: `computecarbon/engine.py`, `calc.py` (Pint units), `attribution.py`, `infr
 | L4 unknown | Not disclosed | Default provider APIs | Min–max across all grids in our table, world average central; hyperscaler PUE range (assumed) |
 
 PUE/WUE lookup order: exact Region → provider geography → provider global, and the scope used is printed.
+
+## Phase 4 additions (2026-12-17)
+- **Prefill vs decode.** EcoLogits 0.12 scales with output tokens only. We add prefill as ratio × decode energy per token × input tokens; CPU measurements give a prefill:decode per-token time ratio of 0.10–0.11. Apple Silicon runs split energy by Ollama's prompt_eval and eval windows.
+- **PUE once.** Facility estimates (EcoLogits, provider disclosures) already include PUE; local measurements are IT-only. PUE is never applied to a number that already includes it.
+- **Emission-factor types.** Every factor is tagged production or consumption based, average or marginal, operational or lifecycle (table on the Method page).
+- **Uncertainty.** `computecarbon/uncertainty.py` samples each input over its documented range (n=5000, seed 2026) and reports p5/p50/p95 and Spearman sensitivity.
+- **Held-out evaluation.** Routing is trained and scored on disjoint task sets (`benchmarks/split_experiment.py`).

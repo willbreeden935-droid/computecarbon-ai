@@ -1,0 +1,362 @@
+{
+ "meta": {
+  "source": "EPA eGRID2023 (rev 2, metric)",
+  "url": "https://www.epa.gov/system/files/documents/2025-06/egrid2023_data_metric_rev2.xlsx",
+  "license": "Public domain (U.S. government)",
+  "retrieved": "2026-12-17T00:19:28+00:00",
+  "status": "ok",
+  "kind": "ANNUAL AVERAGE location-based output emission rate, total output (CO2e and CO2), production-based"
+ },
+ "year": 2023,
+ "source": "EPA eGRID2023 state output emission rates (STC2ERTA)",
+ "states": {
+  "AK": {
+   "kg_co2e_per_kwh": 0.36944,
+   "kg_co2_per_kwh": 0.36734
+  },
+  "AL": {
+   "kg_co2e_per_kwh": 0.32386,
+   "kg_co2_per_kwh": 0.3225
+  },
+  "AR": {
+   "kg_co2e_per_kwh": 0.45288,
+   "kg_co2_per_kwh": 0.45061
+  },
+  "AZ": {
+   "kg_co2e_per_kwh": 0.31258,
+   "kg_co2_per_kwh": 0.31148
+  },
+  "CA": {
+   "kg_co2e_per_kwh": 0.17907,
+   "kg_co2_per_kwh": 0.17849
+  },
+  "CO": {
+   "kg_co2e_per_kwh": 0.49491,
+   "kg_co2_per_kwh": 0.49217
+  },
+  "CT": {
+   "kg_co2e_per_kwh": 0.24525,
+   "kg_co2_per_kwh": 0.24416
+  },
+  "DC": {
+   "kg_co2e_per_kwh": 0.17918,
+   "kg_co2_per_kwh": 0.17876
+  },
+  "DE": {
+   "kg_co2e_per_kwh": 0.31941,
+   "kg_co2_per_kwh": 0.31897
+  },
+  "FL": {
+   "kg_co2e_per_kwh": 0.35795,
+   "kg_co2_per_kwh": 0.35682
+  },
+  "GA": {
+   "kg_co2e_per_kwh": 0.32543,
+   "kg_co2_per_kwh": 0.32379
+  },
+  "HI": {
+   "kg_co2e_per_kwh": 0.63263,
+   "kg_co2_per_kwh": 0.6283
+  },
+  "IA": {
+   "kg_co2e_per_kwh": 0.28765,
+   "kg_co2_per_kwh": 0.28585
+  },
+  "ID": {
+   "kg_co2e_per_kwh": 0.14238,
+   "kg_co2_per_kwh": 0.14211
+  },
+  "IL": {
+   "kg_co2e_per_kwh": 0.2152,
+   "kg_co2_per_kwh": 0.21397
+  },
+  "IN": {
+   "kg_co2e_per_kwh": 0.66475,
+   "kg_co2_per_kwh": 0.66098
+  },
+  "KS": {
+   "kg_co2e_per_kwh": 0.33262,
+   "kg_co2_per_kwh": 0.33029
+  },
+  "KY": {
+   "kg_co2e_per_kwh": 0.79244,
+   "kg_co2_per_kwh": 0.787
+  },
+  "LA": {
+   "kg_co2e_per_kwh": 0.34613,
+   "kg_co2_per_kwh": 0.34537
+  },
+  "MA": {
+   "kg_co2e_per_kwh": 0.37653,
+   "kg_co2_per_kwh": 0.37304
+  },
+  "MD": {
+   "kg_co2e_per_kwh": 0.23687,
+   "kg_co2_per_kwh": 0.23588
+  },
+  "ME": {
+   "kg_co2e_per_kwh": 0.14372,
+   "kg_co2_per_kwh": 0.14144
+  },
+  "MI": {
+   "kg_co2e_per_kwh": 0.36172,
+   "kg_co2_per_kwh": 0.35978
+  },
+  "MN": {
+   "kg_co2e_per_kwh": 0.34126,
+   "kg_co2_per_kwh": 0.33909
+  },
+  "MO": {
+   "kg_co2e_per_kwh": 0.6598,
+   "kg_co2_per_kwh": 0.65506
+  },
+  "MS": {
+   "kg_co2e_per_kwh": 0.37571,
+   "kg_co2_per_kwh": 0.37483
+  },
+  "MT": {
+   "kg_co2e_per_kwh": 0.48259,
+   "kg_co2_per_kwh": 0.47908
+  },
+  "NC": {
+   "kg_co2e_per_kwh": 0.28415,
+   "kg_co2_per_kwh": 0.28303
+  },
+  "ND": {
+   "kg_co2e_per_kwh": 0.58871,
+   "kg_co2_per_kwh": 0.5844
+  },
+  "NE": {
+   "kg_co2e_per_kwh": 0.46531,
+   "kg_co2_per_kwh": 0.46183
+  },
+  "NH": {
+   "kg_co2e_per_kwh": 0.12529,
+   "kg_co2_per_kwh": 0.12377
+  },
+  "NJ": {
+   "kg_co2e_per_kwh": 0.21327,
+   "kg_co2_per_kwh": 0.21243
+  },
+  "NM": {
+   "kg_co2e_per_kwh": 0.35092,
+   "kg_co2_per_kwh": 0.34937
+  },
+  "NV": {
+   "kg_co2e_per_kwh": 0.29205,
+   "kg_co2_per_kwh": 0.29138
+  },
+  "NY": {
+   "kg_co2e_per_kwh": 0.21166,
+   "kg_co2_per_kwh": 0.21099
+  },
+  "OH": {
+   "kg_co2e_per_kwh": 0.48457,
+   "kg_co2_per_kwh": 0.48256
+  },
+  "OK": {
+   "kg_co2e_per_kwh": 0.29431,
+   "kg_co2_per_kwh": 0.29357
+  },
+  "OR": {
+   "kg_co2e_per_kwh": 0.16555,
+   "kg_co2_per_kwh": 0.16518
+  },
+  "PA": {
+   "kg_co2e_per_kwh": 0.29387,
+   "kg_co2_per_kwh": 0.29292
+  },
+  "PR": {
+   "kg_co2e_per_kwh": 0.70241,
+   "kg_co2_per_kwh": 0.69994
+  },
+  "RI": {
+   "kg_co2e_per_kwh": 0.38103,
+   "kg_co2_per_kwh": 0.38063
+  },
+  "SC": {
+   "kg_co2e_per_kwh": 0.25418,
+   "kg_co2_per_kwh": 0.25273
+  },
+  "SD": {
+   "kg_co2e_per_kwh": 0.15222,
+   "kg_co2_per_kwh": 0.15152
+  },
+  "TN": {
+   "kg_co2e_per_kwh": 0.2999,
+   "kg_co2_per_kwh": 0.29814
+  },
+  "TX": {
+   "kg_co2e_per_kwh": 0.34981,
+   "kg_co2_per_kwh": 0.34851
+  },
+  "UT": {
+   "kg_co2e_per_kwh": 0.64467,
+   "kg_co2_per_kwh": 0.64095
+  },
+  "VA": {
+   "kg_co2e_per_kwh": 0.24476,
+   "kg_co2_per_kwh": 0.24352
+  },
+  "VT": {
+   "kg_co2e_per_kwh": 0.0237,
+   "kg_co2_per_kwh": 0.0195
+  },
+  "WA": {
+   "kg_co2e_per_kwh": 0.12092,
+   "kg_co2_per_kwh": 0.12026
+  },
+  "WI": {
+   "kg_co2e_per_kwh": 0.5278,
+   "kg_co2_per_kwh": 0.52481
+  },
+  "WV": {
+   "kg_co2e_per_kwh": 0.89308,
+   "kg_co2_per_kwh": 0.88651
+  },
+  "WY": {
+   "kg_co2e_per_kwh": 0.83157,
+   "kg_co2_per_kwh": 0.8257
+  }
+ },
+ "subregions": {
+  "AKGD": {
+   "name": "ASCC Alaska Grid",
+   "kg_co2e_per_kwh": 0.41056,
+   "kg_co2_per_kwh": 0.40807
+  },
+  "AKMS": {
+   "name": "ASCC Miscellaneous",
+   "kg_co2e_per_kwh": 0.23696,
+   "kg_co2_per_kwh": 0.23609
+  },
+  "AZNM": {
+   "name": "WECC Southwest",
+   "kg_co2e_per_kwh": 0.32033,
+   "kg_co2_per_kwh": 0.3192
+  },
+  "CAMX": {
+   "name": "WECC California",
+   "kg_co2e_per_kwh": 0.19504,
+   "kg_co2_per_kwh": 0.19435
+  },
+  "ERCT": {
+   "name": "ERCOT All",
+   "kg_co2e_per_kwh": 0.33413,
+   "kg_co2_per_kwh": 0.33288
+  },
+  "FRCC": {
+   "name": "FRCC All",
+   "kg_co2e_per_kwh": 0.35598,
+   "kg_co2_per_kwh": 0.35483
+  },
+  "HIMS": {
+   "name": "HICC Miscellaneous",
+   "kg_co2e_per_kwh": 0.51406,
+   "kg_co2_per_kwh": 0.50956
+  },
+  "HIOA": {
+   "name": "HICC Oahu",
+   "kg_co2e_per_kwh": 0.67992,
+   "kg_co2_per_kwh": 0.67566
+  },
+  "MROE": {
+   "name": "MRO East",
+   "kg_co2e_per_kwh": 0.63729,
+   "kg_co2_per_kwh": 0.63382
+  },
+  "MROW": {
+   "name": "MRO West",
+   "kg_co2e_per_kwh": 0.42028,
+   "kg_co2_per_kwh": 0.41737
+  },
+  "NEWE": {
+   "name": "NPCC New England",
+   "kg_co2e_per_kwh": 0.24639,
+   "kg_co2_per_kwh": 0.24462
+  },
+  "NWPP": {
+   "name": "WECC Northwest",
+   "kg_co2e_per_kwh": 0.28816,
+   "kg_co2_per_kwh": 0.28655
+  },
+  "NYCW": {
+   "name": "NPCC NYC/Westchester",
+   "kg_co2e_per_kwh": 0.3927,
+   "kg_co2_per_kwh": 0.39212
+  },
+  "NYLI": {
+   "name": "NPCC Long Island",
+   "kg_co2e_per_kwh": 0.53948,
+   "kg_co2_per_kwh": 0.53555
+  },
+  "NYUP": {
+   "name": "NPCC Upstate NY",
+   "kg_co2e_per_kwh": 0.11012,
+   "kg_co2_per_kwh": 0.10981
+  },
+  "PRMS": {
+   "name": "Puerto Rico Miscellaneous",
+   "kg_co2e_per_kwh": 0.70241,
+   "kg_co2_per_kwh": 0.69994
+  },
+  "RFCE": {
+   "name": "RFC East",
+   "kg_co2e_per_kwh": 0.27178,
+   "kg_co2_per_kwh": 0.27076
+  },
+  "RFCM": {
+   "name": "RFC Michigan",
+   "kg_co2e_per_kwh": 0.4427,
+   "kg_co2_per_kwh": 0.44027
+  },
+  "RFCW": {
+   "name": "RFC West",
+   "kg_co2e_per_kwh": 0.41552,
+   "kg_co2_per_kwh": 0.41342
+  },
+  "RMPA": {
+   "name": "WECC Rockies",
+   "kg_co2e_per_kwh": 0.4729,
+   "kg_co2_per_kwh": 0.4702
+  },
+  "SPNO": {
+   "name": "SPP North",
+   "kg_co2e_per_kwh": 0.39361,
+   "kg_co2_per_kwh": 0.391
+  },
+  "SPSO": {
+   "name": "SPP South",
+   "kg_co2e_per_kwh": 0.39716,
+   "kg_co2_per_kwh": 0.39556
+  },
+  "SRMV": {
+   "name": "SERC Mississippi Valley",
+   "kg_co2e_per_kwh": 0.33645,
+   "kg_co2_per_kwh": 0.33554
+  },
+  "SRMW": {
+   "name": "SERC Midwest",
+   "kg_co2e_per_kwh": 0.56636,
+   "kg_co2_per_kwh": 0.56239
+  },
+  "SRSO": {
+   "name": "SERC South",
+   "kg_co2e_per_kwh": 0.38375,
+   "kg_co2_per_kwh": 0.38208
+  },
+  "SRTV": {
+   "name": "SERC Tennessee Valley",
+   "kg_co2e_per_kwh": 0.40974,
+   "kg_co2_per_kwh": 0.40737
+  },
+  "SRVC": {
+   "name": "SERC Virginia/Carolina",
+   "kg_co2e_per_kwh": 0.27049,
+   "kg_co2_per_kwh": 0.26917
+  }
+ },
+ "us": {
+  "kg_co2e_per_kwh": 0.34967
+ }
+}

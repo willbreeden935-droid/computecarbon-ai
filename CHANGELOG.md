@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.5.0 (2026-12-17) Zero-cost validation (phase 4)
+### Added
+- Held-out routing experiment (50 stratified train/eval splits): ComputeCarbon routing matched the largest model's success (63.9% vs 63.8%) with 42% less electricity per task; results on the Research page and in `benchmarks/split_results.json`.
+- Free grid data: EIA-930 hourly fuel mix for 15 US balancing authorities with transparent operational and lifecycle factors, EPA eGRID 2023 states, Open Grid Emissions 2024, Ember 2025, NESO GB forecast. Freshness tiles and a North Carolina cross-check on the Regions page. Refreshed daily by GitHub Actions.
+- Model-specific token counting (`computecarbon/tokens.py`) with exact/estimated labels; exact OpenAI o200k counts in the browser.
+- DukeGPT Intelligence page: anonymized usage import, per-token and per-task energy and carbon, annual totals, model and region scenarios, clearly marked unknowns and a data request checklist.
+- Monte Carlo uncertainty and sensitivity (tornado) on the Method page; emission-factor type table.
+- Apple Silicon measurement kit: `benchmarks/power.py`, `scripts/mac_benchmark.sh`, `scripts/hardware_profile.py`.
+- API: `GET /api/v1/grid/public`, `POST /api/v1/dukegpt/analyze`.
+
 ## 0.4.0 (2026-12-16) Experimentally validated routing (phase 3)
 ### Added
 - 200-task reproducible dataset (10 categories × 20, seed 2026) and an 800-run graded benchmark on four local open models; resumable harness (`--tasks`, `--checkpoint`).
