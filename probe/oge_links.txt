@@ -1,0 +1,3 @@
+https://open-grid-emissions.s3.amazonaws.com/
+https://zenodo.org/communities/singularity-energy
+https://zenodo.org/records/22052851
