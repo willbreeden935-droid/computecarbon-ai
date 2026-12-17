@@ -159,5 +159,9 @@ if R200.exists() and STRAT.exists():
                                        "grid_kg_per_kwh", "max_tokens", "max_retries", "environment", "task_file")},
         "models": bmods, "files": files,
         "split": json.loads((ROOT / "benchmarks" / "split_results.json").read_text()) if (ROOT / "benchmarks" / "split_results.json").exists() else None}
+_mac = ROOT / "benchmarks" / "mac" / "results_mac_summary.json"
+if _mac.exists():
+    data["research"]["mac"] = json.loads(_mac.read_text())
+    (ROOT / "docs" / "research" / "results_mac_summary.json").write_text(_mac.read_text())
 (ROOT / "web" / "data.json").write_text(json.dumps(data, separators=(",", ":")))
 print("wrote web/data.json", len(json.dumps(data)) // 1024, "KB")

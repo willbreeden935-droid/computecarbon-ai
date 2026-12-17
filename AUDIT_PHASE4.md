@@ -14,8 +14,8 @@ Location-aware engine, evidence levels L1–L4, PUE/WUE database, Trace, credits
 | 4 | Token counts were chars/4 for every model | `computecarbon/tokens.py`: tiktoken / HF tokenizers / GGUF vocab when available, else calibrated per-family ratio with p10–p90 range; browser bundles o200k (js-tiktoken, MIT) for exact OpenAI counts | done |
 | 5 | Provider-reported vs estimated tokens, cached/reasoning tokens, failed attempts | `TokenUsage.from_provider`, `completed_task_tokens` (unknown stays unknown) | done |
 | 6 | No uncertainty propagation | `computecarbon/uncertainty.py`: Monte Carlo (n=5000), tornado sensitivity, shown on Method page | done |
-| 7 | Prefill energy ignored (EcoLogits 0.12 is output-only) | Measured CPU prefill:decode time ratio (0.10–0.11) documented; full measured split comes from the Mac run | partial, Mac run pending |
-| 8 | No measured energy on Apple Silicon | `benchmarks/power.py` (macmon or powermetrics, idle baseline subtracted), `scripts/mac_benchmark.sh`, `scripts/hardware_profile.py` | kit done; run in progress on owner's Mac |
+| 7 | Prefill energy ignored (EcoLogits 0.12 is output-only) | Measured CPU prefill:decode time ratio (0.10–0.11) documented; full measured split comes from the Mac run | done: measured 2.4–4.4% on M1 |
+| 8 | No measured energy on Apple Silicon | `benchmarks/power.py` (macmon or powermetrics, idle baseline subtracted), `scripts/mac_benchmark.sh`, `scripts/hardware_profile.py` | done: 800 measured runs, Research page |
 | 9 | No institutional (DukeGPT) view | DukeGPT Intelligence page + `computecarbon/dukegpt.py`: imports anonymized usage CSV in the browser, marks unknowns, 12-item data request checklist; example file is clearly SYNTHETIC | done (no real Duke data used) |
 | 10 | Data freshness invisible | Freshness tiles on Regions page; `monitor.py` flags stale grid sources; daily Actions refresh commits new data | done |
 | 11 | PUE double counting risk | Rule kept and documented: EcoLogits/facility estimates already include PUE; local measurements are IT-only and labeled so | done |

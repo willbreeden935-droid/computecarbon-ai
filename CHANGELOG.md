@@ -8,6 +8,7 @@
 - DukeGPT Intelligence page: anonymized usage import, per-token and per-task energy and carbon, annual totals, model and region scenarios, clearly marked unknowns and a data request checklist.
 - Monte Carlo uncertainty and sensitivity (tornado) on the Method page; emission-factor type table.
 - Apple Silicon measurement kit: `benchmarks/power.py`, `scripts/mac_benchmark.sh`, `scripts/hardware_profile.py`.
+- Measured Apple M1 energy for 800 runs (4 models): Research page section and `benchmarks/mac/results_mac_summary.json`; prefill measured at 2.4–4.4% of decode energy per token.
 - API: `GET /api/v1/grid/public`, `POST /api/v1/dukegpt/analyze`.
 
 ## 0.4.0 (2026-12-16) Experimentally validated routing (phase 3)

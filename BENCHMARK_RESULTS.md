@@ -65,3 +65,15 @@ Policy learned on a stratified 50% of the 200 tasks, scored on the other 50%, re
 | ComputeCarbon | 63.9% | 58–69% | 0.0117 | 0.0183 |
 
 ComputeCarbon matched the largest model's success with 42% less electricity per task on unseen tasks. Reproduce: `python benchmarks/split_experiment.py`.
+
+## Measured energy on Apple M1 (2026-12-17)
+200 tasks × 4 models on the owner's MacBook Air (Apple M1, 8 GB, macOS 26.2), Ollama 0.40.23, temperature 0, one trial. Chip power (CPU+GPU+ANE) from macmon every 150 ms, idle baseline 0.11 W subtracted. Excludes display, SSD, fans and adapter losses; no PUE. 0 errors, 0 retries.
+
+| Model | Fully correct (95% CI) | Energy, 200 tasks | Per correct answer | Prefill:decode energy per token |
+|---|---|---|---|---|
+| qwen3:0.6b | 55.5% (48.6–62.2) | 0.166 Wh | 1.50 mWh | 2.4% |
+| qwen3:1.7b | 53.0% (46.1–59.8) | 0.237 Wh | 2.24 mWh | 3.1% |
+| gemma3:1b | 48.5% (41.7–55.4) | 0.366 Wh | 3.77 mWh | 4.4% |
+| llama3.2:3b | 62.5% (55.6–68.9) | 0.678 Wh | 5.42 mWh | 4.0% |
+
+Aggregates in `benchmarks/mac/results_mac_summary.json`; the 800-row file stays on the Mac (local branch `mac-results`) because the Mac has no GitHub sign-in.
