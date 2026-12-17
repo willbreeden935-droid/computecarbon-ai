@@ -9,31 +9,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: fetch samples
-        run: |
-          mkdir -p probe2
-          set +e
-          pip install -q openpyxl pandas
-          curl -sS -m 900 -L https://zenodo.org/api/records/22052851/files/results_2024.zip/content -o /tmp/oge.zip; echo "oge $? $(wc -c < /tmp/oge.zip)"
-          unzip -l /tmp/oge.zip > probe2/oge_2024_listing.txt
-          for pat in 'DUK' 'CPLE'; do
-            f=$(unzip -Z1 /tmp/oge.zip | grep -iE "ba.*hourly|hourly.*ba" | grep -E "/${pat}\.csv$" | head -1)
-            echo "file $pat: $f"
-            [ -n "$f" ] && unzip -p /tmp/oge.zip "$f" | head -60 > probe2/oge_${pat}_hourly_head.csv
-          done
-          f=$(unzip -Z1 /tmp/oge.zip | grep -iE "annual" | grep -iE "ba" | head -3); echo "annual: $f" ; for x in $f; do unzip -p /tmp/oge.zip "$x" | head -80 > "probe2/oge_annual_$(basename $x)"; done
-          curl -sS -m 300 -L https://www.epa.gov/system/files/documents/2025-06/egrid2023_data_metric_rev2.xlsx -o /tmp/egrid.xlsx; echo "egrid $? $(wc -c < /tmp/egrid.xlsx)"
-          python - <<'PY'
-          import pandas as pd
-          x = pd.ExcelFile('/tmp/egrid.xlsx'); print(x.sheet_names)
-          for sh in ('ST23', 'SRL23', 'US23'):
-              if sh in x.sheet_names:
-                  df = pd.read_excel(x, sh, header=1)
-                  cols = [c for c in df.columns if c in ('PSTATABB','SUBRGN','SRNAME') or c.endswith(('C2ERTA','CO2RTA','C2ERTA')) or 'NGENAN' in c]
-                  df[cols].to_csv(f'probe2/egrid_{sh}.csv', index=False); print(sh, cols)
-          PY
-          ls -la probe2
+        with:
+          ref: dev
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q pandas openpyxl
+      - run: python scripts/fetch_grid_data.py --force
       - name: commit
         run: |
+          mkdir -p /tmp/g && cp -r computecarbon/data/grid /tmp/g/
+          git fetch origin data-probe && git checkout data-probe
+          mkdir -p probe3 && cp -r /tmp/g/grid probe3/
           git config user.name probe; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add probe2 && git commit -m "probe samples 2" && git push origin HEAD:data-probe
+          git add probe3 && git commit -m "probe 3" && git push origin data-probe
