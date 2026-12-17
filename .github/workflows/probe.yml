@@ -11,24 +11,29 @@ jobs:
       - uses: actions/checkout@v4
       - name: fetch samples
         run: |
-          mkdir -p probe
+          mkdir -p probe2
           set +e
-          curl -sS -m 60 https://api.carbonintensity.org.uk/intensity -o probe/neso_intensity.json; echo "neso $?"
-          curl -sS -m 60 https://api.carbonintensity.org.uk/regional -o probe/neso_regional.json; echo "neso_reg $?"
-          curl -sS -m 60 https://api.carbonintensity.org.uk/generation -o probe/neso_generation.json; echo "neso_gen $?"
-          for f in 2026_Jul_Dec 2026_Jan_Jun; do
-            curl -sS -m 600 -L "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_${f}.csv" -o /tmp/eia_${f}.csv; echo "eia $f $? $(wc -c < /tmp/eia_${f}.csv)"
-            head -c 3000 /tmp/eia_${f}.csv > probe/eia_${f}_head.csv
-            (head -1 /tmp/eia_${f}.csv; grep -E '^"?(DUK|CPLE|PJM|CISO|ERCO)"?,' /tmp/eia_${f}.csv | tail -400) > probe/eia_${f}_sample.csv
+          pip install -q openpyxl pandas
+          curl -sS -m 900 -L https://zenodo.org/api/records/22052851/files/results_2024.zip/content -o /tmp/oge.zip; echo "oge $? $(wc -c < /tmp/oge.zip)"
+          unzip -l /tmp/oge.zip > probe2/oge_2024_listing.txt
+          for pat in 'DUK' 'CPLE'; do
+            f=$(unzip -Z1 /tmp/oge.zip | grep -iE "ba.*hourly|hourly.*ba" | grep -E "/${pat}\.csv$" | head -1)
+            echo "file $pat: $f"
+            [ -n "$f" ] && unzip -p /tmp/oge.zip "$f" | head -60 > probe2/oge_${pat}_hourly_head.csv
           done
-          curl -sS -m 300 -L https://files.ember-energy.org/public-downloads/generation/outputs/release_generation_yearly_global.csv -o /tmp/ember.csv; echo "ember $? $(wc -c < /tmp/ember.csv)"
-          (head -1 /tmp/ember.csv; grep -E 'United States|United Kingdom' /tmp/ember.csv | tail -300) > probe/ember_sample.csv
-          curl -sS -m 60 "https://zenodo.org/api/records?communities=singularity-energy&sort=mostrecent&size=3" -o probe/zenodo_oge.json; echo "zenodo $?"
-          curl -sS -m 60 -L https://singularity.energy/open-grid-emissions -o /tmp/oge.html; grep -oE 'https?://[^"]*(s3|amazonaws|zenodo|csv|zip)[^"]*' /tmp/oge.html | sort -u | head -50 > probe/oge_links.txt
-          curl -sS -m 60 -L "https://www.epa.gov/egrid/download-data" -o /tmp/egrid.html; grep -oE 'https?://[^"]*egrid[^"]*\.(xlsx|zip|pdf)' /tmp/egrid.html | sort -u | head -30 > probe/egrid_links.txt
-          curl -sS -m 60 "https://api.eia.gov/v2/electricity/rto/fuel-type-data/data/?api_key=DEMO_KEY&frequency=hourly&data[0]=value&facets[respondent][]=DUK&length=5" -o probe/eia_api_demo.json; echo "eia_api $?"
-          ls -la probe
+          f=$(unzip -Z1 /tmp/oge.zip | grep -iE "annual" | grep -iE "ba" | head -3); echo "annual: $f" ; for x in $f; do unzip -p /tmp/oge.zip "$x" | head -80 > "probe2/oge_annual_$(basename $x)"; done
+          curl -sS -m 300 -L https://www.epa.gov/system/files/documents/2025-06/egrid2023_data_metric_rev2.xlsx -o /tmp/egrid.xlsx; echo "egrid $? $(wc -c < /tmp/egrid.xlsx)"
+          python - <<'PY'
+          import pandas as pd
+          x = pd.ExcelFile('/tmp/egrid.xlsx'); print(x.sheet_names)
+          for sh in ('ST23', 'SRL23', 'US23'):
+              if sh in x.sheet_names:
+                  df = pd.read_excel(x, sh, header=1)
+                  cols = [c for c in df.columns if c in ('PSTATABB','SUBRGN','SRNAME') or c.endswith(('C2ERTA','CO2RTA','C2ERTA')) or 'NGENAN' in c]
+                  df[cols].to_csv(f'probe2/egrid_{sh}.csv', index=False); print(sh, cols)
+          PY
+          ls -la probe2
       - name: commit
         run: |
           git config user.name probe; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add probe && git commit -m "probe samples" && git push origin HEAD:data-probe
+          git add probe2 && git commit -m "probe samples 2" && git push origin HEAD:data-probe
