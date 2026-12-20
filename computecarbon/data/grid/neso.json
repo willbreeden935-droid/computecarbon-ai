@@ -5,7 +5,11 @@
   "license": "CC BY 4.0",
   "retrieved": "2026-12-19T11:42:24+00:00",
   "status": "ok",
-  "kind": "GB national average; forecast vs NESO estimate of actual"
+  "kind": "GB national average; forecast vs NESO estimate of actual",
+  "last_attempt": {
+   "at": "2026-12-20T11:42:01+00:00",
+   "status": "failed: HTTPError: HTTP Error 500: Internal Server Error"
+  }
  },
  "latest": {
   "zone": "GB",
