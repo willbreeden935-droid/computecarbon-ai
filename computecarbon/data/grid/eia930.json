@@ -11,7 +11,11 @@
    "operational": "EIA CO2 emission coefficients (eia.gov/environment/emissions/co2_vol_mass.php) x EIA Electric Power Annual Table 8.1 2025 average heat rates (eia.gov/electricity/annual/html/epa_08_01.html). CO2 only.",
    "lifecycle": "IPCC AR5 WG3 Annex III (2014), median and range of life-cycle gCO2e/kWh. Oil lifecycle is assumed."
   },
-  "note": "EIA-930 data are preliminary and revised later. Imports are not traced (production-based)."
+  "note": "EIA-930 data are preliminary and revised later. Imports are not traced (production-based).",
+  "last_attempt": {
+   "at": "2027-01-01T11:50:28+00:00",
+   "status": "failed: KeyError: 'Balancing Authority'"
+  }
  },
  "hourly_last_7_days": {
   "operational": {
