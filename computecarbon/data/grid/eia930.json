@@ -13,8 +13,8 @@
   },
   "note": "EIA-930 data are preliminary and revised later. Imports are not traced (production-based).",
   "last_attempt": {
-   "at": "2027-01-01T11:50:28+00:00",
-   "status": "failed: KeyError: 'Balancing Authority'"
+   "at": "2027-01-02T11:41:21+00:00",
+   "status": "failed: ValueError: max() iterable argument is empty"
   }
  },
  "hourly_last_7_days": {

@@ -1,6 +1,13 @@
 {
  "entries": [
   {
+   "date": "2027-01-02",
+   "check": "grid_sources",
+   "key": "eia930",
+   "finding": "eia930: data is 1.99 days old (limit 3); last refresh failed: ValueError: max() iterable argument is empty",
+   "impact": "Shown as stale on the site until a refresh succeeds."
+  },
+  {
    "date": "2027-01-01",
    "check": "scheduled_price",
    "model": "gemini-3-6-flash",
@@ -124,7 +131,7 @@
   "package_versions:litellm": "litellm 1.116.0 is the latest release (not pinned; used for routing and its price map)",
   "grid_sources:neso": "neso: data is 2.01 days old (limit 1); last refresh failed: HTTPError: HTTP Error 500: Internal Server Error",
   "price_crosscheck:gemini-3-6-flash": "Gemini 3.6 Flash: LiteLLM lists $1.5/$7.5 per M tokens; our verified price is $0.75/$3.75",
-  "grid_sources:eia930": "eia930: data is 1.0 days old (limit 3); last refresh failed: KeyError: 'Balancing Authority'"
+  "grid_sources:eia930": "eia930: data is 1.99 days old (limit 3); last refresh failed: ValueError: max() iterable argument is empty"
  },
- "last_run": "2027-01-01T11:50:30+00:00"
+ "last_run": "2027-01-02T11:41:22+00:00"
 }
